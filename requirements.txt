@@ -1,0 +1,12 @@
+torch
+transformers
+datasets
+peft
+trl
+accelerate
+bitsandbytes
+huggingface_hub
+scipy
+tqdm
+sentencepiece
+protobuf
