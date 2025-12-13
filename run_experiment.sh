@@ -23,4 +23,8 @@ mkdir -p logs data metrics models/checkpoints
 
 echo "Starting SQuAD Final Project Run (Offline Mode)..."
 python main.py
+
+echo "Generating Visualizations..."
+python plot_heatmap.py
+
 echo "Experiment Complete."

@@ -10,3 +10,6 @@ scipy
 tqdm
 sentencepiece
 protobuf
+seaborn
+matplotlib
+pandas
