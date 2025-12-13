@@ -13,8 +13,7 @@ export HF_HUB_OFFLINE=1
 export HF_DATASETS_OFFLINE=1
 
 # Load modules
-module load python/3.10
-module load cuda/12.2
+module load cuda/12.1.1-2gn2j4j
 
 # Activate env
 source .venv/bin/activate
