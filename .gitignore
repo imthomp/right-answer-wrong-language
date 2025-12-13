@@ -2,3 +2,5 @@ data
 logs
 .venv
 metrics
+models
+tmp

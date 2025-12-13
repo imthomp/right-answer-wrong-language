@@ -97,14 +97,25 @@ test_data = load_from_disk("./data/test")
 
 # Load Model
 bnb_config = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.float16)
-tokenizer = AutoTokenizer.from_pretrained(MODEL_ID, trust_remote_code=True)
+tokenizer = AutoTokenizer.from_pretrained(
+    MODEL_ID, 
+    trust_remote_code=True, 
+    local_files_only=True,    # Force offline
+    fix_mistral_regex=False   # Skip the internet check for Mistral
+)
 if tokenizer.pad_token is None: tokenizer.pad_token = tokenizer.eos_token
 tokenizer.padding_side = "right"
 
 # FIX: Set max length here. The trainer will respect this property.
 tokenizer.model_max_length = 2048
 
-base_model = AutoModelForCausalLM.from_pretrained(MODEL_ID, quantization_config=bnb_config, device_map="auto", trust_remote_code=True)
+base_model = AutoModelForCausalLM.from_pretrained(
+    MODEL_ID, 
+    quantization_config=bnb_config, 
+    device_map="auto", 
+    trust_remote_code=True, 
+    local_files_only=True  # Force offline
+)
 
 # 1. Baseline Heatmap
 print("Running Baseline Heatmap...")
