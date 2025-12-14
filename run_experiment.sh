@@ -4,7 +4,8 @@
 #SBATCH --gres=gpu:1
 #SBATCH --mem=48G
 #SBATCH --job-name=squad_single
-#SBATCH --output=logs/%x-%j.out#SBATCH --qos=matrix
+#SBATCH --output=logs/%x-%j.out
+#SBATCH --qos=matrix
 
 export HF_HUB_OFFLINE=1
 export HF_DATASETS_OFFLINE=1
