@@ -13,3 +13,6 @@ protobuf
 seaborn
 matplotlib
 pandas
+fastapi
+uvicorn
+pydantic
