@@ -93,7 +93,9 @@ bnb_config = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bn
 tokenizer = AutoTokenizer.from_pretrained(
     MODEL_ID, 
     trust_remote_code=True, 
-    local_files_only=True,    fix_mistral_regex=False)
+    local_files_only=True,
+    fix_mistral_regex=False
+)
 if tokenizer.pad_token is None: tokenizer.pad_token = tokenizer.eos_token
 tokenizer.padding_side = "right"
 
@@ -104,7 +106,8 @@ base_model = AutoModelForCausalLM.from_pretrained(
     quantization_config=bnb_config, 
     device_map="auto", 
     trust_remote_code=True, 
-    local_files_only=True)
+    local_files_only=True
+)
 
 print("Running Baseline Heatmap...")
 base_model.eval()

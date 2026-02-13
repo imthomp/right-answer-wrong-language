@@ -5,7 +5,8 @@ from transformers import AutoTokenizer, AutoModelForCausalLM, BitsAndBytesConfig
 from peft import PeftModel
 import uvicorn
 
-BASE_MODEL_ID = "meta-llama/Llama-3.1-8B"ADAPTER_PATH = "./models/Llama-3.1-8B_finetuned"
+BASE_MODEL_ID = "meta-llama/Llama-3.1-8B"
+ADAPTER_PATH = "./models/llama3.1_finetuned"
 app = FastAPI(title="Needle-Haystack QA API")
 
 class QueryRequest(BaseModel):
