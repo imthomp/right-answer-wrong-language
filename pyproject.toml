@@ -1,0 +1,33 @@
+[project]
+name = "needle-in-a-haystack"
+version = "0.1.0"
+description = "LLM context window retrieval evaluation across language pairs"
+requires-python = ">=3.10"
+dependencies = [
+    "torch",
+    "transformers",
+    "datasets",
+    "peft",
+    "trl",
+    "accelerate",
+    "bitsandbytes",
+    "huggingface-hub",
+    "scipy",
+    "tqdm",
+    "sentencepiece",
+    "protobuf",
+    "seaborn",
+    "matplotlib",
+    "pandas",
+    "fastapi",
+    "uvicorn",
+    "pydantic",
+]
+
+[tool.uv.sources]
+torch = { index = "pytorch" }
+
+[[tool.uv.index]]
+name = "pytorch"
+url = "https://download.pytorch.org/whl/cu124"
+explicit = true
