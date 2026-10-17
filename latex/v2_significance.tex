@@ -1,0 +1,30 @@
+\begin{tabular}{ll r r r r}
+\toprule
+\textbf{Comparison} & & \textbf{$\Delta$} & \textbf{95\% CI} & \textbf{$p$} & \textbf{$p_{\text{Holm}}$} \\
+\midrule
+Demonstration (Std) & Llama base & +33.0 & [+27.3, +38.6] & $<$0.001 & $<$0.001 \\
+ & Llama en-SFT & +17.5 & [+14.3, +20.7] & $<$0.001 & $<$0.001 \\
+ & Gemma base & +28.5 & [+23.8, +33.4] & $<$0.001 & $<$0.001 \\
+ & Gemma en-SFT & +8.2 & [+5.5, +11.0] & $<$0.001 & $<$0.001 \\
+ & Mistral base & +14.8 & [+11.3, +18.3] & $<$0.001 & $<$0.001 \\
+ & Mistral en-SFT & +4.6 & [+3.1, +6.2] & $<$0.001 & $<$0.001 \\
+\midrule
+Instruction (Std) & Llama base & +2.6 & [+1.8, +3.5] & $<$0.001 & $<$0.001 \\
+ & Llama en-SFT & +3.3 & [+2.3, +4.5] & $<$0.001 & $<$0.001 \\
+\midrule
+ar/zh-SFT vs.\ en-SFT (SA) & Llama & \ensuremath{-}2.5 & [\ensuremath{-}6.0, +0.9] & 0.179 & 0.359 \\
+ & Gemma & +2.3 & [\ensuremath{-}1.5, +6.5] & 0.270 & 0.359 \\
+ & Mistral & +3.6 & [+1.1, +6.5] & 0.007 & 0.020 \\
+\midrule
+ar/zh-SFT vs.\ matched (SA) & Llama & +1.4 & [\ensuremath{-}1.4, +4.2] & 0.317 & 0.633 \\
+ & Gemma & +0.8 & [\ensuremath{-}3.1, +5.3] & 0.698 & 0.698 \\
+ & Mistral & +2.2 & [\ensuremath{-}0.7, +5.3] & 0.148 & 0.445 \\
+\midrule
+Same-language question (SA) & Llama base & +9.4 & [+5.9, +13.3] & $<$0.001 & $<$0.001 \\
+ & Llama en-SFT & +8.8 & [+5.5, +12.3] & $<$0.001 & $<$0.001 \\
+ & Llama-Inst. & +0.7 & [\ensuremath{-}2.4, +3.4] & 0.656 & 0.656 \\
+ & Qwen2.5-7B-Inst. & +2.7 & [\ensuremath{-}0.8, +6.5] & 0.152 & 0.303 \\
+ & Gemma-2-9B-it & +5.5 & [+2.0, +9.7] & 0.005 & 0.021 \\
+ & Mistral-7B-Inst. & +6.2 & [+2.2, +10.8] & 0.006 & 0.021 \\
+\bottomrule
+\end{tabular}

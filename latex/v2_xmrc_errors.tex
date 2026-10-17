@@ -1,0 +1,25 @@
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{l r rr c}
+\toprule
+\textbf{Model} & \textbf{Publ.} & \textbf{v1} & \textbf{v2} & \textbf{F1 tmpl.} \\
+\midrule
+Llama-3.1-8B & 0.32 & 61.1 & 0.4 & v1 \\
+Llama-3.1-70B & 60.21 & 66.1 & 62.9 & v1/v2 \\
+Mistral-v0.3-7B & 21.24 & 42.4 & 22.1 & v1 \\
+Qwen-2.5-7B & 0.96 & 33.7 & 1.0 & v1/v2 \\
+Qwen-2.5-72B & 10.90 & 16.7 & 12.6 & v1/v2 \\
+DeepSeek-V2-Lite & 12.97 & 57.7 & 12.3 & v1/v2 \\
+Gemma-2-9B & 1.91 & 44.8 & 2.0 & v1/v2 \\
+Llama-3.1-8B-Inst. & 0.89 & 68.3 & 0.9 & v2 \\
+Llama-3.1-70B-Inst. & 0.23 & 67.8 & 0.2 & v2 \\
+Mistral-v0.3-7B-Inst. & 2.77 & 25.3 & 2.7 & v1/v2 \\
+Qwen-2.5-7B-Inst. & 0.67 & 4.1 & 0.7 & v1 \\
+Qwen-2.5-72B-Inst. & 4.58 & 31.5 & 4.4 & v1 \\
+DeepSeek-V2-Lite-Chat & 2.36 & 24.9 & 2.4 & v1/v2 \\
+Gemma-2-9B-it & 0.17 & 6.0 & 0.2 & v1 \\
+\bottomrule
+\end{tabular}
+\caption{Language-error rate as defined by their released script (share of wrong answers, EM $=0$ and F1 $<0.5$, in the question's language, Lingua restricted to their 12 languages; mean over the \XmrcNX{} languages) as published by \citet{gao-etal-2025-understanding} and on our outputs of their two prompt templates. F1 tmpl.: template(s) whose outputs reproduce their published F1.}
+\label{tab:xmrc_errors}
+\end{table}

@@ -1,0 +1,51 @@
+source	system_A	system_B
+[item 002] | Question: What is another term for the string of a problem instance? | Reference (Chinese): 位串 | Reference (English): bitstrings	字母表	字符串
+[item 007] | Question: In what language was most of the statement written? | Reference (Chinese): 拉丁语 | Reference (English): Latin	拉丁语	Latin
+[item 013] | Question: What is the NASUWT? | Reference (Chinese): 工会 | Reference (English): trade unions	工会	NUT
+[item 016] | Question: What U.S. entity said that corporal punishment was Constitutional? | Reference (Chinese): 美国最高法院 | Reference (English): US Supreme Court	最高法院	美国最高法院
+[item 018] | Question: Who designed the illumination systems that Tesla Electric Light & Manufacturing installed? | Reference (Chinese): 特斯拉 | Reference (English): Tesla	Marconi	马可尼
+[item 019] | Question: Because of certain statements what was the believed state of his religious views? | Reference (Chinese): 不确定 | Reference (English): uncertain	not certain	uncertain
+[item 021] | Question: Who received a bid in 1915? | Reference (Chinese): 爱迪生 | Reference (English): Edison	Edison	爱迪生
+[item 025] | Question: What branch of theoretical computer science deals with broadly classifying computational problems by difficulty and class of relationship? | Reference (Chinese): 计算复杂性理论 | Reference (English): Computational complexity theory	computational complexity theory	计算复杂性理论
+[item 026] | Question: Peyton Manning took how many different teams to the Super Bowl? | Reference (Chinese): 两支 | Reference (English): two	2	two
+[item 028] | Question: What may a Charter school require that their teachers meet the standards to be highly qualified by? | Reference (Chinese): “不让一个孩子掉队(No Child Left Behind)” | Reference (English): No Child Left Behind	their state	“not let a child fall behind”
+[item 031] | Question: What Western country is corporal punishment still allowed? | Reference (Chinese): 美国 | Reference (English): United States	United States	美国
+[item 036] | Question: Who lost to the Broncos in the divisional round? | Reference (Chinese): 匹兹堡钢人队 | Reference (English): Pittsburgh Steelers	23–16	the Pittsburgh Steelers
+[item 041] | Question: What is another term for the string of a problem instance? | Reference (Chinese): 位串 | Reference (English): bitstrings	bit string	字符串
+[item 054] | Question: Where is Polonia's home venue located? | Reference (Chinese): Konwiktorska 大街 | Reference (English): Konwiktorska Street	Konwiktorska 大街	Konwiktorska
+[item 055] | Question: When did people once again start to show an interest in Tesla? | Reference (Chinese): 20 世纪 90 年代 | Reference (English): 1990s	20 世纪 90 年代	20 世纪 90 年代以来
+[item 057] | Question: Whose English translation of the Bible did the Luther Bible influence? | Reference (Chinese): 威廉·廷代尔 | Reference (English): William Tyndale	钦定版圣经	William Tyndale
+[item 062] | Question: What was the name of the company the businessmen financed? | Reference (Chinese): 特斯拉电力照明与制造公司 | Reference (English): Tesla Electric Light & Manufacturing	Tesla Electric Light and Manufacturing	特斯拉电力照明与制造公司
+[item 069] | Question: Who is the English translator of this hymn? | Reference (Chinese): 约翰·C·梅信格 | Reference (English): John C. Messenger	John C. Merck	John C. Merser
+[item 070] | Question: What has a Lama determined to do? | Reference (Chinese): 投胎 | Reference (English): be reborn	投胎	have conscious decisions to reincarnate
+[item 081] | Question: Who was Count of Melfi | Reference (Chinese): 铁壁威廉 (William Iron Arm) | Reference (English): William Iron Arm	欧特维尔的坦克雷德	铁壁威廉
+[item 083] | Question: Besides publishing To the Christian Nobility of the German Nation and On the Babylonian Captivity of the Church, what other work did Luther produce in 1520? | Reference (Chinese): 《论基督教的自由》 | Reference (English): On the Freedom of a Christian	《论基督教的自由》	On the Freedom of a Christian
+[item 086] | Question: What is the name of the spiritual teacher in Hinduism? | Reference (Chinese): 古鲁(guru) | Reference (English): guru	古鲁	古鲁(guru)
+[item 087] | Question: Who did the Broncos beat in the divisional game? | Reference (Chinese): 匹兹堡钢人队 | Reference (English): Pittsburgh Steelers	23–16	Pittsburgh Steelers
+[item 088] | Question: In the US, who decides on the requirements for teachers? | Reference (Chinese): 每个州 | Reference (English): each state	每个州	public schools
+[item 090] | Question: What is the expression used to identify any given series of problems capable of being solved within time on a deterministic Turing machine? | Reference (Chinese): DTIME(f(n)) | Reference (English): DTIME(f(n))	DTIME(f(n))	decision problem
+[item 093] | Question: What is the last name of the player who scored a 2-yard touchdown in the fourth quarter? | Reference (Chinese): 安德森 | Reference (English): Anderson	Anderson	安德森
+[item 095] | Question: What is the name of a teacher in Tibetan Buddhism? | Reference (Chinese): 喇嘛 | Reference (English): Lama	喇嘛	lama
+[item 096] | Question: Who was the leader when the Franks entered the Euphrates valley? | Reference (Chinese): 奥赛尔 (Oursel) | Reference (English): Oursel	联邦铁路公司代表	奥赛尔
+[item 102] | Question: What Western country is corporal punishment still allowed? | Reference (Chinese): 美国 | Reference (English): United States	美国	United States
+[item 107] | Question: What was Tesla's reputation in popular culture? | Reference (Chinese): 疯狂科学家 | Reference (English): mad scientist	a “crazy scientist” representative	his
+[item 108] | Question: How many 2015 season interceptions did the Panthers' defense get? | Reference (Chinese): 24 次 | Reference (English): 24	308	308分
+[item 122] | Question: What did the General Conference on Weights and Measures name after Tesla in 1960? | Reference (Chinese): SI 磁通量密度单位 | Reference (English): SI unit of magnetic flux density	tesla	SI 磁通量密度单位
+[item 123] | Question: What hymn did Luther write after the martyrdom of Esch and Voes? | Reference (Chinese): Ein neues Lied wir heben an | Reference (English): Ein neues Lied wir heben an	Ein neues Lied wir heben an	“ Ein neues Lied wir heben an ”
+[item 124] | Question: What actress did the ASL translation for the game? | Reference (Chinese): 玛丽·麦特琳 | Reference (English): Marlee Matlin	玛丽·麦特琳	Mary Matilyn Mouser
+[item 128] | Question: Who was the receiver on the successful 2-point conversion? | Reference (Chinese): 本尼·福勒 | Reference (English): Bennie Fowler	Benji Royster	Anfernee Jennings
+[item 132] | Question: What is the longest time that a teaching certificate is good for? | Reference (Chinese): 十年 | Reference (English): ten years	three years	十年
+[item 136] | Question: In what area is it common for spiritual mentorship to be extremely high? | Reference (Chinese): 西方 | Reference (English): the West	非常高	those—against spiritual guidance
+[item 137] | Question: Who won the Ekstraklasa Championship in 2000? | Reference (Chinese): 华沙波兰人队 | Reference (English): Polonia Warsaw	Warsaw's Polonia team	Black Panthers
+[item 142] | Question: By what main attribute are computational problems classified utilizing computational complexity theory? | Reference (Chinese): 固有难度 | Reference (English): inherent difficulty	according to computational problems' inherent difficulty	固有难度
+[item 148] | Question: Other than his scientific achievements what was Tesla famous for? | Reference (Chinese): 表现力 | Reference (English): showmanship	his own projects,	流行文化中成为典型的“疯狂科学家”代表
+[item 164] | Question: Who has the record of being the oldest quarter back in any Super Bowl game? | Reference (Chinese): 培顿·曼宁 | Reference (English): Peyton Manning	培顿·曼宁	John Elway
+[item 167] | Question: In what area is it common for spiritual mentorship to be extremely high? | Reference (Chinese): 西方 | Reference (English): the West	those—against spiritual guidance	in western
+[item 170] | Question: Which Panthers player got a penalty, which gave the Broncos a new set of downs? | Reference (Chinese): 约什·诺曼 | Reference (English): Josh Norman	An 18-year-old man was charged with murder in the death of a 19-year-old man who was shot in the head in the parking lot of a strip mall in the 700 block of Northland Drive in the Northland neighborhood of Kansas	Josh Norman
+[item 182] | Question: What is the unproven assumption generally ascribed to the value of complexity classes? | Reference (Chinese): 都被怀疑是不相等的 | Reference (English): suspected to be unequal	P 不等于 NP	P ⊆ NP ⊆ PP ⊆ PSPACE
+[item 184] | Question: How many points did the Panthers defense surrender? | Reference (Chinese): 308 | Reference (English): 308	308分	308
+[item 189] | Question: What was Warsaw's first literary cabaret? | Reference (Chinese): 摩摩斯 (Momus) | Reference (English): Momus	摩摩斯	Momus
+[item 191] | Question: Who had five sacks in nine games as a Carolina Panthers starter? | Reference (Chinese): 科尼·伊利 | Reference (English): Kony Ealy	科尼·伊利	Jared Allen
+[item 194] | Question: Where was the Summer Theatre located? | Reference (Chinese): 萨克森花园 | Reference (English): Saxon Garden	in the nearby Saxon Gardens	在附近的萨克森花园（波兰语：Ogród Saski）中
+[item 197] | Question: What did the popularity of Luther's translation contribute to? | Reference (Chinese): 德国语言和文学的发展做出了重大贡献 | Reference (English): evolution of the German language and literature	the development of German language and literature	流行的、有影响力的 《圣经》 译本
+[item 198] | Question: What were the names of Tesla's new partners? | Reference (Chinese): 罗伯特·莱恩和本杰明·威尔 | Reference (English): Robert Lane and Benjamin Vail	罗伯特·莱恩和本杰明·威尔	Robert Lynen and Benjamin F. Willey

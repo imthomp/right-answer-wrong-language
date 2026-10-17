@@ -1,0 +1,51 @@
+source	system_A	system_B
+[item 001] | Question: How many seconds were left in the game when the Patriots failed their 2-point conversion? | Reference (Thai): 17 | Reference (English): 17	17 วินาที	17
+[item 003] | Question: What was produced at tesla's company? | Reference (Thai): ระบบส่องสว่างโดยใช้แสงจากการอาร์กไฟฟ้า | Reference (English): electrical arc light based illumination systems	ระบบส่องสว่างโดยใช้แสงจากการอาร์กไฟฟ้า	ดอกเตอร์ ฮู
+[item 004] | Question: Who received a bid in 1915? | Reference (Thai): เอดิสัน | Reference (English): Edison	เอดิสัน	Edison
+[item 005] | Question: What Panther defender was called for holding on third down? | Reference (Thai): จอช นอร์แมน | Reference (English): Josh Norman	Josh Norman	Newton
+[item 006] | Question: In what year did Tesla receive a Nobel Prize bid? | Reference (Thai): 1937 | Reference (English): 1937	1914	1915
+[item 012] | Question: What helped the Lama determine to be reborn? | Reference (Thai): พระวรสารและสิทธิ | Reference (English): phowa and siddhi	ตุลกุินสหราชอาณาจักร	many times
+[item 017] | Question: Is the focus on spiritual mentorship in Hinduism high or low? | Reference (Thai): สูงมาก | Reference (English): extremely high	high	สูงมาก
+[item 022] | Question: How common was the form of corporal punishment in the past? | Reference (Thai): เป็นหนึ่งในรูปแบบการฝึกของโรงเรียนที่พบได้บ่อยที่สุด | Reference (English): one of the most common	ทั่วโลก	very common
+[item 023] | Question: What is the name of the alphabet is most commonly used in a problem instance? | Reference (Thai): ไบนารี | Reference (English): binary	binary	ไบนารี
+[item 034] | Question: Who registered the most sacks on the team this season? | Reference (Thai): คาวันน์ ชอร์ต | Reference (English): Kawann Short	11	จาเรด อัลเลน
+[item 039] | Question: Which player was criticized for not jumping into the pile to recover the ball? | Reference (Thai): นิวตัน | Reference (English): Newton	Newton	นิวตัน
+[item 044] | Question: Where can the complexity classes RP, BPP, PP, BQP, MA, and PH be located? | Reference (Thai): ระหว่าง P และ PSPACE | Reference (English): between P and PSPACE	between P and PSPACE	P
+[item 045] | Question: Who is the General Manager for the Broncos? | Reference (Thai): จอห์น เอลเวย์ | Reference (English): John Elway	marl	John Elway
+[item 046] | Question: Who upon arriving gave the original viking settlers a common identity? | Reference (Thai): รอลโล | Reference (English): Rollo	ชาวไวกิงผู้เข้ามาตั้งถิ่นฐานในยุคแรก ๆ	รอลโล
+[item 051] | Question: How much has a Lama agreed to be reborn? | Reference (Thai): หลายครั้ง | Reference (English): many times	มุ่งมั่นที่จะ เกิดใหม่	many times
+[item 064] | Question: How many times has Polonia won the cup? | Reference (Thai): สองครั้ง | Reference (English): twice	สองครั้ง	two
+[item 065] | Question: Who first sent radio waves across the Atlantic? | Reference (Thai): กูลเยลโม มาร์โกนี | Reference (English): Guglielmo Marconi	เทสลา	Guglielmo Marconi
+[item 066] | Question: What is the term for a task that generally lends itself to being solved by a computer? | Reference (Thai): โจทย์ปัญหาในการคำนวณ | Reference (English): computational problems	computational complexity	โจทย์ปัญหาในการคำนวณ
+[item 067] | Question: What did the popularity of Luther's translation contribute to? | Reference (Thai): วิวัฒนาการของภาษาและวรรณกรรมเยอรมัน | Reference (English): evolution of the German language and literature	วิวัฒนาการของภาษาและวรรณกรรมเยอรมัน	the development of German language and literature
+[item 071] | Question: When were Tesla's patents restored? | Reference (Thai): 1943 | Reference (English): 1943	1904	1943
+[item 072] | Question: What was the last name of the player who took the ball away from Newton late in the fourth quarter? | Reference (Thai): มิลเลอร์ | Reference (English): Miller	Wor	Ward
+[item 074] | Question: What are the attacks on teachers causing? | Reference (Thai): ความกังวล | Reference (English): concern	ความกังวล ที่เพิ่มมากขึ้คือการโจมตีครูในโรงเรียนเวลส์ซึ่งถึงจุดสูงสุดตลอดกาล ระหว่างปี 2005 และ 2010	ความกังวล
+[item 085] | Question: Peyton Manning took how many different teams to the Super Bowl? | Reference (Thai): สอง | Reference (English): two	สอง	two
+[item 089] | Question: What was the name of the leader ennobled by Henry III | Reference (Thai): โดรโก | Reference (English): Drogo	ดูซ์ เอต์ มาจิสเตร์ อิตาเลีย โคเมสก์ นอร์มันโนรุม โตติอุส อาปูเลีย เอต์ คาลาเบรีย	Serjeo
+[item 092] | Question: Who do gurus control? | Reference (Thai): ลูกศิษย์ | Reference (English): their disciples	ลูกศิษย์	disciples
+[item 097] | Question: What was named "The Tesla" in his honor? | Reference (Thai): หน่วยเอสไอของความหนาแน่นฟลักซ์แม่เหล็ก | Reference (English): SI unit of magnetic flux density	SI unit of magnetic flux density	หน่วยเอสไอของความหนาแน่นฟลักซ์แม่เหล็ก
+[item 100] | Question: At the time of Martin Luther what was in demand? | Reference (Thai): สิ่งพิมพ์ภาษาเยอรมัน | Reference (English): German-language publications	คัมภีร์ไบเบิล	Kummerer
+[item 105] | Question: Which Super Bowl did Elway win at 38 years old? | Reference (Thai): ซูเปอร์โบว์ลครั้งที่ 33 | Reference (English): Super Bowl XXXIII	ซูเปอร์โบว์ลครั้งที่ 33	Super Bowl XXXIII
+[item 109] | Question: Who has the record of being the oldest quarter back in any Super Bowl game? | Reference (Thai): เพย์ตัน แมนนิง | Reference (English): Peyton Manning	John Elway	จอห์น เอลเวย์
+[item 112] | Question: How many Grammys has Lady Gaga won? | Reference (Thai): หก | Reference (English): Six	six	หก
+[item 113] | Question: What is the most critical resource measured to in assessing the determination of a Turing machine's ability to solve any given set of problems? | Reference (Thai): เวลา | Reference (English): time	time	ความยาก
+[item 114] | Question: Who did the Super Bowl 50 National Anthem? | Reference (Thai): เลดีกากา | Reference (English): Lady Gaga	Lady Gaga	Peyton Manning
+[item 117] | Question: What work of Luther's became popular? | Reference (Thai): คัมภีร์ไบเบิล | Reference (English): Bible	Luther Bible	คัมภีร์ไบเบิล เวอร์ชั่นของลูเทอร์กลายเป็นที่นิยมและมีอิทธิพลอย่างรวดเร็ว
+[item 118] | Question: What did Tesla Electric Light & Manufacturing do? | Reference (Thai): ติดตั้ง ระบบส่องสว่างโดยใช้แสงจากการอาร์กไฟฟ้า ซึ่งออกแบบโดย เทสลา | Reference (English): installed electrical arc light based illumination systems designed by Tesla	design and manufacture of the first commercially successful light bulbs	ติดตั้ง ระบบส่องสว่างโดยใช้แสงจากการอาร์กไฟฟ้า
+[item 127] | Question: What did Marlee Matlin translate? | Reference (Thai): เพลงชาติ | Reference (English): the national anthem	American Sign Language	ภาษามือแบบอเมริกัน
+[item 130] | Question: What was the name of the Norman castle? | Reference (Thai): อาฟรานจี | Reference (English): Afranji	อูร์เซล	อาฟรานจี
+[item 133] | Question: How did Luther describe the mass that was viewed as sacrifice? | Reference (Thai): ถูกตราหน้าว่าเป็นพวกบูชา | Reference (English): condemned as idolatry	ถูกตราหน้าว่าเป็นพวกบูชา	a gift
+[item 134] | Question: What was produced at tesla's company? | Reference (Thai): ระบบส่องสว่างโดยใช้แสงจากการอาร์กไฟฟ้า | Reference (English): electrical arc light based illumination systems	ระบบส่องสว่างโดยใช้แสงจากการอาร์กไฟฟ้า	light bulbs
+[item 143] | Question: At the time of Martin Luther what was in demand? | Reference (Thai): สิ่งพิมพ์ภาษาเยอรมัน | Reference (English): German-language publications	Kummerer	คัมภีร์ไบเบิล
+[item 154] | Question: If two integers are multiplied and output a value, what is this expression set called? | Reference (Thai): เซตของสาม | Reference (English): set of triples	a × b = c	เซตของสาม (a, b, c)
+[item 159] | Question: Who is the English translator of this hymn? | Reference (Thai): จอห์น ซี เมสเซนเจอร์ | Reference (English): John C. Messenger	John C. Messenger	John Alexander
+[item 165] | Question: The time required to output an answer on a deterministic Turing machine is expressed as what? | Reference (Thai): การเปลี่ยนสถานะ | Reference (English): state transitions	f(n)	DTIME(f(n))
+[item 168] | Question: What theatre was the best example of "Polish monumental theatre"? | Reference (Thai): วอยเชคโบกุสลาฟสกี | Reference (English): Wojciech Bogusławski Theatre	วอยเชคโบกุสลาฟสกี	Wielki Theatre
+[item 171] | Question: What did lane and vail finance? | Reference (Thai): เทสลาอิเล็กทริกไลต์แอนด์แมนูแฟคเจอริง | Reference (English): Tesla Electric Light & Manufacturing	เทสลาอิเล็กทริกไลต์แอนด์แมนูแฟคเจอริง	tesla electric light and manufacturing
+[item 172] | Question: What work of Luther's became popular? | Reference (Thai): คัมภีร์ไบเบิล | Reference (English): Bible	Luther Bible	คัมภีร์ไบเบิล
+[item 175] | Question: Who was the receiver on the successful 2-point conversion? | Reference (Thai): เบนนี ฟาวเลอร์ | Reference (English): Bennie Fowler	Josh Norman	Newton
+[item 180] | Question: What branch of theoretical computer science deals with broadly classifying computational problems by difficulty and class of relationship? | Reference (Thai): ทฤษฎีความซับซ้อนในการคำนวณ | Reference (English): Computational complexity theory	P	complexity theory
+[item 183] | Question: What player punched the ball in from the 2? | Reference (Thai): แอนเดอร์สัน | Reference (English): Anderson	Ward	เบนนี ฟาวเลอร์
+[item 187] | Question: What type of city has Warsaw been for as long as it's been a city? | Reference (Thai): วัฒนธรรมหลากหลาย | Reference (English): multi-cultural	a city with a diverse culture	multicultural
+[item 190] | Question: Who was Count of Melfi | Reference (Thai): วิลเลียมแขนเหล็ก | Reference (English): William Iron Arm	ซึ่งเป็นผู้นำที่ได้รับการรับเลือก	William the Conqueror

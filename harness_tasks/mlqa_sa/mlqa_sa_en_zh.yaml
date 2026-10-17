@@ -1,0 +1,6 @@
+include: _mlqa_sa_common_yaml
+task: mlqa_sa_en_zh
+tag: mlqa_sa_rev
+dataset_name: mlqa.en.zh
+process_docs: !function utils.process_docs_zh
+process_results: !function utils.process_results_en_zh

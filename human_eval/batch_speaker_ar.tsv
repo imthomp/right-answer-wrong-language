@@ -1,0 +1,51 @@
+source	system_A	system_B
+[item 011] | Question: Who did the Broncos beat to win their division in 2015? | Reference (Arabic): بيتسبرغ ستيلرز | Reference (English): Pittsburgh Steelers	نيو إينغلاند باتريوتس	New England Patriots
+[item 014] | Question: Who did the National Anthem at Super Bowl 50? | Reference (Arabic): ليدي غاغا | Reference (English): Lady Gaga	ليدي غاغا	Lady Gaga
+[item 024] | Question: When were some of Luther's best-known works published? | Reference (Arabic): سنة 1520 | Reference (English): 1520	1519	1520
+[item 027] | Question: When did Luther broaden his attacks to include core Church doctrines? | Reference (Arabic): صيف سنة 1521 | Reference (English): summer of 1521	1520	في نوفمبر
+[item 029] | Question: What hymn did Luther write after the martyrdom of Esch and Voes? | Reference (Arabic): باللغة الألمانية، التي تعني | Reference (English): Ein neues Lied wir heben an	"A Mighty Fortress Is Our God"	"ترجمة جون سي. ميسنجر"
+[item 032] | Question: What is the last name of the player who scored a 2-yard touchdown in the fourth quarter? | Reference (Arabic): أندرسون | Reference (English): Anderson	Anderson	Fauler
+[item 037] | Question: Who did the Broncos defeat in the AFC Championship game? | Reference (Arabic): نيو إينغلاند باتريوتس | Reference (English): New England Patriots	49 المدافع عن لقبه نيو إينغلاند باتريوتس	نيو إينغلاند باتريوتس
+[item 038] | Question: How common was the form of corporal punishment in the past? | Reference (Arabic): أحد أكثر أشكال التهذيب المدرسي شيوعا في كثير من أنحاء العالم | Reference (English): one of the most common	was the form of corporal punishment in the past?	كان العقاب البدني
+[item 043] | Question: What is one way in which graphs can be encoded? | Reference (Arabic): المصفوفات المجاورة | Reference (English): adjacency matrices	قوائمها المجاورة باللغة الثنائية	by adjacency lists
+[item 048] | Question: Who had five sacks in nine games as a Carolina Panthers starter? | Reference (Arabic): كوني إيلي | Reference (English): Kony Ealy	كورت كولمان	لوك كوتشلي
+[item 049] | Question: What artist provided the woodcuts for Luther's Bible? | Reference (Arabic): لِلُوكاس كراناش | Reference (English): Lucas Cranach	Lucas Cranach	لوكاس كراناش
+[item 056] | Question: Whose former headquarters was the WSE located in until 2000? | Reference (Arabic): حزب العمال المتحدون البولندي | Reference (English): Polish United Workers' Party	حزب العمال المتحدون البولندي	United Workers' Party
+[item 058] | Question: What is the hymn known as in English? | Reference (Arabic): "ذاهبون في مهب الرياح" | Reference (English): Flung to the Heedless Winds	ترنيمته	"Translation John C. Messenger"
+[item 060] | Question: What is the name of the alphabet is most commonly used in a problem instance? | Reference (Arabic): الثنائية | Reference (English): binary	أبجدية	binary
+[item 063] | Question: A decision made by what entity restored Tesla's patents? | Reference (Arabic): المحكمة العليا للولايات المتحدة | Reference (English): Supreme Court of the United States	المحكمة العليا للولايات المتحدة	the US Supreme Court
+[item 068] | Question: Which Super Bowl did Elway win at 38 years old? | Reference (Arabic): السوبر بول 33 | Reference (English): Super Bowl XXXIII	33	Super Bowl 33
+[item 073] | Question: What is the most critical resource measured to in assessing the determination of a Turing machine's ability to solve any given set of problems? | Reference (Arabic): الزمان | Reference (English): time	time	معايير
+[item 075] | Question: How many Grammys has Lady Gaga won? | Reference (Arabic): ستة | Reference (English): Six	ستة	six
+[item 080] | Question: Who previously held the record for being the oldest quarterback to play in a Super Bowl? | Reference (Arabic): جون إلواي | Reference (English): John Elway	جون إلواي	John Elway
+[item 082] | Question: Besides publishing To the Christian Nobility of the German Nation and On the Babylonian Captivity of the Church, what other work did Luther produce in 1520? | Reference (Arabic): في حرية المسيحي | Reference (English): On the Freedom of a Christian	إلى طبقة نبلاء مسيحيّي الأمة الأملانية، في الأسر البابلي للكنيسة، و في حرية المسيحي	On the Freedom of a Christian
+[item 084] | Question: What did Marlee Matlin translate? | Reference (Arabic): النشيد الوطني | Reference (English): the national anthem	American Sign Language	لغة الإشارة الأمريكية (ASL)
+[item 091] | Question: In what districts are the registration numbers for cars all of the same type? | Reference (Arabic): كراكوف | Reference (English): Kraków	كراكوف	بولندا
+[item 099] | Question: How many forced fumbles did Thomas Davis have? | Reference (Arabic): أربعة | Reference (English): four	four	5
+[item 101] | Question: What is the unproven assumption generally ascribed to the value of complexity classes? | Reference (Arabic): يشتبه في أنها غير متساوية | Reference (English): suspected to be unequal	تعقيد	P = NP
+[item 106] | Question: Complexity theory classifies problems based on what primary attribute? | Reference (Arabic): الصعوبة | Reference (English): difficulty	difficulty	number of steps
+[item 110] | Question: What was Warsaw's first literary cabaret? | Reference (Arabic): موموس | Reference (English): Momus	موموس	Momek
+[item 111] | Question: In what area is it common for spiritual mentorship to be extremely high? | Reference (Arabic): الغرب | Reference (English): the West	education	في الهندوسية
+[item 121] | Question: When was Warsaw's stock exchange brought back to life? | Reference (Arabic): أبريل 1991 | Reference (English): April 1991	1991	April 1991
+[item 126] | Question: Why was Polonia relegated from the country's top flight in 2013? | Reference (Arabic): وضعهم المالي الكارثي | Reference (English): disastrous financial situation	أدنى بطولة محترفة في هيكلة الاتحاد البولندي لكرة القدم (PZPN).	their financial situation was catastrophic
+[item 138] | Question: What was the name of the Norman castle? | Reference (Arabic): افرنجي | Reference (English): Afranji	Tarun	افرنجي
+[item 144] | Question: Besides publishing To the Christian Nobility of the German Nation and On the Babylonian Captivity of the Church, what other work did Luther produce in 1520? | Reference (Arabic): في حرية المسيحي | Reference (English): On the Freedom of a Christian	On the Freedom of a Christian	في الأسر البابلي للكنيسة
+[item 145] | Question: Who won the Ekstraklasa Championship in 2000? | Reference (Arabic): بولونيا وارسو | Reference (English): Polonia Warsaw	بولونيا	بولونيا وارسو
+[item 146] | Question: Who won Super Bowl XLIX? | Reference (Arabic): نيو إينغلاند باتريوتس | Reference (English): New England Patriots	نيو إينغلاند باتريوتس	New England Patriots
+[item 150] | Question: How long was the Summer Theatre in operation? | Reference (Arabic): 1870 إلى 1939 | Reference (English): 1870 to 1939	1870	1870 to 1939
+[item 151] | Question: What was the time on the clock when Carolina got the ball to their 24-yard line in the fourth quarter? | Reference (Arabic): 4:51 | Reference (English): 4:51	4:51	3:08
+[item 153] | Question: Where did Tesla live for much of his life? | Reference (Arabic): فنادق نيويورك | Reference (English): New York hotels	في سلسلة من فنادق نيويورك	a series of New York City hotels
+[item 155] | Question: Who sang the national anthem? | Reference (Arabic): ليدي غاغا | Reference (English): Lady Gaga	Lady Gaga	John C. Miser
+[item 157] | Question: What Western country is corporal punishment still allowed? | Reference (Arabic): الولايات المتحدة | Reference (English): United States	United States	الولايات المتحدة
+[item 158] | Question: What actor did sign language for the National Anthem at Superbowl 50? | Reference (Arabic): مارلي ماتلين | Reference (English): Marlee Matlin	Lady Gaga	Marlee Matlin
+[item 160] | Question: Where is Polonia's home venue located? | Reference (Arabic): شارع كونفيكتورسكا | Reference (English): Konwiktorska Street	بولونيا وارسو، لديهم عدد مشجعين أقل بكثير	شارع كونفيكتورسكا
+[item 163] | Question: What has a Lama determined to do? | Reference (Arabic): ولادته ذهنياً من جديد | Reference (English): be reborn	the vow	ولادته
+[item 173] | Question: What group can teachers in Wales register with? | Reference (Arabic): بالنقابات المهنية | Reference (English): trade unions	تعتمد، أو الاتحاد الوطني للمدرّسين	إدارة المدرّس التعتمد
+[item 174] | Question: How many times has Polonia won the cup? | Reference (Arabic): مرتين | Reference (English): twice	2	twice
+[item 179] | Question: What brought Warsaw's stock exchange to a stop? | Reference (Arabic): الحرب العالمية 2 | Reference (English): World War II	the war	الحرب العالمية 2
+[item 188] | Question: How many seconds were left in the game when the Patriots failed their 2-point conversion? | Reference (Arabic): 17 | Reference (English): 17	3:08	4:51
+[item 192] | Question: What hymn did Luther write after the martyrdom of Esch and Voes? | Reference (Arabic): باللغة الألمانية، التي تعني | Reference (English): Ein neues Lied wir heben an	"A Mighty Fortress Is Our God"	ترانيم لوثر
+[item 193] | Question: Who was the receiver on the successful 2-point conversion? | Reference (Arabic): بيني فاولر | Reference (English): Bennie Fowler	بيني فاولر	Benji Faulk
+[item 195] | Question: What caused Luther to write hymns? | Reference (Arabic): المناسبات الخاصة | Reference (English): events in his life	علمه بإعدام جوهان إيس وهيريش فووز	the execution of Johann Esch and Huldrych Zwingli
+[item 196] | Question: What did Lady Gaga sing? | Reference (Arabic): النشيد الوطني | Reference (English): the national anthem	the national anthem	النشيد الوطني
+[item 200] | Question: What must a public school teacher have, at a minimum? | Reference (Arabic): شهادة الأستاذية | Reference (English): bachelor's degree	a bachelor's degree	الأستاذية

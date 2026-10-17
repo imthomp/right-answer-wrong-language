@@ -1,0 +1,8 @@
+# Closed-book control: identical to mlqa_sa_de_en (prompt format, generation, scoring) but the passage is
+# left empty, so any credit comes from the model's own knowledge, not from reading.
+include: _mlqa_sa_common_yaml
+task: mlqa_sa_cb_de_en
+tag: mlqa_sa_cb
+dataset_name: mlqa.de.en
+doc_to_text: "Context: \n\nQuestion: {{question}}\n\nAnswer:"
+process_results: !function utils.process_results_de

@@ -1,0 +1,51 @@
+source	system_A	system_B
+[item 008] | Question: Who fumbled the ball on 3rd-and-9? | Reference (Hindi): न्यूटन | Reference (English): Newton	Miller	बॉल
+[item 009] | Question: Who led the Panthers in sacks? | Reference (Hindi): कावन शॉर्ट | Reference (English): Kawann Short	11	17
+[item 010] | Question: When was Marconi's radio demonstration? | Reference (Hindi): 1901 | Reference (English): 1901	1901	1903
+[item 015] | Question: What did Luther tell monks and nuns about their vows? | Reference (Hindi): शपथों को तोड़ | Reference (English): break their vows	they could break them without having committed a sin	प्रत्येक ईसाई पाप स्वीकारोक्ति करने वाला है
+[item 020] | Question: Who had five sacks in nine games as a Carolina Panthers starter? | Reference (Hindi): कोनी एलियल | Reference (English): Kony Ealy	ल्यूक क्युचली	Thomas Davis
+[item 030] | Question: What helped the Lama determine to be reborn? | Reference (Hindi): फोवा और सिद्धी | Reference (English): phowa and siddhi	पुनर्जन्म हुआ निर्धारित करते हैं	सिद्धी
+[item 033] | Question: What is the last name of the player who finally recovered the ball Newton lost in the fourth quarter? | Reference (Hindi): वार्ड | Reference (English): Ward	Miller	Ward
+[item 035] | Question: In the encoding of mathematical objects, what is the way in which integers are commonly expressed? | Reference (Hindi): बाइनरी नोटेशन | Reference (English): binary notation	बाइनरी नोटेशन	बाइनरी नोटेशन में
+[item 040] | Question: How many balls did Josh Norman intercept? | Reference (Hindi): चार | Reference (English): four	four	चार
+[item 042] | Question: Why was Polonia relegated from the country's top flight in 2013? | Reference (Hindi): ख़राब वित्तीय स्थिति | Reference (English): disastrous financial situation	उनकी ख़राब वित्तीय स्थिति की वजह से	their poor financial situation
+[item 047] | Question: What was the last name of the player who took the ball away from Newton late in the fourth quarter? | Reference (Hindi): मिलर | Reference (English): Miller	Ward	Miller
+[item 050] | Question: What is the Saxon Garden in Polish? | Reference (Hindi): ओरगॉस्क सास्की | Reference (English): Ogród Saski	सास्की	ओरगॉस्क सास्की
+[item 052] | Question: What actor did sign language for the National Anthem at Superbowl 50? | Reference (Hindi): मार्ली मैटलिन | Reference (English): Marlee Matlin	मार्ली मैटलिन	Marlee Matlin
+[item 053] | Question: Who went to Wittenberg to hear Luther speak? | Reference (Hindi): विद्यार्थी | Reference (English): Students	भीड़	a crowd of students
+[item 059] | Question: What were the names of Tesla's new partners? | Reference (Hindi): रॉबर्ट लेन और बेंजामिन वेल | Reference (English): Robert Lane and Benjamin Vail	रॉबर्ट लेन और बेंजामिन वेल	Robert Len and Benjamin F. Ward
+[item 061] | Question: What is an expression that can be used to illustrate the suspected inequality of complexity classes? | Reference (Hindi): P ⊆ NP ⊆ PP ⊆ PSPACE | Reference (English): P ⊆ NP ⊆ PP ⊆ PSPACE	P, NP के बराबर नहीं है	P ⊆ NP ⊆ PP ⊆ PSPACE
+[item 076] | Question: What did Marlee Matlin translate? | Reference (Hindi): राष्ट्रगान | Reference (English): the national anthem	American Sign Language	अमेरिकी सांकेतिक भाषा
+[item 077] | Question: What is the name of a Bodhisattva vow? | Reference (Hindi): तुलकु | Reference (English): Tulku	tulkus	तुलकु
+[item 078] | Question: Who was the leader when the Franks entered the Euphrates valley? | Reference (Hindi): ओरसेल | Reference (English): Oursel	Orselle	ओरसेल
+[item 079] | Question: What is the unproven assumption generally ascribed to the value of complexity classes? | Reference (Hindi): के असमान | Reference (English): suspected to be unequal	P ⊆ NP ⊆ PP ⊆ PSPACE, but it is not known whether P = PSPACE.	P ⊆ NP ⊆ PP ⊆ PSPACE, लेकिन यह संभव है कि P = PSPACE।
+[item 094] | Question: Who sang the national anthem? | Reference (Hindi): लेडी गागा | Reference (English): Lady Gaga	Lady Gaga	लेडी गागा
+[item 098] | Question: Who did the Broncos defeat in the AFC Championship game? | Reference (Hindi): न्यू इंग्लैंड पैट्रिओट्स | Reference (English): New England Patriots	New England	पिट्सबर्ग स्टीलर्स
+[item 103] | Question: What is the name of a teacher in Tibetan Buddhism? | Reference (Hindi): लामा | Reference (English): Lama	lama	लामा
+[item 104] | Question: What did lane and vail finance? | Reference (Hindi): टेस्ला इलेक्ट्रिक लाइट एंड मैन्युफैक्चरिंग | Reference (English): Tesla Electric Light & Manufacturing	टेस्ला इलेक्ट्रिक लाइट एंड मैन्युफैक्चरिंग को फाइनेंस करने के लिए सहमत हुए।	a company
+[item 115] | Question: What did Tesla first receive after starting his company? | Reference (Hindi): पेटेंट | Reference (English): patents	पेटेंट	पेटेंट था।
+[item 116] | Question: Where can the complexity classes RP, BPP, PP, BQP, MA, and PH be located? | Reference (Hindi): के बीच कई ज्ञात जटिलता वर्ग | Reference (English): between P and PSPACE	one class	in one class
+[item 119] | Question: What is another term for the string of a problem instance? | Reference (Hindi): बिटस्ट्रिंग्स | Reference (English): bitstrings	अवस्था	bitstring
+[item 120] | Question: Who won Super Bowl XLIX? | Reference (Hindi): न्यू इंग्लैंड पैट्रिओट्स | Reference (English): New England Patriots	New England Patriots	न्यू इंग्लैंड पैट्रिओट्स
+[item 125] | Question: Who did the Super Bowl 50 National Anthem? | Reference (Hindi): लेडी गागा | Reference (English): Lady Gaga	Lady Gaga	छह बार की ग्रैमी विजेता और अकादमी पुरस्कार के लिए नामांकित लेडी गागा
+[item 129] | Question: Who did the Broncos beat tp become the AFC champions? | Reference (Hindi): न्यू इंग्लैंड पैट्रिओट्स | Reference (English): New England Patriots	New England Patriots	न्यू इंग्लैंड पैट्रिओट्स
+[item 131] | Question: What brought Warsaw's stock exchange to a stop? | Reference (Hindi): द्वितीय विश्व युद्ध | Reference (English): World War II	द्वितीय विश्व युद्ध	World War II
+[item 135] | Question: What branch of theoretical computer science deals with broadly classifying computational problems by difficulty and class of relationship? | Reference (Hindi): कम्प्यूटेशनल जटिलता सिद्धांत | Reference (English): Computational complexity theory	computational complexity	सिद्धांतिक कंप्यूटर विज्ञान
+[item 139] | Question: Who previously held the record for being the oldest quarterback to play in a Super Bowl? | Reference (Hindi): जॉन एलवे | Reference (English): John Elway	जॉन एलवे	John Elway
+[item 140] | Question: In the encoding of mathematical objects, what is the way in which integers are commonly expressed? | Reference (Hindi): बाइनरी नोटेशन | Reference (English): binary notation	बाइनरी नोटेशन	binary notation
+[item 141] | Question: What has a Lama determined to do? | Reference (Hindi): पुनर्जन्म हुआ | Reference (English): be reborn	पुनर्जन्म	प्रायः कई बार उनके बोधिसत्व के व्रत, जिसे तुलकु कहा जाता है, को जारी रखने के लिए जानबूझ कर
+[item 147] | Question: Complexity theory classifies problems based on what primary attribute? | Reference (Hindi): कठिनाई | Reference (English): difficulty	कठिनाई	difficulty
+[item 149] | Question: When did people once again start to show an interest in Tesla? | Reference (Hindi): 1990 के दशक | Reference (English): 1990s	1990s	1960 में
+[item 152] | Question: What did Tesla Electric Light & Manufacturing do? | Reference (Hindi): टेस्ला द्वारा डिज़ाइन किए गए इलेक्ट्रिकल आर्क लाइट आधारित रोशनी प्रणाली इनस्टॉल किए | Reference (English): installed electrical arc light based illumination systems designed by Tesla	design and manufacture electric light bulbs	install electric arc light systems
+[item 156] | Question: What is the second level of territorial division in Poland? | Reference (Hindi): काउंटियों या पॉविएट्स | Reference (English): counties or powiats	poviat	pówiat
+[item 161] | Question: Who won Super Bowl XLIX? | Reference (Hindi): न्यू इंग्लैंड पैट्रिओट्स | Reference (English): New England Patriots	New England Patriots	न्यू इंग्लैंड पैट्रिओट्स
+[item 162] | Question: Where was the Summer Theatre located? | Reference (Hindi): सैक्सन गार्डन | Reference (English): Saxon Garden	कॉम्प्लेक्स में मोमस	Saxon Garden
+[item 166] | Question: In what language was most of the statement written? | Reference (Hindi): लैटिन | Reference (English): Latin	लैटिन	Latin
+[item 169] | Question: At the time of Martin Luther what was in demand? | Reference (Hindi): जर्मन भाषा के प्रकाशनों | Reference (English): German-language publications	प्रकाशित लूथर का बाइबिल संस्करण	जर्मन भाषा के प्रकाशनों
+[item 176] | Question: Who did the Broncos beat tp become the AFC champions? | Reference (Hindi): न्यू इंग्लैंड पैट्रिओट्स | Reference (English): New England Patriots	23–16 से हराया।	न्यू इंग्लैंड के 2-अंक के रूपांतरण के प्रयास के एक पास को इंटरसेप्ट करके
+[item 177] | Question: What caused Luther to write hymns? | Reference (Hindi): उसके जीवन की घटनाओं | Reference (English): events in his life	लूथर के विचारों के लिए शहीद किया जाने वाला पहला व्यक्ति था जिसने लूथर को भजन Ein venues Lied	his execution
+[item 178] | Question: Who is the English translator of this hymn? | Reference (Hindi): जॉन सी. मेसेंजर | Reference (English): John C. Messenger	John C. Messenger	जॉन सी. मेसेंजर
+[item 181] | Question: Who was the Panthers' tackle leader for 2015? | Reference (Hindi): ल्यूक क्युचली। | Reference (English): Luke Kuechly.	Kawann Short	Greg Hardy
+[item 185] | Question: When did Luther broaden his attacks to include core Church doctrines? | Reference (Hindi): 1521 की गर्मी | Reference (English): summer of 1521	1521	1521 summer
+[item 186] | Question: Who was Count of Melfi | Reference (Hindi): विलियम आयरन आर्म | Reference (English): William Iron Arm	William Iron Arm	ड्रोगो
+[item 199] | Question: How many 2015 season interceptions did the Panthers' defense get? | Reference (Hindi): 24 | Reference (English): 24	308	24

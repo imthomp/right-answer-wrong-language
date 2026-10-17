@@ -1,0 +1,201 @@
+source	system_A	system_B
+[item 001] | Question: How many seconds were left in the game when the Patriots failed their 2-point conversion? | Reference (Thai): 17 | Reference (English): 17	17 วินาที	17
+[item 002] | Question: What is another term for the string of a problem instance? | Reference (Chinese): 位串 | Reference (English): bitstrings	字母表	字符串
+[item 003] | Question: What was produced at tesla's company? | Reference (Thai): ระบบส่องสว่างโดยใช้แสงจากการอาร์กไฟฟ้า | Reference (English): electrical arc light based illumination systems	ระบบส่องสว่างโดยใช้แสงจากการอาร์กไฟฟ้า	ดอกเตอร์ ฮู
+[item 004] | Question: Who received a bid in 1915? | Reference (Thai): เอดิสัน | Reference (English): Edison	เอดิสัน	Edison
+[item 005] | Question: What Panther defender was called for holding on third down? | Reference (Thai): จอช นอร์แมน | Reference (English): Josh Norman	Josh Norman	Newton
+[item 006] | Question: In what year did Tesla receive a Nobel Prize bid? | Reference (Thai): 1937 | Reference (English): 1937	1914	1915
+[item 007] | Question: In what language was most of the statement written? | Reference (Chinese): 拉丁语 | Reference (English): Latin	拉丁语	Latin
+[item 008] | Question: Who fumbled the ball on 3rd-and-9? | Reference (Hindi): न्यूटन | Reference (English): Newton	Miller	बॉल
+[item 009] | Question: Who led the Panthers in sacks? | Reference (Hindi): कावन शॉर्ट | Reference (English): Kawann Short	11	17
+[item 010] | Question: When was Marconi's radio demonstration? | Reference (Hindi): 1901 | Reference (English): 1901	1901	1903
+[item 011] | Question: Who did the Broncos beat to win their division in 2015? | Reference (Arabic): بيتسبرغ ستيلرز | Reference (English): Pittsburgh Steelers	نيو إينغلاند باتريوتس	New England Patriots
+[item 012] | Question: What helped the Lama determine to be reborn? | Reference (Thai): พระวรสารและสิทธิ | Reference (English): phowa and siddhi	ตุลกุินสหราชอาณาจักร	many times
+[item 013] | Question: What is the NASUWT? | Reference (Chinese): 工会 | Reference (English): trade unions	工会	NUT
+[item 014] | Question: Who did the National Anthem at Super Bowl 50? | Reference (Arabic): ليدي غاغا | Reference (English): Lady Gaga	ليدي غاغا	Lady Gaga
+[item 015] | Question: What did Luther tell monks and nuns about their vows? | Reference (Hindi): शपथों को तोड़ | Reference (English): break their vows	they could break them without having committed a sin	प्रत्येक ईसाई पाप स्वीकारोक्ति करने वाला है
+[item 016] | Question: What U.S. entity said that corporal punishment was Constitutional? | Reference (Chinese): 美国最高法院 | Reference (English): US Supreme Court	最高法院	美国最高法院
+[item 017] | Question: Is the focus on spiritual mentorship in Hinduism high or low? | Reference (Thai): สูงมาก | Reference (English): extremely high	high	สูงมาก
+[item 018] | Question: Who designed the illumination systems that Tesla Electric Light & Manufacturing installed? | Reference (Chinese): 特斯拉 | Reference (English): Tesla	Marconi	马可尼
+[item 019] | Question: Because of certain statements what was the believed state of his religious views? | Reference (Chinese): 不确定 | Reference (English): uncertain	not certain	uncertain
+[item 020] | Question: Who had five sacks in nine games as a Carolina Panthers starter? | Reference (Hindi): कोनी एलियल | Reference (English): Kony Ealy	ल्यूक क्युचली	Thomas Davis
+[item 021] | Question: Who received a bid in 1915? | Reference (Chinese): 爱迪生 | Reference (English): Edison	Edison	爱迪生
+[item 022] | Question: How common was the form of corporal punishment in the past? | Reference (Thai): เป็นหนึ่งในรูปแบบการฝึกของโรงเรียนที่พบได้บ่อยที่สุด | Reference (English): one of the most common	ทั่วโลก	very common
+[item 023] | Question: What is the name of the alphabet is most commonly used in a problem instance? | Reference (Thai): ไบนารี | Reference (English): binary	binary	ไบนารี
+[item 024] | Question: When were some of Luther's best-known works published? | Reference (Arabic): سنة 1520 | Reference (English): 1520	1519	1520
+[item 025] | Question: What branch of theoretical computer science deals with broadly classifying computational problems by difficulty and class of relationship? | Reference (Chinese): 计算复杂性理论 | Reference (English): Computational complexity theory	computational complexity theory	计算复杂性理论
+[item 026] | Question: Peyton Manning took how many different teams to the Super Bowl? | Reference (Chinese): 两支 | Reference (English): two	2	two
+[item 027] | Question: When did Luther broaden his attacks to include core Church doctrines? | Reference (Arabic): صيف سنة 1521 | Reference (English): summer of 1521	1520	في نوفمبر
+[item 028] | Question: What may a Charter school require that their teachers meet the standards to be highly qualified by? | Reference (Chinese): “不让一个孩子掉队(No Child Left Behind)” | Reference (English): No Child Left Behind	their state	“not let a child fall behind”
+[item 029] | Question: What hymn did Luther write after the martyrdom of Esch and Voes? | Reference (Arabic): باللغة الألمانية، التي تعني | Reference (English): Ein neues Lied wir heben an	"A Mighty Fortress Is Our God"	"ترجمة جون سي. ميسنجر"
+[item 030] | Question: What helped the Lama determine to be reborn? | Reference (Hindi): फोवा और सिद्धी | Reference (English): phowa and siddhi	पुनर्जन्म हुआ निर्धारित करते हैं	सिद्धी
+[item 031] | Question: What Western country is corporal punishment still allowed? | Reference (Chinese): 美国 | Reference (English): United States	United States	美国
+[item 032] | Question: What is the last name of the player who scored a 2-yard touchdown in the fourth quarter? | Reference (Arabic): أندرسون | Reference (English): Anderson	Anderson	Fauler
+[item 033] | Question: What is the last name of the player who finally recovered the ball Newton lost in the fourth quarter? | Reference (Hindi): वार्ड | Reference (English): Ward	Miller	Ward
+[item 034] | Question: Who registered the most sacks on the team this season? | Reference (Thai): คาวันน์ ชอร์ต | Reference (English): Kawann Short	11	จาเรด อัลเลน
+[item 035] | Question: In the encoding of mathematical objects, what is the way in which integers are commonly expressed? | Reference (Hindi): बाइनरी नोटेशन | Reference (English): binary notation	बाइनरी नोटेशन	बाइनरी नोटेशन में
+[item 036] | Question: Who lost to the Broncos in the divisional round? | Reference (Chinese): 匹兹堡钢人队 | Reference (English): Pittsburgh Steelers	23–16	the Pittsburgh Steelers
+[item 037] | Question: Who did the Broncos defeat in the AFC Championship game? | Reference (Arabic): نيو إينغلاند باتريوتس | Reference (English): New England Patriots	49 المدافع عن لقبه نيو إينغلاند باتريوتس	نيو إينغلاند باتريوتس
+[item 038] | Question: How common was the form of corporal punishment in the past? | Reference (Arabic): أحد أكثر أشكال التهذيب المدرسي شيوعا في كثير من أنحاء العالم | Reference (English): one of the most common	was the form of corporal punishment in the past?	كان العقاب البدني
+[item 039] | Question: Which player was criticized for not jumping into the pile to recover the ball? | Reference (Thai): นิวตัน | Reference (English): Newton	Newton	นิวตัน
+[item 040] | Question: How many balls did Josh Norman intercept? | Reference (Hindi): चार | Reference (English): four	four	चार
+[item 041] | Question: What is another term for the string of a problem instance? | Reference (Chinese): 位串 | Reference (English): bitstrings	bit string	字符串
+[item 042] | Question: Why was Polonia relegated from the country's top flight in 2013? | Reference (Hindi): ख़राब वित्तीय स्थिति | Reference (English): disastrous financial situation	उनकी ख़राब वित्तीय स्थिति की वजह से	their poor financial situation
+[item 043] | Question: What is one way in which graphs can be encoded? | Reference (Arabic): المصفوفات المجاورة | Reference (English): adjacency matrices	قوائمها المجاورة باللغة الثنائية	by adjacency lists
+[item 044] | Question: Where can the complexity classes RP, BPP, PP, BQP, MA, and PH be located? | Reference (Thai): ระหว่าง P และ PSPACE | Reference (English): between P and PSPACE	between P and PSPACE	P
+[item 045] | Question: Who is the General Manager for the Broncos? | Reference (Thai): จอห์น เอลเวย์ | Reference (English): John Elway	marl	John Elway
+[item 046] | Question: Who upon arriving gave the original viking settlers a common identity? | Reference (Thai): รอลโล | Reference (English): Rollo	ชาวไวกิงผู้เข้ามาตั้งถิ่นฐานในยุคแรก ๆ	รอลโล
+[item 047] | Question: What was the last name of the player who took the ball away from Newton late in the fourth quarter? | Reference (Hindi): मिलर | Reference (English): Miller	Ward	Miller
+[item 048] | Question: Who had five sacks in nine games as a Carolina Panthers starter? | Reference (Arabic): كوني إيلي | Reference (English): Kony Ealy	كورت كولمان	لوك كوتشلي
+[item 049] | Question: What artist provided the woodcuts for Luther's Bible? | Reference (Arabic): لِلُوكاس كراناش | Reference (English): Lucas Cranach	Lucas Cranach	لوكاس كراناش
+[item 050] | Question: What is the Saxon Garden in Polish? | Reference (Hindi): ओरगॉस्क सास्की | Reference (English): Ogród Saski	सास्की	ओरगॉस्क सास्की
+[item 051] | Question: How much has a Lama agreed to be reborn? | Reference (Thai): หลายครั้ง | Reference (English): many times	มุ่งมั่นที่จะ เกิดใหม่	many times
+[item 052] | Question: What actor did sign language for the National Anthem at Superbowl 50? | Reference (Hindi): मार्ली मैटलिन | Reference (English): Marlee Matlin	मार्ली मैटलिन	Marlee Matlin
+[item 053] | Question: Who went to Wittenberg to hear Luther speak? | Reference (Hindi): विद्यार्थी | Reference (English): Students	भीड़	a crowd of students
+[item 054] | Question: Where is Polonia's home venue located? | Reference (Chinese): Konwiktorska 大街 | Reference (English): Konwiktorska Street	Konwiktorska 大街	Konwiktorska
+[item 055] | Question: When did people once again start to show an interest in Tesla? | Reference (Chinese): 20 世纪 90 年代 | Reference (English): 1990s	20 世纪 90 年代	20 世纪 90 年代以来
+[item 056] | Question: Whose former headquarters was the WSE located in until 2000? | Reference (Arabic): حزب العمال المتحدون البولندي | Reference (English): Polish United Workers' Party	حزب العمال المتحدون البولندي	United Workers' Party
+[item 057] | Question: Whose English translation of the Bible did the Luther Bible influence? | Reference (Chinese): 威廉·廷代尔 | Reference (English): William Tyndale	钦定版圣经	William Tyndale
+[item 058] | Question: What is the hymn known as in English? | Reference (Arabic): "ذاهبون في مهب الرياح" | Reference (English): Flung to the Heedless Winds	ترنيمته	"Translation John C. Messenger"
+[item 059] | Question: What were the names of Tesla's new partners? | Reference (Hindi): रॉबर्ट लेन और बेंजामिन वेल | Reference (English): Robert Lane and Benjamin Vail	रॉबर्ट लेन और बेंजामिन वेल	Robert Len and Benjamin F. Ward
+[item 060] | Question: What is the name of the alphabet is most commonly used in a problem instance? | Reference (Arabic): الثنائية | Reference (English): binary	أبجدية	binary
+[item 061] | Question: What is an expression that can be used to illustrate the suspected inequality of complexity classes? | Reference (Hindi): P ⊆ NP ⊆ PP ⊆ PSPACE | Reference (English): P ⊆ NP ⊆ PP ⊆ PSPACE	P, NP के बराबर नहीं है	P ⊆ NP ⊆ PP ⊆ PSPACE
+[item 062] | Question: What was the name of the company the businessmen financed? | Reference (Chinese): 特斯拉电力照明与制造公司 | Reference (English): Tesla Electric Light & Manufacturing	Tesla Electric Light and Manufacturing	特斯拉电力照明与制造公司
+[item 063] | Question: A decision made by what entity restored Tesla's patents? | Reference (Arabic): المحكمة العليا للولايات المتحدة | Reference (English): Supreme Court of the United States	المحكمة العليا للولايات المتحدة	the US Supreme Court
+[item 064] | Question: How many times has Polonia won the cup? | Reference (Thai): สองครั้ง | Reference (English): twice	สองครั้ง	two
+[item 065] | Question: Who first sent radio waves across the Atlantic? | Reference (Thai): กูลเยลโม มาร์โกนี | Reference (English): Guglielmo Marconi	เทสลา	Guglielmo Marconi
+[item 066] | Question: What is the term for a task that generally lends itself to being solved by a computer? | Reference (Thai): โจทย์ปัญหาในการคำนวณ | Reference (English): computational problems	computational complexity	โจทย์ปัญหาในการคำนวณ
+[item 067] | Question: What did the popularity of Luther's translation contribute to? | Reference (Thai): วิวัฒนาการของภาษาและวรรณกรรมเยอรมัน | Reference (English): evolution of the German language and literature	วิวัฒนาการของภาษาและวรรณกรรมเยอรมัน	the development of German language and literature
+[item 068] | Question: Which Super Bowl did Elway win at 38 years old? | Reference (Arabic): السوبر بول 33 | Reference (English): Super Bowl XXXIII	33	Super Bowl 33
+[item 069] | Question: Who is the English translator of this hymn? | Reference (Chinese): 约翰·C·梅信格 | Reference (English): John C. Messenger	John C. Merck	John C. Merser
+[item 070] | Question: What has a Lama determined to do? | Reference (Chinese): 投胎 | Reference (English): be reborn	投胎	have conscious decisions to reincarnate
+[item 071] | Question: When were Tesla's patents restored? | Reference (Thai): 1943 | Reference (English): 1943	1904	1943
+[item 072] | Question: What was the last name of the player who took the ball away from Newton late in the fourth quarter? | Reference (Thai): มิลเลอร์ | Reference (English): Miller	Wor	Ward
+[item 073] | Question: What is the most critical resource measured to in assessing the determination of a Turing machine's ability to solve any given set of problems? | Reference (Arabic): الزمان | Reference (English): time	time	معايير
+[item 074] | Question: What are the attacks on teachers causing? | Reference (Thai): ความกังวล | Reference (English): concern	ความกังวล ที่เพิ่มมากขึ้คือการโจมตีครูในโรงเรียนเวลส์ซึ่งถึงจุดสูงสุดตลอดกาล ระหว่างปี 2005 และ 2010	ความกังวล
+[item 075] | Question: How many Grammys has Lady Gaga won? | Reference (Arabic): ستة | Reference (English): Six	ستة	six
+[item 076] | Question: What did Marlee Matlin translate? | Reference (Hindi): राष्ट्रगान | Reference (English): the national anthem	American Sign Language	अमेरिकी सांकेतिक भाषा
+[item 077] | Question: What is the name of a Bodhisattva vow? | Reference (Hindi): तुलकु | Reference (English): Tulku	tulkus	तुलकु
+[item 078] | Question: Who was the leader when the Franks entered the Euphrates valley? | Reference (Hindi): ओरसेल | Reference (English): Oursel	Orselle	ओरसेल
+[item 079] | Question: What is the unproven assumption generally ascribed to the value of complexity classes? | Reference (Hindi): के असमान | Reference (English): suspected to be unequal	P ⊆ NP ⊆ PP ⊆ PSPACE, but it is not known whether P = PSPACE.	P ⊆ NP ⊆ PP ⊆ PSPACE, लेकिन यह संभव है कि P = PSPACE।
+[item 080] | Question: Who previously held the record for being the oldest quarterback to play in a Super Bowl? | Reference (Arabic): جون إلواي | Reference (English): John Elway	جون إلواي	John Elway
+[item 081] | Question: Who was Count of Melfi | Reference (Chinese): 铁壁威廉 (William Iron Arm) | Reference (English): William Iron Arm	欧特维尔的坦克雷德	铁壁威廉
+[item 082] | Question: Besides publishing To the Christian Nobility of the German Nation and On the Babylonian Captivity of the Church, what other work did Luther produce in 1520? | Reference (Arabic): في حرية المسيحي | Reference (English): On the Freedom of a Christian	إلى طبقة نبلاء مسيحيّي الأمة الأملانية، في الأسر البابلي للكنيسة، و في حرية المسيحي	On the Freedom of a Christian
+[item 083] | Question: Besides publishing To the Christian Nobility of the German Nation and On the Babylonian Captivity of the Church, what other work did Luther produce in 1520? | Reference (Chinese): 《论基督教的自由》 | Reference (English): On the Freedom of a Christian	《论基督教的自由》	On the Freedom of a Christian
+[item 084] | Question: What did Marlee Matlin translate? | Reference (Arabic): النشيد الوطني | Reference (English): the national anthem	American Sign Language	لغة الإشارة الأمريكية (ASL)
+[item 085] | Question: Peyton Manning took how many different teams to the Super Bowl? | Reference (Thai): สอง | Reference (English): two	สอง	two
+[item 086] | Question: What is the name of the spiritual teacher in Hinduism? | Reference (Chinese): 古鲁(guru) | Reference (English): guru	古鲁	古鲁(guru)
+[item 087] | Question: Who did the Broncos beat in the divisional game? | Reference (Chinese): 匹兹堡钢人队 | Reference (English): Pittsburgh Steelers	23–16	Pittsburgh Steelers
+[item 088] | Question: In the US, who decides on the requirements for teachers? | Reference (Chinese): 每个州 | Reference (English): each state	每个州	public schools
+[item 089] | Question: What was the name of the leader ennobled by Henry III | Reference (Thai): โดรโก | Reference (English): Drogo	ดูซ์ เอต์ มาจิสเตร์ อิตาเลีย โคเมสก์ นอร์มันโนรุม โตติอุส อาปูเลีย เอต์ คาลาเบรีย	Serjeo
+[item 090] | Question: What is the expression used to identify any given series of problems capable of being solved within time on a deterministic Turing machine? | Reference (Chinese): DTIME(f(n)) | Reference (English): DTIME(f(n))	DTIME(f(n))	decision problem
+[item 091] | Question: In what districts are the registration numbers for cars all of the same type? | Reference (Arabic): كراكوف | Reference (English): Kraków	كراكوف	بولندا
+[item 092] | Question: Who do gurus control? | Reference (Thai): ลูกศิษย์ | Reference (English): their disciples	ลูกศิษย์	disciples
+[item 093] | Question: What is the last name of the player who scored a 2-yard touchdown in the fourth quarter? | Reference (Chinese): 安德森 | Reference (English): Anderson	Anderson	安德森
+[item 094] | Question: Who sang the national anthem? | Reference (Hindi): लेडी गागा | Reference (English): Lady Gaga	Lady Gaga	लेडी गागा
+[item 095] | Question: What is the name of a teacher in Tibetan Buddhism? | Reference (Chinese): 喇嘛 | Reference (English): Lama	喇嘛	lama
+[item 096] | Question: Who was the leader when the Franks entered the Euphrates valley? | Reference (Chinese): 奥赛尔 (Oursel) | Reference (English): Oursel	联邦铁路公司代表	奥赛尔
+[item 097] | Question: What was named "The Tesla" in his honor? | Reference (Thai): หน่วยเอสไอของความหนาแน่นฟลักซ์แม่เหล็ก | Reference (English): SI unit of magnetic flux density	SI unit of magnetic flux density	หน่วยเอสไอของความหนาแน่นฟลักซ์แม่เหล็ก
+[item 098] | Question: Who did the Broncos defeat in the AFC Championship game? | Reference (Hindi): न्यू इंग्लैंड पैट्रिओट्स | Reference (English): New England Patriots	New England	पिट्सबर्ग स्टीलर्स
+[item 099] | Question: How many forced fumbles did Thomas Davis have? | Reference (Arabic): أربعة | Reference (English): four	four	5
+[item 100] | Question: At the time of Martin Luther what was in demand? | Reference (Thai): สิ่งพิมพ์ภาษาเยอรมัน | Reference (English): German-language publications	คัมภีร์ไบเบิล	Kummerer
+[item 101] | Question: What is the unproven assumption generally ascribed to the value of complexity classes? | Reference (Arabic): يشتبه في أنها غير متساوية | Reference (English): suspected to be unequal	تعقيد	P = NP
+[item 102] | Question: What Western country is corporal punishment still allowed? | Reference (Chinese): 美国 | Reference (English): United States	美国	United States
+[item 103] | Question: What is the name of a teacher in Tibetan Buddhism? | Reference (Hindi): लामा | Reference (English): Lama	lama	लामा
+[item 104] | Question: What did lane and vail finance? | Reference (Hindi): टेस्ला इलेक्ट्रिक लाइट एंड मैन्युफैक्चरिंग | Reference (English): Tesla Electric Light & Manufacturing	टेस्ला इलेक्ट्रिक लाइट एंड मैन्युफैक्चरिंग को फाइनेंस करने के लिए सहमत हुए।	a company
+[item 105] | Question: Which Super Bowl did Elway win at 38 years old? | Reference (Thai): ซูเปอร์โบว์ลครั้งที่ 33 | Reference (English): Super Bowl XXXIII	ซูเปอร์โบว์ลครั้งที่ 33	Super Bowl XXXIII
+[item 106] | Question: Complexity theory classifies problems based on what primary attribute? | Reference (Arabic): الصعوبة | Reference (English): difficulty	difficulty	number of steps
+[item 107] | Question: What was Tesla's reputation in popular culture? | Reference (Chinese): 疯狂科学家 | Reference (English): mad scientist	a “crazy scientist” representative	his
+[item 108] | Question: How many 2015 season interceptions did the Panthers' defense get? | Reference (Chinese): 24 次 | Reference (English): 24	308	308分
+[item 109] | Question: Who has the record of being the oldest quarter back in any Super Bowl game? | Reference (Thai): เพย์ตัน แมนนิง | Reference (English): Peyton Manning	John Elway	จอห์น เอลเวย์
+[item 110] | Question: What was Warsaw's first literary cabaret? | Reference (Arabic): موموس | Reference (English): Momus	موموس	Momek
+[item 111] | Question: In what area is it common for spiritual mentorship to be extremely high? | Reference (Arabic): الغرب | Reference (English): the West	education	في الهندوسية
+[item 112] | Question: How many Grammys has Lady Gaga won? | Reference (Thai): หก | Reference (English): Six	six	หก
+[item 113] | Question: What is the most critical resource measured to in assessing the determination of a Turing machine's ability to solve any given set of problems? | Reference (Thai): เวลา | Reference (English): time	time	ความยาก
+[item 114] | Question: Who did the Super Bowl 50 National Anthem? | Reference (Thai): เลดีกากา | Reference (English): Lady Gaga	Lady Gaga	Peyton Manning
+[item 115] | Question: What did Tesla first receive after starting his company? | Reference (Hindi): पेटेंट | Reference (English): patents	पेटेंट	पेटेंट था।
+[item 116] | Question: Where can the complexity classes RP, BPP, PP, BQP, MA, and PH be located? | Reference (Hindi): के बीच कई ज्ञात जटिलता वर्ग | Reference (English): between P and PSPACE	one class	in one class
+[item 117] | Question: What work of Luther's became popular? | Reference (Thai): คัมภีร์ไบเบิล | Reference (English): Bible	Luther Bible	คัมภีร์ไบเบิล เวอร์ชั่นของลูเทอร์กลายเป็นที่นิยมและมีอิทธิพลอย่างรวดเร็ว
+[item 118] | Question: What did Tesla Electric Light & Manufacturing do? | Reference (Thai): ติดตั้ง ระบบส่องสว่างโดยใช้แสงจากการอาร์กไฟฟ้า ซึ่งออกแบบโดย เทสลา | Reference (English): installed electrical arc light based illumination systems designed by Tesla	design and manufacture of the first commercially successful light bulbs	ติดตั้ง ระบบส่องสว่างโดยใช้แสงจากการอาร์กไฟฟ้า
+[item 119] | Question: What is another term for the string of a problem instance? | Reference (Hindi): बिटस्ट्रिंग्स | Reference (English): bitstrings	अवस्था	bitstring
+[item 120] | Question: Who won Super Bowl XLIX? | Reference (Hindi): न्यू इंग्लैंड पैट्रिओट्स | Reference (English): New England Patriots	New England Patriots	न्यू इंग्लैंड पैट्रिओट्स
+[item 121] | Question: When was Warsaw's stock exchange brought back to life? | Reference (Arabic): أبريل 1991 | Reference (English): April 1991	1991	April 1991
+[item 122] | Question: What did the General Conference on Weights and Measures name after Tesla in 1960? | Reference (Chinese): SI 磁通量密度单位 | Reference (English): SI unit of magnetic flux density	tesla	SI 磁通量密度单位
+[item 123] | Question: What hymn did Luther write after the martyrdom of Esch and Voes? | Reference (Chinese): Ein neues Lied wir heben an | Reference (English): Ein neues Lied wir heben an	Ein neues Lied wir heben an	“ Ein neues Lied wir heben an ”
+[item 124] | Question: What actress did the ASL translation for the game? | Reference (Chinese): 玛丽·麦特琳 | Reference (English): Marlee Matlin	玛丽·麦特琳	Mary Matilyn Mouser
+[item 125] | Question: Who did the Super Bowl 50 National Anthem? | Reference (Hindi): लेडी गागा | Reference (English): Lady Gaga	Lady Gaga	छह बार की ग्रैमी विजेता और अकादमी पुरस्कार के लिए नामांकित लेडी गागा
+[item 126] | Question: Why was Polonia relegated from the country's top flight in 2013? | Reference (Arabic): وضعهم المالي الكارثي | Reference (English): disastrous financial situation	أدنى بطولة محترفة في هيكلة الاتحاد البولندي لكرة القدم (PZPN).	their financial situation was catastrophic
+[item 127] | Question: What did Marlee Matlin translate? | Reference (Thai): เพลงชาติ | Reference (English): the national anthem	American Sign Language	ภาษามือแบบอเมริกัน
+[item 128] | Question: Who was the receiver on the successful 2-point conversion? | Reference (Chinese): 本尼·福勒 | Reference (English): Bennie Fowler	Benji Royster	Anfernee Jennings
+[item 129] | Question: Who did the Broncos beat tp become the AFC champions? | Reference (Hindi): न्यू इंग्लैंड पैट्रिओट्स | Reference (English): New England Patriots	New England Patriots	न्यू इंग्लैंड पैट्रिओट्स
+[item 130] | Question: What was the name of the Norman castle? | Reference (Thai): อาฟรานจี | Reference (English): Afranji	อูร์เซล	อาฟรานจี
+[item 131] | Question: What brought Warsaw's stock exchange to a stop? | Reference (Hindi): द्वितीय विश्व युद्ध | Reference (English): World War II	द्वितीय विश्व युद्ध	World War II
+[item 132] | Question: What is the longest time that a teaching certificate is good for? | Reference (Chinese): 十年 | Reference (English): ten years	three years	十年
+[item 133] | Question: How did Luther describe the mass that was viewed as sacrifice? | Reference (Thai): ถูกตราหน้าว่าเป็นพวกบูชา | Reference (English): condemned as idolatry	ถูกตราหน้าว่าเป็นพวกบูชา	a gift
+[item 134] | Question: What was produced at tesla's company? | Reference (Thai): ระบบส่องสว่างโดยใช้แสงจากการอาร์กไฟฟ้า | Reference (English): electrical arc light based illumination systems	ระบบส่องสว่างโดยใช้แสงจากการอาร์กไฟฟ้า	light bulbs
+[item 135] | Question: What branch of theoretical computer science deals with broadly classifying computational problems by difficulty and class of relationship? | Reference (Hindi): कम्प्यूटेशनल जटिलता सिद्धांत | Reference (English): Computational complexity theory	computational complexity	सिद्धांतिक कंप्यूटर विज्ञान
+[item 136] | Question: In what area is it common for spiritual mentorship to be extremely high? | Reference (Chinese): 西方 | Reference (English): the West	非常高	those—against spiritual guidance
+[item 137] | Question: Who won the Ekstraklasa Championship in 2000? | Reference (Chinese): 华沙波兰人队 | Reference (English): Polonia Warsaw	Warsaw's Polonia team	Black Panthers
+[item 138] | Question: What was the name of the Norman castle? | Reference (Arabic): افرنجي | Reference (English): Afranji	Tarun	افرنجي
+[item 139] | Question: Who previously held the record for being the oldest quarterback to play in a Super Bowl? | Reference (Hindi): जॉन एलवे | Reference (English): John Elway	जॉन एलवे	John Elway
+[item 140] | Question: In the encoding of mathematical objects, what is the way in which integers are commonly expressed? | Reference (Hindi): बाइनरी नोटेशन | Reference (English): binary notation	बाइनरी नोटेशन	binary notation
+[item 141] | Question: What has a Lama determined to do? | Reference (Hindi): पुनर्जन्म हुआ | Reference (English): be reborn	पुनर्जन्म	प्रायः कई बार उनके बोधिसत्व के व्रत, जिसे तुलकु कहा जाता है, को जारी रखने के लिए जानबूझ कर
+[item 142] | Question: By what main attribute are computational problems classified utilizing computational complexity theory? | Reference (Chinese): 固有难度 | Reference (English): inherent difficulty	according to computational problems' inherent difficulty	固有难度
+[item 143] | Question: At the time of Martin Luther what was in demand? | Reference (Thai): สิ่งพิมพ์ภาษาเยอรมัน | Reference (English): German-language publications	Kummerer	คัมภีร์ไบเบิล
+[item 144] | Question: Besides publishing To the Christian Nobility of the German Nation and On the Babylonian Captivity of the Church, what other work did Luther produce in 1520? | Reference (Arabic): في حرية المسيحي | Reference (English): On the Freedom of a Christian	On the Freedom of a Christian	في الأسر البابلي للكنيسة
+[item 145] | Question: Who won the Ekstraklasa Championship in 2000? | Reference (Arabic): بولونيا وارسو | Reference (English): Polonia Warsaw	بولونيا	بولونيا وارسو
+[item 146] | Question: Who won Super Bowl XLIX? | Reference (Arabic): نيو إينغلاند باتريوتس | Reference (English): New England Patriots	نيو إينغلاند باتريوتس	New England Patriots
+[item 147] | Question: Complexity theory classifies problems based on what primary attribute? | Reference (Hindi): कठिनाई | Reference (English): difficulty	कठिनाई	difficulty
+[item 148] | Question: Other than his scientific achievements what was Tesla famous for? | Reference (Chinese): 表现力 | Reference (English): showmanship	his own projects,	流行文化中成为典型的“疯狂科学家”代表
+[item 149] | Question: When did people once again start to show an interest in Tesla? | Reference (Hindi): 1990 के दशक | Reference (English): 1990s	1990s	1960 में
+[item 150] | Question: How long was the Summer Theatre in operation? | Reference (Arabic): 1870 إلى 1939 | Reference (English): 1870 to 1939	1870	1870 to 1939
+[item 151] | Question: What was the time on the clock when Carolina got the ball to their 24-yard line in the fourth quarter? | Reference (Arabic): 4:51 | Reference (English): 4:51	4:51	3:08
+[item 152] | Question: What did Tesla Electric Light & Manufacturing do? | Reference (Hindi): टेस्ला द्वारा डिज़ाइन किए गए इलेक्ट्रिकल आर्क लाइट आधारित रोशनी प्रणाली इनस्टॉल किए | Reference (English): installed electrical arc light based illumination systems designed by Tesla	design and manufacture electric light bulbs	install electric arc light systems
+[item 153] | Question: Where did Tesla live for much of his life? | Reference (Arabic): فنادق نيويورك | Reference (English): New York hotels	في سلسلة من فنادق نيويورك	a series of New York City hotels
+[item 154] | Question: If two integers are multiplied and output a value, what is this expression set called? | Reference (Thai): เซตของสาม | Reference (English): set of triples	a × b = c	เซตของสาม (a, b, c)
+[item 155] | Question: Who sang the national anthem? | Reference (Arabic): ليدي غاغا | Reference (English): Lady Gaga	Lady Gaga	John C. Miser
+[item 156] | Question: What is the second level of territorial division in Poland? | Reference (Hindi): काउंटियों या पॉविएट्स | Reference (English): counties or powiats	poviat	pówiat
+[item 157] | Question: What Western country is corporal punishment still allowed? | Reference (Arabic): الولايات المتحدة | Reference (English): United States	United States	الولايات المتحدة
+[item 158] | Question: What actor did sign language for the National Anthem at Superbowl 50? | Reference (Arabic): مارلي ماتلين | Reference (English): Marlee Matlin	Lady Gaga	Marlee Matlin
+[item 159] | Question: Who is the English translator of this hymn? | Reference (Thai): จอห์น ซี เมสเซนเจอร์ | Reference (English): John C. Messenger	John C. Messenger	John Alexander
+[item 160] | Question: Where is Polonia's home venue located? | Reference (Arabic): شارع كونفيكتورسكا | Reference (English): Konwiktorska Street	بولونيا وارسو، لديهم عدد مشجعين أقل بكثير	شارع كونفيكتورسكا
+[item 161] | Question: Who won Super Bowl XLIX? | Reference (Hindi): न्यू इंग्लैंड पैट्रिओट्स | Reference (English): New England Patriots	New England Patriots	न्यू इंग्लैंड पैट्रिओट्स
+[item 162] | Question: Where was the Summer Theatre located? | Reference (Hindi): सैक्सन गार्डन | Reference (English): Saxon Garden	कॉम्प्लेक्स में मोमस	Saxon Garden
+[item 163] | Question: What has a Lama determined to do? | Reference (Arabic): ولادته ذهنياً من جديد | Reference (English): be reborn	the vow	ولادته
+[item 164] | Question: Who has the record of being the oldest quarter back in any Super Bowl game? | Reference (Chinese): 培顿·曼宁 | Reference (English): Peyton Manning	培顿·曼宁	John Elway
+[item 165] | Question: The time required to output an answer on a deterministic Turing machine is expressed as what? | Reference (Thai): การเปลี่ยนสถานะ | Reference (English): state transitions	f(n)	DTIME(f(n))
+[item 166] | Question: In what language was most of the statement written? | Reference (Hindi): लैटिन | Reference (English): Latin	लैटिन	Latin
+[item 167] | Question: In what area is it common for spiritual mentorship to be extremely high? | Reference (Chinese): 西方 | Reference (English): the West	those—against spiritual guidance	in western
+[item 168] | Question: What theatre was the best example of "Polish monumental theatre"? | Reference (Thai): วอยเชคโบกุสลาฟสกี | Reference (English): Wojciech Bogusławski Theatre	วอยเชคโบกุสลาฟสกี	Wielki Theatre
+[item 169] | Question: At the time of Martin Luther what was in demand? | Reference (Hindi): जर्मन भाषा के प्रकाशनों | Reference (English): German-language publications	प्रकाशित लूथर का बाइबिल संस्करण	जर्मन भाषा के प्रकाशनों
+[item 170] | Question: Which Panthers player got a penalty, which gave the Broncos a new set of downs? | Reference (Chinese): 约什·诺曼 | Reference (English): Josh Norman	An 18-year-old man was charged with murder in the death of a 19-year-old man who was shot in the head in the parking lot of a strip mall in the 700 block of Northland Drive in the Northland neighborhood of Kansas	Josh Norman
+[item 171] | Question: What did lane and vail finance? | Reference (Thai): เทสลาอิเล็กทริกไลต์แอนด์แมนูแฟคเจอริง | Reference (English): Tesla Electric Light & Manufacturing	เทสลาอิเล็กทริกไลต์แอนด์แมนูแฟคเจอริง	tesla electric light and manufacturing
+[item 172] | Question: What work of Luther's became popular? | Reference (Thai): คัมภีร์ไบเบิล | Reference (English): Bible	Luther Bible	คัมภีร์ไบเบิล
+[item 173] | Question: What group can teachers in Wales register with? | Reference (Arabic): بالنقابات المهنية | Reference (English): trade unions	تعتمد، أو الاتحاد الوطني للمدرّسين	إدارة المدرّس التعتمد
+[item 174] | Question: How many times has Polonia won the cup? | Reference (Arabic): مرتين | Reference (English): twice	2	twice
+[item 175] | Question: Who was the receiver on the successful 2-point conversion? | Reference (Thai): เบนนี ฟาวเลอร์ | Reference (English): Bennie Fowler	Josh Norman	Newton
+[item 176] | Question: Who did the Broncos beat tp become the AFC champions? | Reference (Hindi): न्यू इंग्लैंड पैट्रिओट्स | Reference (English): New England Patriots	23–16 से हराया।	न्यू इंग्लैंड के 2-अंक के रूपांतरण के प्रयास के एक पास को इंटरसेप्ट करके
+[item 177] | Question: What caused Luther to write hymns? | Reference (Hindi): उसके जीवन की घटनाओं | Reference (English): events in his life	लूथर के विचारों के लिए शहीद किया जाने वाला पहला व्यक्ति था जिसने लूथर को भजन Ein venues Lied	his execution
+[item 178] | Question: Who is the English translator of this hymn? | Reference (Hindi): जॉन सी. मेसेंजर | Reference (English): John C. Messenger	John C. Messenger	जॉन सी. मेसेंजर
+[item 179] | Question: What brought Warsaw's stock exchange to a stop? | Reference (Arabic): الحرب العالمية 2 | Reference (English): World War II	the war	الحرب العالمية 2
+[item 180] | Question: What branch of theoretical computer science deals with broadly classifying computational problems by difficulty and class of relationship? | Reference (Thai): ทฤษฎีความซับซ้อนในการคำนวณ | Reference (English): Computational complexity theory	P	complexity theory
+[item 181] | Question: Who was the Panthers' tackle leader for 2015? | Reference (Hindi): ल्यूक क्युचली। | Reference (English): Luke Kuechly.	Kawann Short	Greg Hardy
+[item 182] | Question: What is the unproven assumption generally ascribed to the value of complexity classes? | Reference (Chinese): 都被怀疑是不相等的 | Reference (English): suspected to be unequal	P 不等于 NP	P ⊆ NP ⊆ PP ⊆ PSPACE
+[item 183] | Question: What player punched the ball in from the 2? | Reference (Thai): แอนเดอร์สัน | Reference (English): Anderson	Ward	เบนนี ฟาวเลอร์
+[item 184] | Question: How many points did the Panthers defense surrender? | Reference (Chinese): 308 | Reference (English): 308	308分	308
+[item 185] | Question: When did Luther broaden his attacks to include core Church doctrines? | Reference (Hindi): 1521 की गर्मी | Reference (English): summer of 1521	1521	1521 summer
+[item 186] | Question: Who was Count of Melfi | Reference (Hindi): विलियम आयरन आर्म | Reference (English): William Iron Arm	William Iron Arm	ड्रोगो
+[item 187] | Question: What type of city has Warsaw been for as long as it's been a city? | Reference (Thai): วัฒนธรรมหลากหลาย | Reference (English): multi-cultural	a city with a diverse culture	multicultural
+[item 188] | Question: How many seconds were left in the game when the Patriots failed their 2-point conversion? | Reference (Arabic): 17 | Reference (English): 17	3:08	4:51
+[item 189] | Question: What was Warsaw's first literary cabaret? | Reference (Chinese): 摩摩斯 (Momus) | Reference (English): Momus	摩摩斯	Momus
+[item 190] | Question: Who was Count of Melfi | Reference (Thai): วิลเลียมแขนเหล็ก | Reference (English): William Iron Arm	ซึ่งเป็นผู้นำที่ได้รับการรับเลือก	William the Conqueror
+[item 191] | Question: Who had five sacks in nine games as a Carolina Panthers starter? | Reference (Chinese): 科尼·伊利 | Reference (English): Kony Ealy	科尼·伊利	Jared Allen
+[item 192] | Question: What hymn did Luther write after the martyrdom of Esch and Voes? | Reference (Arabic): باللغة الألمانية، التي تعني | Reference (English): Ein neues Lied wir heben an	"A Mighty Fortress Is Our God"	ترانيم لوثر
+[item 193] | Question: Who was the receiver on the successful 2-point conversion? | Reference (Arabic): بيني فاولر | Reference (English): Bennie Fowler	بيني فاولر	Benji Faulk
+[item 194] | Question: Where was the Summer Theatre located? | Reference (Chinese): 萨克森花园 | Reference (English): Saxon Garden	in the nearby Saxon Gardens	在附近的萨克森花园（波兰语：Ogród Saski）中
+[item 195] | Question: What caused Luther to write hymns? | Reference (Arabic): المناسبات الخاصة | Reference (English): events in his life	علمه بإعدام جوهان إيس وهيريش فووز	the execution of Johann Esch and Huldrych Zwingli
+[item 196] | Question: What did Lady Gaga sing? | Reference (Arabic): النشيد الوطني | Reference (English): the national anthem	the national anthem	النشيد الوطني
+[item 197] | Question: What did the popularity of Luther's translation contribute to? | Reference (Chinese): 德国语言和文学的发展做出了重大贡献 | Reference (English): evolution of the German language and literature	the development of German language and literature	流行的、有影响力的 《圣经》 译本
+[item 198] | Question: What were the names of Tesla's new partners? | Reference (Chinese): 罗伯特·莱恩和本杰明·威尔 | Reference (English): Robert Lane and Benjamin Vail	罗伯特·莱恩和本杰明·威尔	Robert Lynen and Benjamin F. Willey
+[item 199] | Question: How many 2015 season interceptions did the Panthers' defense get? | Reference (Hindi): 24 | Reference (English): 24	308	24
+[item 200] | Question: What must a public school teacher have, at a minimum? | Reference (Arabic): شهادة الأستاذية | Reference (English): bachelor's degree	a bachelor's degree	الأستاذية
