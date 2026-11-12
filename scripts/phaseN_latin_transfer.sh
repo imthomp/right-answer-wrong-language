@@ -15,7 +15,7 @@
 # Also runs en-SFT baseline on de/es for the comparison anchor.
 
 export HF_HUB_OFFLINE=1
-cd "$(dirname "$0")/.."
+cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f evaluate.py ]] || cd ..   # sbatch runs a spooled copy of this script
 
 ADAPTERS=(
     "models/llama3.1_finetuned"

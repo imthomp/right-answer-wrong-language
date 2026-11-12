@@ -877,6 +877,10 @@ if JUDGE.exists():
     _sys = {JUDGE_SYSTEM[it["source"]] for it in items}
     add("JudgeSysN", f"{len(_sys)}", "metrics/judge_sample.json", "systems in the judge sample: " + ", ".join(sorted(_sys)))
     add("JudgeLangN", f"{len({it['lang'] for it in items})}", "metrics/judge_sample.json", "languages in the judge sample")
+    _sets = {it["source"] for it in items}
+    add("JudgeSetsN", str(len(_sets)), "metrics/judge_sample.json", "prediction sets in the judge sample (system x task)")
+    add("JudgeMlqaSetsN", str(sum(x.startswith("mlqa_") for x in _sets)), "metrics/judge_sample.json", "MLQA prediction sets judged")
+    add("JudgeNiahSetsN", str(sum(not x.startswith("mlqa_") for x in _sets)), "metrics/judge_sample.json", "NIAH prediction sets judged")
     add("JudgeYesPct", f"{100 * judged.mean():.0f}", "metrics/judge_sample.json", "% judged correct")
     for met in ["std", "sa", "tr", "trc"]:
         h = np.array([x[met] for x in hits])
@@ -1410,9 +1414,12 @@ if XMRC.exists():
     add("XmrcN", f"{xs['n_items_per_lang']}", "metrics/xmrc_summary.json", "test items per question language")
     CN = {"post_8b": "PostEight", "post_70b": "PostSeventy", "scale_base": "ScaleBase", "scale_inst": "ScaleInst",
           "scale_minus_post_70b": "ScaleMinusPost", "post_70b_pm": "MpPostSeventy", "scale_base_pm": "MpScaleBase",
-          "scale_minus_post_70b_pm": "MpScaleMinusPost", "post_qwen72_pm": "MpPostQwenSeventyTwo"}
+          "scale_minus_post_70b_pm": "MpScaleMinusPost", "post_qwen72_pm": "MpPostQwenSeventyTwo",
+          "post_70b_rev": "RevPost", "scale_base_rev": "RevScale", "scale_minus_post_70b_rev": "RevScaleMinusPost"}
     for c, r in xs["contrasts"].items():
-        for met, lab in [("f1", "F"), ("sa", "Sa")]:
+        for met, lab in [("f1", "F"), ("sa", "Sa"), ("ce", "Ce"), ("cx", "Cx")]:
+            if met not in r:
+                continue
             v = r[met]
             add(f"Xmrc{CN[c]}{lab}", f"{v['diff']:+.1f}", "metrics/xmrc_summary.json", f"{c}: difference in en-x {met}")
             add(f"Xmrc{CN[c]}{lab}Lo", f"{v['lo']:+.1f}", "metrics/xmrc_summary.json", f"{c} {met}: 95% paragraph-bootstrap CI low")
@@ -1428,6 +1435,14 @@ if XMRC.exists():
     add("XmrcPairsShrinkN", f"{ps_['n_shrink']}", S_, "pairs whose post-training gain is smaller under SA F1")
     add("XmrcPairsMeanF", f"{ps_['mean_f1']:+.1f}", S_, "mean post-training gain over pairs, their F1")
     add("XmrcPairsMeanSa", f"{ps_['mean_sa']:+.1f}", S_, "mean post-training gain over pairs, SA F1")
+    if "mean_cx" in xs["post_summary"]:
+        ps2 = xs["post_summary"]
+        add("XmrcPairsMeanCx", f"{ps2['mean_cx']:+.1f}", "metrics/xmrc_summary.json", "mean post-training gain over pairs, containment of either reference")
+        add("XmrcPairsMeanCxExclTypo", f"{ps2['mean_cx_excl_qwen72']:+.1f}", "metrics/xmrc_summary.json", "same, without the Qwen-2.5-72B pair")
+        add("XmrcPairsCxPosN", str(ps2["n_cx_positive"]), "metrics/xmrc_summary.json", "pairs whose containment post-training gain CI is above zero")
+    if "mean_f1_excl_qwen72" in xs["post_summary"]:
+        add("XmrcPairsMeanFExclTypo", f"{xs['post_summary']['mean_f1_excl_qwen72']:+.1f}", "metrics/xmrc_summary.json", "mean post-training gain (F1), without the Qwen-2.5-72B pair")
+        add("XmrcPairsMeanSaExclTypo", f"{xs['post_summary']['mean_sa_excl_qwen72']:+.1f}", "metrics/xmrc_summary.json", "mean post-training gain (SA), without the Qwen-2.5-72B pair")
     add("XmrcShrinkRho", f"{ps_['rho_shrink_base_qlang']:.2f}", S_,
         "Spearman: shrink of post-training gain vs base model's question-language answer rate")
     add("XmrcShrinkP", f"{ps_['p_shrink_base_qlang']:.3f}", S_, "p of that Spearman correlation")
@@ -1745,6 +1760,15 @@ if HR.exists():
     add("HrNoiseMovedMax", f"{hr['noise']['moved_max']}", S_, "most models moving >= MOVE_THRESH places under resampling")
     add("HrTauLo", f"{hr['tau_ci'][0]:.2f}", S_, "tau(harness, fair) bootstrap CI low")
     add("HrTauHi", f"{hr['tau_ci'][1]:.2f}", S_, "tau(harness, fair) bootstrap CI high")
+    add("HrTauThree", f"{hr['tau']:.3f}", S_, "tau(harness, fair), three decimals")
+    if "first_sentence" in hr:
+        add("HrFirstTau", f"{hr['first_sentence']['tau_harness_sa_first']:.3f}", S_, "tau(harness, SA F1 on first-sentence-truncated answers)")
+        add("HrFirstMoved", str(hr["first_sentence"]["moved"]), S_, "models moving, SA F1 on first-sentence answers")
+    if "preamble" in hr:
+        add("HrPreambleMean", f"{hr['preamble']['mean_pct']:.1f}", S_, "mean % answers that are only a preamble line (cut at first newline)")
+        add("HrPreambleMax", f"{hr['preamble']['max_pct']:.1f}", S_, "max per-model % preamble-only answers: " + hr["preamble"]["max_model"])
+    add("HrTauLoThree", f"{hr['tau_ci'][0]:.3f}", S_, "tau CI low, three decimals")
+    add("HrTauHiThree", f"{hr['tau_ci'][1]:.3f}", S_, "tau CI high, three decimals")
     add("HrCleanN", f"{hr['clean']['n_models']}", S_, "models left after dropping degenerate runs")
     add("HrCleanDropped", f"{len(hr['clean']['dropped'])}", S_, "models dropped as degenerate")
     add("HrCleanThresh", f"{hr['clean']['threshold_pct']}", S_, "degenerate threshold, % empty or very long answers")
@@ -1769,6 +1793,10 @@ if GE.exists():
     add("GaoErrN", f"{ge['_summary']['n_models']}", S_, "models in their Table 1 we compare")
     add("GaoErrClosestVtwoN", f"{ge['_summary']['n_closest_v2']}", S_, "models whose published language-error rate is closer to our v2 outputs")
     add("GaoErrFoneVoneN", f"{ge['_summary']['n_f1_v1_err_v2']}", S_, "models whose published F1 matches only v1 outputs but error rate matches v2")
+    _g = [abs(v["v1"] - v["published"]) for m, v in ge.items() if m != "_summary" and v["f1_templates"] == ["v1"]]
+    add("GaoErrFoneVoneGapMin", f"{min(_g):.0f}", S_, "those models: |published error rate - v1 rate|, min (points)")
+    add("GaoErrFoneVoneGapMax", f"{max(_g):.0f}", S_, "those models: |published error rate - v1 rate|, max (points)")
+    add("GaoErrFoneVoneGapMedian", f"{float(np.median(_g)):.0f}", S_, "those models: |published error rate - v1 rate|, median (points)")
     for m, nm in [("llama-3.1-base-8b", "BaseEight"), ("llama-3.1-base-70b", "BaseSeventy")]:
         add(f"GaoErr{nm}Pub", f"{ge[m]['published']:.2f}", "Gao et al. 2025 Table 1", f"{m}: published language-error rate")
         add(f"GaoErr{nm}Vone", f"{ge[m]['v1']:.1f}", S_, f"{m}: our language-error rate, v1 outputs")
@@ -1787,6 +1815,19 @@ if XMRC.exists() and xs.get("prompt_matched"):
         add("XmrcRuleScaleSaMax", f"{max(v['scale_sa'] for v in tr_.values()):+.1f}", S_, "matched-prompt scale gain (SA), max over template rules")
         add("XmrcRulePostSaMin", f"{min(v['post_sa'] for v in tr_.values()):+.1f}", S_, "matched-prompt post-training gain (SA), min over template rules")
         add("XmrcRulePostSaMax", f"{max(v['post_sa'] for v in tr_.values()):+.1f}", S_, "matched-prompt post-training gain (SA), max over template rules")
+        _cx = [v["scale_cx"] - v["post_cx"] for v in tr_.values() if "scale_cx" in v]
+        if _cx:
+            add("XmrcRuleSmpCxMin", f"{min(_cx):+.1f}", S_, "English-instruction prompts: scale minus post under containment, min over template rules")
+            add("XmrcRuleSmpCxMax", f"{max(_cx):+.1f}", S_, "English-instruction prompts: scale minus post under containment, max over template rules")
+        _sa = [v["scale_sa"] - v["post_sa"] for v in tr_.values()]
+        add("XmrcRuleSmpSaMin", f"{min(_sa):+.1f}", S_, "English-instruction prompts: scale minus post under SA F1, min over template rules")
+        add("XmrcRuleSmpSaMax", f"{max(_sa):+.1f}", S_, "English-instruction prompts: scale minus post under SA F1, max over template rules")
+        trr = xs.get("template_rules_rev")
+        if trr:
+            _rv = [v[f"scale_{m}"] - v[f"post_{m}"] for v in trr.values() for m in ["f1", "sa", "cx"]]
+            add("XmrcRevRuleSmpMin", f"{min(_rv):+.1f}", S_, "no-instruction prompts: scale minus post, min over template rules and scores")
+            add("XmrcRevRuleSmpMax", f"{max(_rv):+.1f}", S_, "no-instruction prompts: scale minus post, max over template rules and scores")
+        add("XmrcRuleN", str(len(tr_)), S_, "template-choice rules compared")
         add("XmrcMpBaseSeventyVoneNative", f"{tr_['v1']['native_70b']:.1f}", S_,
             "Llama-3.1-70B base, English prompt, template v1 fixed: % question-language answers")
     qf = xs.get("qwen72_format", {})
@@ -1795,9 +1836,161 @@ if XMRC.exists() and xs.get("prompt_matched"):
             "Qwen-2.5-72B-Instruct, their prompt: % outputs without an 'Answer:' line")
         add("XmrcQwenSeventyTwoChars", f"{qf['their_prompt']['mean_answer_chars']:.0f}", S_, "their prompt: mean answer length (chars)")
         add("XmrcMpQwenSeventyTwoChars", f"{qf['matched_prompt']['mean_answer_chars']:.0f}", S_, "matched prompt: mean answer length (chars)")
+    for m, nm in [("llama-3.1-base-8b", "BaseEight"), ("llama-3.1-instruct-70b", "InstSeventy")]:
+        add(f"Xmrc{nm}Chars", f"{xs['models'][m]['mean_answer_chars']:.0f}", S_, f"{m}: mean answer length (chars)")
+    if "llama-3.1-base-70b" in xs.get("prompt_matched", {}):
+        add("XmrcMpBaseSeventyChars", f"{xs['prompt_matched']['llama-3.1-base-70b']['mean_answer_chars']:.0f}", S_,
+            "Llama-3.1-70B base, English prompt: mean answer length (chars)")
+    _pm = [abs(r["enx_f1_per_model"] - r["enx_published"]) for r in xs["models"].values() if r["enx_published"] is not None]
+    add("XmrcPerModelRuleMaxMeanDiff", f"{max(_pm):.1f}", S_, "reproduction: max |ours - published| mean F1 with one template per model")
+    add("XmrcPerModelRuleMedianMeanDiff", f"{float(np.median(_pm)):.1f}", S_, "reproduction: median |ours - published| with one template per model")
+    rv = xs.get("contrasts", {})
+    if "scale_minus_post_70b_rev" in rv:
+        # reverse prompt matching: all Llama-3.1 models with the large-model prompt (no English-answer instruction);
+        # contrast macros (XmrcRev*) come from the contrasts loop above
+        _rv = rv["scale_minus_post_70b_rev"]
+        add("XmrcRevScaleMinusPostMin", f"{min(v['diff'] for v in _rv.values()):+.1f}", S_, "reverse-matched: scale minus post, min over rules")
+        add("XmrcRevScaleMinusPostMax", f"{max(v['diff'] for v in _rv.values()):+.1f}", S_, "reverse-matched: scale minus post, max over rules")
+        for k_, nm_ in [("llama-3.1-base-8b-p70b", "RevBaseEight"), ("llama-3.1-instruct-70b-p70bL", "RevInstSeventy")]:
+            r_ = xs["prompt_matched"][k_]
+            add(f"Xmrc{nm_}F", f"{r_['enx_f1']:.1f}", S_, f"{k_}: en-x F1")
+            add(f"Xmrc{nm_}Native", f"{r_['nonlatin_native_output']:.1f}", S_, f"{k_}: % question-language answers")
+            add(f"Xmrc{nm_}Chars", f"{r_['mean_answer_chars']:.0f}", S_, f"{k_}: mean answer length (chars)")
+    cc = xs.get("content_caps")
+    if cc:
+        # length-capped content credit (contains either reference; longer answers get no credit)
+        CAPN = {"first": "First", "20": "Twenty", "10": "Ten", "5": "Five"}
+        for cap, r in cc.items():
+            for k, nm in [("scale", "Scale"), ("post", "Post"), ("scale_minus_post", "ScaleMinusPost")]:
+                add(f"XmrcCap{CAPN[cap]}{nm}", f"{r[k]['diff']:+.1f}", S_, f"content credit capped at {cap}: {k} (matched prompts)")
+            add(f"XmrcCap{CAPN[cap]}ScaleMinusPostLo", f"{r['scale_minus_post']['lo']:+.1f}", S_, f"cap {cap}: scale minus post, CI low")
+            add(f"XmrcCap{CAPN[cap]}ScaleMinusPostHi", f"{r['scale_minus_post']['hi']:+.1f}", S_, f"cap {cap}: scale minus post, CI high")
+        smp = [r["scale_minus_post"]["diff"] for r in cc.values()]
+        add("XmrcCapScaleMinusPostMin", f"{min(smp):+.1f}", S_, "scale minus post under content credit, min over length caps")
+        add("XmrcCapScaleMinusPostMax", f"{max(smp):+.1f}", S_, "scale minus post under content credit, max over length caps")
+        add("XmrcCapNExcludingZero", str(sum(r["scale_minus_post"]["lo"] > 0 for r in cc.values())), S_,
+            "length caps whose scale-minus-post CI excludes zero")
+        add("XmrcCapN", str(len(cc)), S_, "number of length caps")
+        caps_w = sorted(int(c) for c in cc if c.isdigit())
+        add("XmrcCapWordsMin", str(caps_w[0]), "analysis/xmrc_analysis.py CONTENT_CAPS", "smallest word cap")
+        add("XmrcCapWordsMax", str(caps_w[-1]), "analysis/xmrc_analysis.py CONTENT_CAPS", "largest word cap")
+        add("XmrcCapWordsMid", str(caps_w[1]), "analysis/xmrc_analysis.py CONTENT_CAPS", "middle word cap")
     q = xs["models"]["qwen-2.5-instruct-72b"]; qb = xs["models"]["qwen-2.5-base-72b"]
     add("XmrcQwenInstSeventyTwoF", f"{q['enx_f1']:.1f}", S_, "Qwen-2.5-72B-Instruct, their prompt: en-x F1")
     add("XmrcQwenBaseSeventyTwoF", f"{qb['enx_f1']:.1f}", S_, "Qwen-2.5-72B base: en-x F1")
+
+# --------------------------------------------------------------------------- distant Latin-script control
+# Vietnamese and Turkish (Latin script, unrelated to English; scripts/phaseAG_distant_latin.sh) next to the
+# German/Spanish and non-Latin cells of the same systems. EngOnly: answers correct against the English
+# reference (F1 >= 50) but not against the native one -- credit that only SA F1 gives.
+DL_SYS = {"Base": ("preds_phaseQ_base_standard.json", "preds_phaseAG_base_standard.json", "preds_phaseAG_base_needle_absent.json"),
+          "EnSft": ("preds_phaseQ_en_sft_standard.json", "preds_phaseAG_en_sft_standard.json", "preds_phaseAG_en_sft_needle_absent.json"),
+          "LlamaInst": ("preds_phaseU_llama_inst_standard.json", "preds_phaseAG_llama_inst_standard.json", "preds_phaseAG_llama_inst_needle_absent.json"),
+          "QwenInst": ("preds_phaseU_qwen25_inst_standard.json", "preds_phaseAG_qwen25_inst_standard.json", "preds_phaseAG_qwen25_inst_needle_absent.json")}
+if all((M_IN / f).exists() for v in DL_SYS.values() for f in v):
+    _xq = {l: load_from_disk(str(ROOT / f"data/xquad/{l}")) for l in ["vi", "tr"]}
+    def _gold(l, i):
+        return (_xq[l] if l in _xq else XQ[l])[i]["answers"]["text"]
+    def _score(fname, langs):
+        rows = [r for r in json.load(open(M_IN / fname))["results"] if r["lang"] in langs]
+        nat = np.array([max(nat_f1(r["pred"], g, r["lang"]) for g in _gold(r["lang"], r["idx"])) for r in rows])
+        en = np.array([max(f1_score(r["pred"], g) for g in XQ["en"][r["idx"]]["answers"]["text"]) for r in rows])
+        return {"nat": nat.mean(), "sa": np.maximum(nat, en).mean(), "engonly": 100 * ((en >= THRESH) & (nat < THRESH)).mean()}
+    S_ = "metrics/preds_phaseAG_*.json"
+    for nm, (ref, std_, absent) in DL_SYS.items():
+        for grp, f_, langs in [("NonLatin", ref, NONLATIN), ("DeEs", ref, LATIN), ("ViTr", std_, ["vi", "tr"])]:
+            r_ = _score(f_, langs)
+            add(f"Dl{nm}{grp}Nat", f1(r_["nat"]), S_, f"{nm}, {grp}: native F1")
+            add(f"Dl{nm}{grp}Sa", f1(r_["sa"]), S_, f"{nm}, {grp}: SA F1")
+            add(f"Dl{nm}{grp}EngOnly", f"{r_['engonly']:.0f}", S_, f"{nm}, {grp}: % answers correct only against the English reference")
+        add(f"Dl{nm}ViTrFloorSa", f1(_score(absent, ["vi", "tr"])["sa"]), S_, f"{nm}: needle-absent SA F1 on vi/tr")
+
+# --------------------------------------------------------------------------- monolingual baseline (mlqa_en_en)
+MB = ROOT / "metrics" / "monolingual_baseline.json"
+if MB.exists():
+    mb = json.load(open(MB)); S_ = "metrics/monolingual_baseline.json"
+    add("MonoN", str(mb["n_models"]), S_, "models with English-English MLQA runs")
+    add("MonoTau", f"{mb['mono_tau_f1_contains']:.2f}", S_, "mlqa_en_en: tau(span F1, containment)")
+    add("MonoMoved", str(mb["mono_moved"]), S_, "mlqa_en_en: models moving 5+ places, span F1 vs containment")
+    add("MonoGain", f"{mb['mono_gain']:.1f}", S_, "mlqa_en_en: mean containment minus span F1")
+
+# --------------------------------------------------------------------------- Gao et al. verified with their own code
+GC = ROOT / "metrics" / "gao_original_code.json"
+if GC.exists():
+    gc = json.load(open(GC)); S_ = "metrics/gao_original_code.json"; rr_ = gc["runs"]
+    add("GaoCodeRunsN", str(len(rr_)), S_, "runs of their unmodified code (model x template)")
+    add("GaoCodeMaxLangDiff", f"{max(r['max_abs_lang_diff'] for r in rr_.values()):.1f}", S_, "max per-language |their F1 - ours| over all runs")
+    add("GaoCodeEightVoneF", f"{rr_['llama-3.1-base-8b-v1']['enx_f1_theirs']:.1f}", S_, "their code, Llama-3.1-8B base, v1: en-x F1")
+    add("GaoCodeEightVtwoF", f"{rr_['llama-3.1-base-8b-v2']['enx_f1_theirs']:.1f}", S_, "their code, Llama-3.1-8B base, v2: en-x F1")
+    add("GaoCodeErrVone", f"{gc['lang_error_8b']['v1']:.1f}", S_, "their language-error script on their v1 outputs, Llama-3.1-8B base")
+    add("GaoCodeErrVtwo", f"{gc['lang_error_8b']['v2']:.2f}", S_, "their language-error script on their v2 outputs, Llama-3.1-8B base")
+    assert not rr_["llama-3.1-base-70b-v2"]["english_instruction"] and not rr_["qwen-2.5-instruct-72b-v2"]["english_instruction"]
+    assert rr_["llama-3.1-instruct-70b-v2"]["english_instruction"] and rr_["llama-3.1-base-8b-v2"]["english_instruction"]
+
+# --------------------------------------------------------------------------- other harness QA tasks (answer form)
+BQ = ROOT / "metrics" / "broadqa_summary.json"
+if BQ.exists():
+    bq = json.load(open(BQ)); S_ = "metrics/broadqa_summary.json"; tk = bq["tasks"]
+    TN = {"xquad_en": "XquadEn", "xquad_other": "XquadOther", "drop": "Drop", "coqa": "Coqa", "triviaqa": "Trivia"}
+    add("BqN", str(bq["n_models"]), S_, "models in the other-task check")
+    sys.path.insert(0, str(ROOT / "analysis"))
+    from broadqa_analysis import XQ as _XQ
+    add("BqXquadLangN", str(len(_XQ)), "analysis/broadqa_analysis.py XQ", "XQuAD languages in the other-task check")
+    add("BqXquadOtherN", str(len(_XQ) - 1), "analysis/broadqa_analysis.py XQ", "XQuAD languages other than English")
+    for k, nm in TN.items():
+        add(f"Bq{nm}Tau", f"{tk[k]['tau']:.2f}", S_, f"{k}: tau(harness score, containment)")
+        add(f"Bq{nm}Moved", str(tk[k]["moved"]), S_, f"{k}: models moving 5+ places")
+        add(f"Bq{nm}Gap", f"{tk[k]['mean_gap']:.1f}", S_, f"{k}: mean containment minus harness score")
+    add("BqTauMin", f"{min(tk[k]['tau'] for k in TN):.2f}", S_, "min tau over the other tasks")
+    add("BqTauMax", f"{max(tk[k]['tau'] for k in TN):.2f}", S_, "max tau over the other tasks")
+    add("BqMovedMin", str(min(tk[k]["moved"] for k in TN)), S_, "min models moving over the other tasks")
+    add("BqMovedMax", str(max(tk[k]["moved"] for k in TN)), S_, "max models moving over the other tasks")
+
+# --------------------------------------------------------------------------- chance baseline for SA credit
+# second reference taken from a different item (analysis/chance_baseline.py): what a second reference buys by chance
+CB = ROOT / "metrics" / "chance_baseline.json"
+if CB.exists():
+    cb = json.load(open(CB)); S_ = "metrics/chance_baseline.json"; h_ = cb["harness"]
+    add("ChanceGain", f"{h_['gain_chance']:.1f}", S_, "harness: mean gain from a mismatched parallel reference")
+    add("ChanceGainMax", f"{h_['max_gain_chance']:.1f}", S_, "harness: max per-model gain from a mismatched reference")
+    add("ChanceTau", f"{h_['tau_chance']:.2f}", S_, "harness: tau(stock, chance-credited)")
+    add("ChanceMoved", str(h_["moved_chance"]), S_, "harness: models moving 5+ places under chance credit")
+    add("ChanceNiahShareMax", f"{max(v['share_removed_chance'] for v in cb['niah'].values()):.0f}", S_,
+        "NIAH Llama base/en-SFT: max % of native gap removed by a mismatched English reference")
+
+# --------------------------------------------------------------------------- larger harness models
+# Qwen2.5-32B/72B and Llama-3.1-70B on the same harness tasks (analysis/scale_large_analysis.py); kept out
+# of the main 33-model study, whose macros are unchanged.
+LG = ROOT / "metrics" / "scale_large_summary.json"
+if LG.exists():
+    lg = json.load(open(LG)); S_ = "metrics/scale_large_summary.json"; rk = lg["ranking_with_large"]
+    add("LgAddedN", str(rk["n_added"]), S_, "larger models added (one run per model)")
+    add("LgPoolN", str(rk["n_models"]), S_, "models in the ranking with the larger ones added")
+    add("LgTau", f"{rk['kendall_tau']:.2f}", S_, "tau(stock, SA) with larger models added")
+    add("LgMoved", str(rk["moving_5plus"]), S_, "models moving 5+ ranks (stock vs SA), larger models added")
+    add("LgTauCx", f"{rk['kendall_tau_cx']:.2f}", S_, "tau(stock, contains either) with larger models added")
+    add("LgMovedCx", str(rk["moving_5plus_cx"]), S_, "models moving 5+ ranks (stock vs contains), larger models added")
+    add("LgMeanGain", f"{lg['large_mean_gain']:.1f}", S_, "mean SA gain of the larger models")
+    add("LgMinGain", f"{lg['large_min_gain']:.1f}", S_, "min SA gain of the larger models")
+    add("LgMaxGain", f"{lg['large_max_gain']:.1f}", S_, "max SA gain of the larger models")
+    R = lg["runs"]; sm_ = lg["same_family_small"]
+    for n, nm in [("qwen25_72b_inst_chat", "QwenSevTwoInst"), ("qwen25_32b_inst_chat", "QwenThirtyTwoInst"),
+                  ("qwen25_72b", "QwenSevTwoBase"), ("qwen25_32b", "QwenThirtyTwoBase"), ("llama31_70b", "LlamaSeventyBase"), ("llama31_70b_inst_chat", "LlamaSeventyInst")]:
+        r = R[n]
+        add(f"Lg{nm}F", f"{r['f1']:.1f}", S_, f"{n}: stock F1 (non-Latin forward)")
+        add(f"Lg{nm}Sa", f"{r['f1_sa']:.1f}", S_, f"{n}: SA F1")
+        add(f"Lg{nm}Gain", f"{r['gain']:.1f}", S_, f"{n}: SA gain")
+        add(f"Lg{nm}Cx", f"{r['cx']:.1f}", S_, f"{n}: contains either reference")
+        add(f"Lg{nm}Eng", f"{r['english_output']:.0f}", S_, f"{n}: % English answers")
+        add(f"Lg{nm}Chars", f"{r['median_chars']:.0f}", S_, f"{n}: median answer length (chars)")
+        ordn = lambda k: f"{k}{'th' if 10 <= k % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(k % 10, 'th')}"
+        if r["rank_std_of_pool"] is not None:
+            add(f"Lg{nm}RankStd", ordn(r["rank_std_of_pool"]), S_, f"{n}: rank (ordinal) under stock F1 among the pooled models")
+            add(f"Lg{nm}RankCx", ordn(r["rank_cx_of_pool"]), S_, f"{n}: rank (ordinal) under containment among the pooled models")
+        add(f"Lg{nm}ClosedSa", f"{r['closed_book_sa']:.1f}", S_, f"{n}: closed-book SA F1")
+    add("LgLlamaEightBaseGain", f"{sm_['llama31_8b']['gain']:.1f}", "metrics/scale_summary.json", "Llama-3.1-8B base: SA gain (main study)")
+    add("LgQwenFourteenBaseGain", f"{sm_['qwen25_14b']['gain']:.1f}", "metrics/scale_summary.json", "Qwen2.5-14B base: SA gain (main study)")
+    add("LgMaxSizeB", f"{max(r['size_b'] for r in R.values()):.0f}", "scripts/scale_configs_large.tsv", "largest added model (B params)")
 
 # --------------------------------------------------------------------------- design constants (read from the code that uses them)
 def _const(path, name):
@@ -1808,6 +2001,116 @@ add("PromptHeadroom", _const("evaluate.py", "PROMPT_HEADROOM"), "evaluate.py", "
 add("JudgePerCell", _const("analysis/judge_answers.py", "PER_CELL"), "analysis/judge_answers.py", "judged predictions per system and language")
 add("NBoot", _const("analysis/generate_macros_v2.py", "N_BOOT"), "analysis/generate_macros_v2.py", "bootstrap replicates")
 add("ArShuffles", _const("analysis/generate_macros_v2.py", "AR_SHUFFLES"), "analysis/generate_macros_v2.py", "approximate-randomization shuffles")
+
+# --------------------------------------------------------------------------- content credit (containment) and round-4 judge
+if HR.exists() and "containment" in hr:
+    c_ = hr["containment"]; S_ = "metrics/harness_robustness.json"
+    add("HcTauHarnessCx", f"{c_['tau_harness_cx']:.2f}", S_, "tau, harness F1 vs containment of either reference")
+    add("HcMovedHarnessCx", f"{c_['moved_harness_cx']}", S_, "models moving, harness F1 vs containment (either)")
+    add("HcTauHarnessCn", f"{c_['tau_harness_cn']:.2f}", S_, "tau, harness F1 vs containment of the passage-language reference")
+    add("HcMovedHarnessCn", f"{c_['moved_harness_cn']}", S_, "models moving, harness F1 vs containment (passage language)")
+    add("HcTauCnCx", f"{c_['tau_cn_cx']:.2f}", S_, "tau, containment passage-language vs either (answer language alone)")
+    add("HcMovedCnCx", f"{c_['moved_cn_cx']}", S_, "models moving, answer language alone under containment")
+    add("HcGainCnCx", f"{c_['gain_cn_cx']:+.1f}", S_, "mean gain in containment accuracy from crediting the question-language reference")
+    if "gain_harness_cx" in c_:
+        add("HcGainHarnessCx", f"{c_['gain_harness_cx']:+.1f}", S_, "mean gain, containment (either reference) minus harness F1")
+        add("HcGainTenHarnessCx", str(c_["n_gain10_cx"]), S_, "models gaining 10+ under containment")
+        add("HcTopFiveKeptCx", str(c_["top5_kept_cx"]), S_, "harness top-5 models still in the containment top 5")
+JR = ROOT / "metrics" / "judge_r4_summary.json"
+if JR.exists():
+    jr = json.load(open(JR)); S_ = "metrics/judge_r4_summary.json"
+    add("JrXmrcItems", f"{jr['xmrc']['n_items']}", S_, "judged items per model, reproduced study")
+    add("JrHarnessItems", f"{jr['harness']['n_items_per_model']}", S_, "judged harness items per model")
+    add("JrTauHarnessJudge", f"{jr['harness']['tau_harness_judge']:.2f}", S_, "tau, harness F1 vs judge accuracy")
+    add("JrTauSaJudge", f"{jr['harness']['tau_sa_judge']:.2f}", S_, "tau, SA F1 vs judge accuracy")
+    add("JrSaMissEng", f"{jr['harness']['agreement_english']['sa_miss']:.0f}", S_,
+        "harness: % of judge-accepted English answers with SA F1 < 0.5")
+    add("JrSaMissOther", f"{jr['harness']['agreement_other']['sa_miss']:.0f}", S_,
+        "harness: % of judge-accepted non-English answers with SA F1 < 0.5")
+    for k, nm in [("post_70b_matched", "PostSeventy"), ("scale_base_matched", "ScaleBase"), ("scale_minus_post_matched", "ScaleMinusPost")]:
+        v = jr["xmrc"][k]
+        add(f"Jr{nm}", f"{v['diff']:+.1f}", S_, f"judge: {k}")
+        add(f"Jr{nm}Lo", f"{v['lo']:+.1f}", S_, f"judge: {k} CI low")
+        add(f"Jr{nm}Hi", f"{v['hi']:+.1f}", S_, f"judge: {k} CI high")
+
+# --------------------------------------------------------------------------- contamination-free needles (phaseAF)
+# Invented facts with non-numeric answers (data/synthetic_needles.json): a correct answer, in any language,
+# can only come from reading the needle. Scored exactly as the XQuAD needles.
+SYN_NAME_TYPES = {"founder", "birthplace"}
+SYN = {k: ROOT / "metrics" / f"preds_synth_{k}.json" for k in
+       ["llama_base", "llama_en_sft", "llama_inst", "qwen25_inst", "llama_base_absent", "llama_en_sft_absent"]}
+if all(f.exists() for f in SYN.values()):
+    syn_facts = json.load(open(ROOT / "data" / "synthetic_needles.json"))
+    add("SynFactsN", f"{len(syn_facts)}", "data/synthetic_needles.json", "invented facts kept after checks")
+    add("SynFactsNameN", str(sum(f["type"] in SYN_NAME_TYPES for f in syn_facts)), "data/synthetic_needles.json", "invented facts with name answers")
+    add("SynFactsNounN", str(sum(f["type"] not in SYN_NAME_TYPES for f in syn_facts)), "data/synthetic_needles.json", "invented facts with common-noun answers")
+    add("SynFactsCandN", str(json.load(open(ROOT / "data" / "synthetic_needles_log.json"))["n_facts"]), "data/synthetic_needles_log.json", "candidate invented facts generated")
+    def syn_score(path):
+        rows = json.load(open(path))["results"]
+        out = {}
+        for l in LANGS:
+            rs = [r for r in rows if r["lang"] == l]
+            std = np.array([f1_score(r["pred"], r["answer"]) for r in rs])
+            nat = np.array([nat_f1(r["pred"], r["answer"], l) for r in rs])
+            en = np.array([f1_score(r["pred"], r["answer_en"]) for r in rs])
+            out[l] = {"std": std, "nat": nat, "sa": np.maximum(nat, en), "en": en,
+                      "eng": np.array([is_english(r["pred"]) for r in rs], float),
+                      # name answers (invented names: an English answer needs back-transliteration)
+                      # vs. common-noun answers (an English answer is a translation)
+                      "name": np.array([r["type"] in SYN_NAME_TYPES for r in rs])}
+        return out
+    SY = {k: syn_score(f) for k, f in SYN.items()}
+    sm = lambda k, ls, m: float(np.mean([SY[k][l][m].mean() for l in ls]))
+    for k, nm in [("llama_base", "LlamaBase"), ("llama_en_sft", "LlamaEnSft"), ("llama_inst", "LlamaInst"),
+                  ("qwen25_inst", "QwenInst")]:
+        gn = sm(k, LATIN, "nat") - sm(k, NONLATIN, "nat"); ga = sm(k, LATIN, "sa") - sm(k, NONLATIN, "sa")
+        add(f"Syn{nm}GapStd", f1(sm(k, LATIN, "std") - sm(k, NONLATIN, "std")), str(SYN[k].name), f"synthetic {k}: standard gap")
+        add(f"Syn{nm}GapNat", f1(gn), str(SYN[k].name), f"synthetic {k}: native gap")
+        add(f"Syn{nm}GapSa", f1(ga), str(SYN[k].name), f"synthetic {k}: SA gap")
+        add(f"Syn{nm}GapClosedEngPct", f"{100 * (1 - ga / gn):.0f}" if gn > THRESH / 10 else "--", str(SYN[k].name),
+            f"synthetic {k}: % of native gap removed by English credit")
+        add(f"Syn{nm}NonLatinSa", f1(sm(k, NONLATIN, "sa")), str(SYN[k].name), f"synthetic {k}: non-Latin SA F1")
+        add(f"Syn{nm}NonLatinNat", f1(sm(k, NONLATIN, "nat")), str(SYN[k].name), f"synthetic {k}: non-Latin native F1")
+        add(f"Syn{nm}NonLatinEng", f"{100 * sm(k, NONLATIN, 'eng'):.0f}", str(SYN[k].name), f"synthetic {k}: % English answers, non-Latin")
+        # correct English answers among standard-F1 failures on non-Latin needles
+        fail = np.concatenate([SY[k][l]["std"] == 0 for l in NONLATIN])
+        ce = np.concatenate([(SY[k][l]["eng"] == 1) & (SY[k][l]["en"] >= THRESH) for l in NONLATIN])
+        add(f"Syn{nm}FailCorrectEnglishPct", f"{100 * (fail & ce).sum() / fail.sum():.0f}", str(SYN[k].name),
+            f"synthetic {k}: % of zero-F1 non-Latin answers that are correct English answers")
+        # by answer type, non-Latin needles: correct English answers and correct native answers
+        for typ, tn in [(True, "Name"), (False, "Noun")]:
+            sel = {l: SY[k][l]["name"] == typ for l in NONLATIN}
+            n_t = sum(sel[l].sum() for l in NONLATIN)
+            ce_t = sum(((SY[k][l]["eng"] == 1) & (SY[k][l]["en"] >= THRESH) & sel[l]).sum() for l in NONLATIN)
+            cn_t = sum(((SY[k][l]["nat"] >= THRESH) & sel[l]).sum() for l in NONLATIN)
+            add(f"Syn{nm}{tn}CorrectEngPct", f"{100 * ce_t / n_t:.0f}", str(SYN[k].name),
+                f"synthetic {k}: % of non-Latin {tn.lower()}-answer items answered correctly in English")
+            add(f"Syn{nm}{tn}CorrectNatPct", f"{100 * cn_t / n_t:.0f}", str(SYN[k].name),
+                f"synthetic {k}: % of non-Latin {tn.lower()}-answer items answered correctly in the needle's language")
+        smt = lambda ls, m, typ: float(np.mean([SY[k][l][m][SY[k][l]["name"] == typ].mean() for l in ls]))
+        gn_n = smt(LATIN, "nat", False) - smt(NONLATIN, "nat", False); ga_n = smt(LATIN, "sa", False) - smt(NONLATIN, "sa", False)
+        add(f"Syn{nm}NounGapClosedEngPct", f"{100 * (1 - ga_n / gn_n):.0f}" if gn_n > THRESH / 10 else "--", str(SYN[k].name),
+            f"synthetic {k}: % of native gap removed by English credit, common-noun answers only")
+    # per-template checks: needle-absent floor (containment of either answer, any language) and, for en-SFT,
+    # correct-English rate on non-Latin needles per common-noun template
+    sys.path.insert(0, str(ROOT / "analysis"))
+    from xmrc_analysis import contains as _contains
+    _rows = {k: json.load(open(SYN[k]))["results"] for k in SYN}
+    _tpl = sorted({f["type"] for f in syn_facts})
+    _floor = [100 * np.mean([_contains(r["pred"], [r["answer"], r["answer_en"]]) for r in _rows[k] if r["type"] == t])
+              for k in ["llama_base_absent", "llama_en_sft_absent"] for t in _tpl]
+    add("SynAbsentTplContainsMax", f"{max(_floor):.0f}", "metrics/preds_synth_*_absent.json",
+        "needle-absent: max over systems and templates of % answers containing either answer")
+    _ce = []
+    for t in _tpl:
+        if t in SYN_NAME_TYPES:
+            continue
+        rs = [r for r in _rows["llama_en_sft"] if r["type"] == t and r["lang"] in NONLATIN]
+        _ce.append(100 * np.mean([is_english(r["pred"]) and f1_score(r["pred"], r["answer_en"]) >= THRESH for r in rs]))
+    add("SynLlamaEnSftNounTplCorrectEngMin", f"{min(_ce):.0f}", "metrics/preds_synth_llama_en_sft.json", "en-SFT: min over noun templates of % correct English (non-Latin)")
+    add("SynLlamaEnSftNounTplCorrectEngMax", f"{max(_ce):.0f}", "metrics/preds_synth_llama_en_sft.json", "en-SFT: max over noun templates of % correct English (non-Latin)")
+    for k, nm in [("llama_base_absent", "LlamaBase"), ("llama_en_sft_absent", "LlamaEnSft")]:
+        add(f"Syn{nm}FloorSa", f1(sm(k, NONLATIN, "sa")), str(SYN[k].name), f"synthetic {k}: needle-absent SA F1, non-Latin")
 
 # --------------------------------------------------------------------------- write
 OUT.mkdir(exist_ok=True)

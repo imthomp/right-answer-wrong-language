@@ -1,0 +1,11 @@
+# Larger-model extension of the at-scale study (same harness, tasks and settings as scale_vllm.sh; kept out of
+# scale_configs.tsv so the main study is unchanged). name	model	chat(0/1)	tensor_parallel
+qwen25_32b	Qwen/Qwen2.5-32B	0	2
+qwen25_32b_inst	Qwen/Qwen2.5-32B-Instruct	0	2
+qwen25_32b_inst_chat	Qwen/Qwen2.5-32B-Instruct	1	2
+qwen25_72b	Qwen/Qwen2.5-72B	0	4
+qwen25_72b_inst	Qwen/Qwen2.5-72B-Instruct	0	4
+qwen25_72b_inst_chat	Qwen/Qwen2.5-72B-Instruct	1	4
+llama31_70b	meta-llama/Llama-3.1-70B	0	4
+llama31_70b_inst	meta-llama/Llama-3.1-70B-Instruct	0	4
+llama31_70b_inst_chat	meta-llama/Llama-3.1-70B-Instruct	1	4

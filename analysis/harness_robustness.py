@@ -14,7 +14,10 @@ languages of its per-language mean, as in scale_analysis.py. Reports:
 Writes metrics/harness_robustness.json.
 """
 import json
+import re
+import string
 import sys
+import unicodedata
 from pathlib import Path
 
 import numpy as np
@@ -22,7 +25,7 @@ from scipy import stats
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "analysis"))
-from scale_analysis import configs, load_samples, RES, LONG_CHARS, MOVE_THRESH  # noqa: E402
+from scale_analysis import GAIN_THRESH, TOP_K, configs, load_samples, RES, LONG_CHARS, MOVE_THRESH  # noqa: E402
 
 LANGS = ["ar", "zh", "hi"]
 N_BOOT = 2000
@@ -34,6 +37,32 @@ def pred_of(x):
     return r if isinstance(r, str) else r[0]
 
 
+def _cnorm(t):
+    t = "".join(c for c in t.lower() if c not in string.punctuation and not unicodedata.category(c).startswith("P"))
+    return " " + " ".join(re.sub(r"\b(a|an|the)\b", " ", t).split()) + " "
+
+
+def contains(pred, refs):
+    p = _cnorm(pred)
+    return float(any(_cnorm(r).strip() and _cnorm(r) in p for r in refs))
+
+
+def _first(pred):
+    """First sentence or line, as in analysis/xmrc_analysis.py's capped containment."""
+    return re.split(r"(?<=[.!?\u3002])\s|\n", pred.strip())[0]
+
+
+def _best_f1(pred, golds, lang):
+    from lm_eval.tasks.mlqa.utils import f1_score
+    return max((f1_score(pred, g, lang) for g in golds), default=0.0)
+
+
+def _is_preamble(pred):
+    """A short line ending in a colon ("Here is the answer:"): the answer itself was cut off. Upper bound."""
+    p = pred.strip()
+    return bool(p) and len(p) < 60 and p.endswith(":")
+
+
 def load_model(name, prefix="mlqa_sa"):
     out = {}
     for l in LANGS:
@@ -42,7 +71,14 @@ def load_model(name, prefix="mlqa_sa"):
             return None
         out[l] = {"id": [x["doc"]["id"] for x in s], "f1": np.array([x["f1"] for x in s], float),
                   "sa": np.array([x["f1_sa"] for x in s], float),
-                  "bad": np.array([(not pred_of(x).strip()) or len(pred_of(x)) >= LONG_CHARS for x in s])}
+                  "bad": np.array([(not pred_of(x).strip()) or len(pred_of(x)) >= LONG_CHARS for x in s]),
+                  "preamble": np.array([_is_preamble(pred_of(x)) for x in s]),
+                  # verbose answers cut to their first sentence before scoring (format vs. language)
+                  "sa_first": np.array([max(_best_f1(_first(pred_of(x)), x["doc"]["answers"], l),
+                                            _best_f1(_first(pred_of(x)), x["doc"]["alt_answers"], "en")) for x in s]),
+                  # content credit insensitive to answer length/format: passage-language reference only, or either
+                  "cn": np.array([contains(pred_of(x), x["doc"]["answers"]) for x in s]),
+                  "cx": np.array([contains(pred_of(x), x["doc"]["answers"] + x["doc"]["alt_answers"]) for x in s])}
     return out
 
 
@@ -81,6 +117,22 @@ def main():
     lo, hi = np.percentile(boot_tau, [2.5, 97.5])
     out["tau_ci"] = [float(lo), float(hi)]
 
+    cn = np.array([score(data[n], "cn") for n in names]); cx = np.array([score(data[n], "cx") for n in names])
+    out["containment"] = {
+        "tau_harness_cx": float(stats.kendalltau(std, cx)[0]), "moved_harness_cx": moved(std, cx),
+        "tau_harness_cn": float(stats.kendalltau(std, cn)[0]), "moved_harness_cn": moved(std, cn),
+        "tau_cn_cx": float(stats.kendalltau(cn, cx)[0]), "moved_cn_cx": moved(cn, cx),
+        "gain_cn_cx": float(100 * (cx - cn).mean()),
+        # Table 1 row: containment of either reference vs. the harness score
+        "gain_harness_cx": float(100 * (cx - std).mean()), "n_gain10_cx": int((100 * (cx - std) >= GAIN_THRESH).sum()),
+        "top5_kept_cx": len({names[i] for i in np.argsort(-std)[:TOP_K]} & {names[i] for i in np.argsort(-cx)[:TOP_K]})}
+    # answers that are only a preamble line ("Here is the answer:"), cut by the harness's first-newline stop
+    pre = {n: 100 * np.mean(np.concatenate([data[n][l]["preamble"] for l in LANGS])) for n in names}
+    out["preamble"] = {"mean_pct": float(np.mean(list(pre.values()))), "max_pct": float(max(pre.values())),
+                       "max_model": max(pre, key=pre.get)}
+    sf = np.array([score(data[n], "sa_first") for n in names])
+    out["first_sentence"] = {"tau_harness_sa_first": float(stats.kendalltau(std, sf)[0]), "moved": moved(std, sf),
+                             "mean_gain": float(100 * (sf - std).mean())}
     bad = {n: 100 * np.mean(np.concatenate([data[n][l]["bad"] for l in LANGS])) for n in names}
     keep = [i for i, n in enumerate(names) if bad[n] <= DEGENERATE_PCT]
     out["clean"] = {"n_models": len(keep), "dropped": [n for n in names if bad[n] > DEGENERATE_PCT],

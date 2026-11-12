@@ -19,6 +19,9 @@ metric_list:
   - metric: f1_sa
     aggregation: mean
     higher_is_better: true
+  - metric: contains
+    aggregation: mean
+    higher_is_better: true
   - metric: english_output
     aggregation: mean
     higher_is_better: false

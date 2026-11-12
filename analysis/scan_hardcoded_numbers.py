@@ -13,6 +13,9 @@ TEX = Path(__file__).resolve().parent.parent / "latex" / (sys.argv[1] if len(sys
 
 # literal (as it appears in context) -> reason it is not a data claim
 ALLOWED = {
+    "(seed-42)": "training seed",
+    "95\\% intervals": "CI level", "seed-42 residual": "random seed label",
+    "Qwen2.5-72B-Instruct": "model name", "Qwen-2.5-14B": "model name", "Qwen2.5-32B": "model name", "Qwen2.5-72B": "model name", "(14B:": "model size label",
     "42 (held-out single seed; original Llama 42/1/2)": "training seeds",
     "97.5\\% of": "quantile definition (2.5th percentile)", "SA F1 $\\geq$ 0.5": "closed-book threshold (design)",
     "google/gemma-7b": "checkpoint id", "mistralai/Mistral-7B-v0.1": "checkpoint id", "float16": "dtype",
@@ -22,6 +25,7 @@ ALLOWED = {
     "42 (range over 42/1/2)": "training seeds", "42; Llama 42/1/2": "training seeds",
     "transformers 4.57.3": "library version", "PEFT 0.18.0": "library version", "TRL 0.25.1": "library version",
     "transformers 5.2": "library version", "TRL 0.28": "library version", "beyond 2k tokens": "grid design",
+    "transformers 4 (": "library major version", "transformers 5.2.0": "library version", "PEFT 0.18.1": "library version", "TRL 0.28.0": "library version",
     "Mistral-v0.3": "model name", "Gemma-2": "model name", "DeepSeek-V2-Lite": "model name", "Qwen-2.5": "model name",
     "1.5B to 72B": "model size range (their Qwen series)", "7B:": "model size", "Qwen-2.5-72B-Instruct": "model name",
     "qwem-2.5-instruct": "string in their code", "test\\_xquad\\_v1.py": "file name", "test\\_xquad\\_v2.py": "file name",

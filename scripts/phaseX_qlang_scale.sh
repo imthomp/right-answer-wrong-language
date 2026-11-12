@@ -11,7 +11,7 @@
 # Phase X: (a) question in the haystack language (mechanism test: does question language drive answer
 # language?), (b) larger models: Qwen2.5-32B-Instruct (standard + needle-absent), Llama-3-70B base.
 set -e
-cd "$(dirname "$0")/.."
+cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f evaluate.py ]] || cd ..   # sbatch runs a spooled copy of this script
 export HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 TORCHDYNAMO_DISABLE=1
 L=meta-llama/Llama-3.1-8B
 case $SLURM_ARRAY_TASK_ID in

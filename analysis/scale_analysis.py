@@ -222,7 +222,7 @@ def main():
     fmt = lambda v: f"{v:.1f}"
     lines = [r"\begin{tabular}{ll rrr rrr rr}", r"\toprule",
              r"& & \multicolumn{3}{c}{\textbf{MLQA, En.\ question}} & \multicolumn{3}{c}{\textbf{MLQA, En.\ context}} & \multicolumn{2}{c}{\textbf{XOR-TyDi}} \\",
-             r"\textbf{Model} & \textbf{Type} & Eng.\% & Harness & Fair & Non-Eng.\% & Harness & Fair & Harness & Fair \\", r"\midrule"]
+             r"\textbf{Model} & \textbf{Type} & Eng.\% & Harness & Either & Non-Eng.\% & Harness & Either & Harness & Either \\", r"\midrule"]
     for n in sorted(per_model, key=lambda n: (runs[n]["family"], runs[n]["size_b"] or 0, runs[n]["model"])):
         r = runs[n]
         f, b, x = r["mlqa_sa_nonlatin"], r["mlqa_sa_rev_nonlatin"], r["xor_nonlatin"]

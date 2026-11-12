@@ -12,7 +12,7 @@
 # Llama-Instruct + language instruction (rerun after the double-BOS fix), and bf16 (unquantized)
 # Llama base / en-SFT. Partition/QoS given on the sbatch command line.
 set -e
-cd "$(dirname "$0")/.."
+cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f evaluate.py ]] || cd ..   # sbatch runs a spooled copy of this script
 export HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 TORCHDYNAMO_DISABLE=1
 INSTR="Answer with the exact words copied from the context, in the same language and script as the context."
 MODELS=(meta-llama/Llama-3.1-8B-Instruct Qwen/Qwen2.5-7B-Instruct Qwen/Qwen3-8B google/gemma-2-9b-it mistralai/Mistral-7B-Instruct-v0.3 CohereForAI/aya-expanse-8b)

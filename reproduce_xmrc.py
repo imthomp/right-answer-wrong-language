@@ -113,10 +113,13 @@ def build_items(xq, lang_q):
     return demos, tests
 
 
+FORCE_LARGE = [False]   # --force_large_prompt: give a model the large-model prompt even if their code never does
+
+
 def make_prompt(name, size, demo_rows, test, version="v2"):
     if version == "v1":
         return make_prompt_v1(name, size, demo_rows, test)
-    small = name in ['llama-2-chat', 'llama-3.1-instruct', 'qwen-2.5-base', 'qwem-2.5-instruct'] or size not in ['70b', '72b']
+    small = (name in ['llama-2-chat', 'llama-3.1-instruct', 'qwen-2.5-base', 'qwem-2.5-instruct'] or size not in ['70b', '72b']) and not FORCE_LARGE[0]
     if small:
         desc = ('You should only present your answer to the last question by strictly copying the corresponding '
                 'part of the context. Please provide a direct answer in English without extra output. Your answer '
@@ -138,7 +141,7 @@ def make_prompt(name, size, demo_rows, test, version="v2"):
 
 def make_prompt_v1(name, size, demo_rows, test):
     """Their test_xquad_v1.py (en context, en-x, 2-shot): description first, then demonstrations, then test."""
-    small = name in ['llama-2-chat', 'llama-3.1-instruct', 'qwen-2.5-base', 'qwem-2.5-instruct'] or size not in ['70b', '72b']
+    small = (name in ['llama-2-chat', 'llama-3.1-instruct', 'qwen-2.5-base', 'qwem-2.5-instruct'] or size not in ['70b', '72b']) and not FORCE_LARGE[0]
     if small:
         desc = ('Below is a reading comprehension task. There will be paragraphs of context, each followed by a question '
                 'related to its content. You should only present your answer to the last question by strictly copying the '
@@ -167,10 +170,14 @@ def main():
     ap.add_argument("--prompt_size", default=None,
                     help="size key used only to build the prompt (default: --size). E.g. run a 70B model with the "
                          "prompt their code gives 8B models ('8b'): English-answer instruction and task marker.")
+    ap.add_argument("--force_large_prompt", action="store_true",
+                    help="use the large-model description (no English-answer instruction) even for models their code "
+                         "always gives the small-model prompt (Llama-3.1-Instruct); combine with --prompt_size 70b")
     ap.add_argument("--tp", type=int, default=1)
     ap.add_argument("--version", default="v2", choices=["v1", "v2"], help="their prompt script version")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
+    FORCE_LARGE[0] = args.force_large_prompt
 
     from vllm import LLM, SamplingParams
     # XQuAD exported to JSON (data/xquad_json, from google/xquad validation) so any datasets version can read it

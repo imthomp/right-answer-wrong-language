@@ -4,11 +4,16 @@ For an English question over a non-English context, the stock task scores the an
 context-language span, so a correct answer in English scores zero. These tasks keep the stock prompt,
 generation settings and native metric, and add:
   f1_sa / exact_match_sa : best of the native score and the score against MLQA's parallel English answer
+  contains               : 1 if a normalized reference in either language occurs in the answer, whatever
+                           its length or format (content credit; lenient to answers naming several candidates)
   english_output         : 1 if the answer is written in English (letters > 80% ASCII)
 Parallel answers come from the same-language split of the other language (mlqa.en.en for X->en tasks,
 mlqa.X.X for the reverse en<-X tasks, i.e. non-English questions over English contexts), matched by
 MLQA's shared question ids.
 """
+import re
+import string
+import unicodedata
 from functools import lru_cache
 
 import datasets
@@ -45,6 +50,16 @@ process_docs_de = _make_process_docs("de")
 process_docs_es = _make_process_docs("es")
 
 
+def _cnorm(t):
+    t = "".join(c for c in t.lower() if c not in string.punctuation and not unicodedata.category(c).startswith("P"))
+    return " " + " ".join(re.sub(r"\b(a|an|the)\b", " ", t).split()) + " "
+
+
+def _contains(pred, refs):
+    p = _cnorm(pred)
+    return float(any(_cnorm(r).strip() and _cnorm(r) in p for r in refs))
+
+
 def _is_english(text):
     letters = [c for c in text if c.isalpha()]
     return bool(letters) and sum(c.isascii() for c in letters) / len(letters) > 0.8
@@ -62,7 +77,8 @@ def _results(doc, results, lang, alt_lang="en"):
     f1_alt = _best(f1_score, pred, doc["alt_answers"], alt_lang)
     em_alt = _best(exact_match_score, pred, doc["alt_answers"], alt_lang)
     return {"f1": f1, "exact_match": em, "f1_sa": max(f1, f1_alt),
-            "exact_match_sa": max(float(em), float(em_alt)), "english_output": float(_is_english(pred))}
+            "exact_match_sa": max(float(em), float(em_alt)), "english_output": float(_is_english(pred)),
+            "contains": _contains(pred, list(doc["answers"]) + list(doc["alt_answers"]))}
 
 
 def process_results_ar(doc, results): return _results(doc, results, "ar")

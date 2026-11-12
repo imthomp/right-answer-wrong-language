@@ -1,0 +1,6 @@
+include: _mlqa_sa_common_yaml
+task: mlqa_sa_en_vi
+tag: mlqa_sa_rev
+dataset_name: mlqa.en.vi
+process_docs: !function utils.process_docs_vi
+process_results: !function utils.process_results_en_vi

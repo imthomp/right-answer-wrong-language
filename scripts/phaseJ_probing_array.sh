@@ -16,7 +16,7 @@
 # Array 0=base, 1=en_sft, 2=ar_sft, 3=zh_sft.
 
 set -e
-cd "$(dirname "$0")/.."
+cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f evaluate.py ]] || cd ..   # sbatch runs a spooled copy of this script
 export HF_HUB_OFFLINE=1
 
 MODEL=meta-llama/Llama-3.1-8B
