@@ -5,7 +5,7 @@ Conclusions in Cross-Lingual QA Evaluation*
 
 **Repository study:** *Span F1 Misreads Cross-Lingual Retrieval*
 
-[![tests](https://github.com/imthomp/needle-in-a-haystack/actions/workflows/tests.yml/badge.svg)](https://github.com/imthomp/needle-in-a-haystack/actions/workflows/tests.yml)
+[![tests](https://github.com/imthomp/right-answer-wrong-language/actions/workflows/tests.yml/badge.svg)](https://github.com/imthomp/right-answer-wrong-language/actions/workflows/tests.yml)
 
 Cross-lingual reading tests often ask a question in one language about a passage in another, then score the answer against a span written in the passage language. A model that retrieves the right fact but answers in the question language can receive zero token-overlap F1. This project measures how strongly that scoring choice changes model rankings, apparent fine-tuning gains, and claims of cross-script transfer.
 

@@ -27,7 +27,7 @@ OUT = ROOT / "release" / "anon_bundle.tar.gz"
 EXCLUDE = re.compile(r"^(notes/|reviews/|release/|scripts/make_anon_bundle\.py$|latex/(?!macros_v2\.json$|v2_.*\.tex$))")
 SCRUB = [(r"/nobackup/autodelete/usr/it238/hf_lmeval", "${HF_HOME_LARGE:?set HF_HOME_LARGE to a Hugging Face cache with the 32-72B models}"),
          (r"/nobackup/autodelete/usr/it238", "/path/to/scratch"),
-         (r"/home/it238/projects/needle-in-a-haystack", "."),
+         (r"/home/it238/projects/right-answer-wrong-language", "."),
          (r"/home/it238", "~"),
          (r"Copyright \(c\) 2026 Isaac Thompson", "Copyright (c) 2026 Anonymous Authors")]
 # Code and documents: full name, user name, e-mail, institution, cluster paths. Data (dataset text and
