@@ -1,0 +1,71 @@
+"""Tests for the pre-registered hypothesis statistics (human_eval/hypothesis_stats.py)."""
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "human_eval"))
+from hypothesis_stats import SA_DISPUTED, pooled_agreement, stopping_rule, stratified_bootstrap  # noqa: E402
+
+CORE_A, CORE_B = SA_DISPUTED
+CONT_ONLY, SPAN_ONLY = "span-_sa-_cont+", "span+_sa+_cont-"
+
+
+def unit(stratum, span, sa, cont, judge=0.5):
+    return (stratum, {"span F1": span, "SA F1": sa, "containment": cont, "LLM judge": judge})
+
+
+def test_pooled_agreement_reweights_by_population():
+    units = [unit(CONT_ONLY, 0, 0, 1)] * 4 + [unit(SPAN_ONLY, 1, 1, 0)] * 4
+    # equal labelled counts, but CONT_ONLY is three times as common in the population
+    pop = {CONT_ONLY: 300, SPAN_ONLY: 100}
+    assert pooled_agreement(units, pop, "containment", [CONT_ONLY, SPAN_ONLY]) == pytest.approx(75.0)
+    assert pooled_agreement(units, pop, "span F1", [CONT_ONLY, SPAN_ONLY]) == pytest.approx(25.0)
+
+
+def test_pooled_agreement_none_without_labelled_strata():
+    assert pooled_agreement([unit(CONT_ONLY, 0, 0, 1)], {CONT_ONLY: 5}, "span F1", [CORE_A]) is None
+
+
+def test_paired_difference_is_exact_when_every_answer_in_a_stratum_agrees():
+    # humans call every answer correct; within each stratum all answers behave alike, so there is no spread.
+    # containment rejects CORE_B answers, so it disagrees there: H1 = (100 + 50 + 0) / 200 = 75 points.
+    units = ([unit(CONT_ONLY, 0, 0, 1)] * 20 + [unit(CORE_A, 0, 1, 1)] * 20 + [unit(CORE_B, 0, 1, 0)] * 20)
+    pop = {CONT_ONLY: 100, CORE_A: 50, CORE_B: 50}
+    b = stratified_bootstrap(units, pop, n_boot=200)
+    assert b["H1_diff"]["estimate"] == pytest.approx(75.0)
+    assert b["H1_diff"]["ci"] == pytest.approx([75.0, 75.0])
+    assert b["H2_diff"]["ci"] == pytest.approx([100.0, 100.0])
+
+
+def test_identical_rules_give_zero_width_difference():
+    # span F1 and containment agree with humans on exactly the same answers -> paired difference is always 0
+    units = [unit(CONT_ONLY, x, x, x) for x in [0, 1] * 15] + [unit(CORE_A, x, 1 - x, x) for x in [0, 1] * 15]
+    b = stratified_bootstrap(units, {CONT_ONLY: 60, CORE_A: 40}, n_boot=200)
+    assert b["H1_diff"]["ci"] == pytest.approx([0.0, 0.0])
+
+
+def test_sa_and_span_agreements_are_complements_in_sa_disputed_groups():
+    units = [unit(CORE_A, 1 - x, x, x) for x in [1] * 30 + [0] * 10]
+    b = stratified_bootstrap(units, {CORE_A: 40}, n_boot=300)
+    assert b["H2_sa"]["estimate"] + b["H2_span"]["estimate"] == pytest.approx(100.0)
+    lo, hi = b[f"group_sa_{CORE_A}"]["ci"]
+    assert lo < 75 < hi
+
+
+def _boot(h1, h2, widths):
+    b = {"H1_diff": {"ci": h1}, "H2_diff": {"ci": h2}}
+    for s, w in zip(SA_DISPUTED, widths):
+        b[f"group_sa_{s}"] = {"ci": [50 - w, 50 + w]}
+    return b
+
+
+@pytest.mark.parametrize("h1,h2,widths,verdict", [
+    ([10, 40], [5, 30], [6, 7.9], "stop"),
+    ([-3, 40], [5, 30], [6, 7], "continue"),          # H1 interval includes zero
+    ([10, 40], [-30, -5], [6, 7], "stop"),            # excluding zero in either direction counts
+    ([10, 40], [5, 30], [6, 8.5], "continue"),        # one SA group too wide
+    ([10, 40], [5, 30], [6], "continue"),             # a SA-disputed group has no interval
+])
+def test_stopping_rule(h1, h2, widths, verdict):
+    assert stopping_rule(_boot(h1, h2, widths))["verdict"].startswith(verdict)

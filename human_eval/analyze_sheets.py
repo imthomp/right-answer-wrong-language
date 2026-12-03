@@ -36,6 +36,7 @@ sys.path.insert(0, str(HE))
 sys.path.insert(0, str(ROOT / "analysis"))
 from analyze_human_eval import fleiss_kappa, krippendorff_alpha_ordinal  # noqa: E402
 from xmrc_analysis import contains  # noqa: E402
+from hypothesis_stats import stratified_bootstrap, stopping_rule  # noqa: E402
 
 AUTHOR = "A1"
 SCORE = {4: 1.0, 3: 0.5, 2: 0.0, 1: 0.0}
@@ -68,6 +69,16 @@ def harness_labels(assign):
     return labels
 
 
+def answer_units(use, rows, human):
+    """(stratum, {rule: share of the answer's models whose verdict matches the human label}) per labelled answer."""
+    units = []
+    for i in use:
+        r = rows[i]
+        ag = {rule: float(np.mean([accepts(r, m)[rule] == human[i] for m in r["models"]])) for rule in RULES}
+        units.append((r["stratum"], ag))
+    return units
+
+
 def harness_summary(labels, key, exclude=()):
     rows = {r["row"]: r for r in key["rows"]}
     pop = key["stratum_population"]
@@ -81,7 +92,12 @@ def harness_summary(labels, key, exclude=()):
     for i in use:
         nlab[rows[i]["stratum"]] += 1
     w_item = {s: pop[s] / n for s, n in nlab.items()}
-    out = {"n_answers": len(use), "n_reference_problem": len(flagged), "labelled_by_group": dict(nlab), "by_rule": {}}
+    out = {"n_answers": len(use), "n_reference_problem": len(flagged), "labelled_by_group": dict(nlab), "by_rule": {},
+           "note_agreement_by_group": "per model-answer (an answer given by k models counts k times); the "
+                                      "hypotheses block counts each distinct answer once, like the reweighted figure"}
+    boot = stratified_bootstrap(answer_units(use, rows, human), pop)
+    out["hypotheses"] = boot
+    out["stopping_rule"] = stopping_rule(boot)
     for rule in RULES:
         per, num, den, acc, rej = defaultdict(list), 0.0, 0.0, [], []
         for i in use:
@@ -155,6 +171,12 @@ def main():
     if labels:
         out["harness"] = harness_summary(labels, key)
         out["harness_without_author"] = harness_summary(labels, key, exclude=(AUTHOR,))
+        out["stopping_rule"] = {
+            "all_annotators": out["harness"]["stopping_rule"],
+            "without_author": out["harness_without_author"]["stopping_rule"],
+            "variant_note": "PREREGISTRATION.md does not say whether the rule uses all annotators or excludes A1; "
+                            "both are reported and Isaac must choose (by dated amendment) before labels are seen",
+            "verdicts_agree": out["harness"]["stopping_rule"]["verdict"] == out["harness_without_author"]["stopping_rule"]["verdict"]}
         shared = assign["shared_harness"]
         rows_sh = [[SCORE[x[1]] >= 0.5 for x in labels[i]] for i in shared if labels.get(i)]
         k = min(len(r) for r in rows_sh) if rows_sh else 0
