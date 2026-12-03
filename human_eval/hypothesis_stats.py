@@ -10,7 +10,6 @@ import numpy as np
 RULES = ["span F1", "SA F1", "containment", "LLM judge"]
 N_BOOT = 2000
 SA_DISPUTED = ["span-_sa+_cont+", "span-_sa+_cont-"]   # span F1 rejects, SA F1 accepts (H2; stopping rule)
-STOP_HALF_WIDTH = 8.0                                   # stopping rule: SA-disputed group intervals within +/-8 points
 
 
 def is_disputed(stratum):
@@ -72,20 +71,16 @@ def stratified_bootstrap(units, pop, n_boot=N_BOOT, seed=11):
 
 
 def stopping_rule(boot):
-    """Pre-registered rule: stop after A1-A5 if the 95% intervals of both differences exclude zero and every
-    SA-disputed group's agreement interval is no wider than +/-8 points (half-width). In those groups span F1
-    and SA F1 agreements are complements, so the half-width is the same for either rule."""
+    """Pre-registered rule: stop after A1-A5 if the 95% intervals of both paired differences (H1: containment minus
+    span F1; H2: SA F1 minus span F1) exclude zero; otherwise add A6-A8 once. The SA-disputed groups' half-widths
+    are reported for information only: all their answers are already in A1-A5, so continuing cannot change them."""
     def excludes_zero(key):
         ci = boot.get(key, {}).get("ci")
         return bool(ci) and (ci[0] > 0 or ci[1] < 0)
     widths = {k[len("group_sa_"):]: (v["ci"][1] - v["ci"][0]) / 2 for k, v in boot.items()
               if k.startswith("group_sa_") and v.get("ci")}
     conds = {"H1_diff_ci_excludes_zero": excludes_zero("H1_diff"),
-             "H2_diff_ci_excludes_zero": excludes_zero("H2_diff"),
-             "sa_group_half_widths": widths,
-             "sa_groups_within_8_points": bool(widths) and len(widths) == len(SA_DISPUTED)
-                                          and all(w <= STOP_HALF_WIDTH for w in widths.values())}
-    stop = conds["H1_diff_ci_excludes_zero"] and conds["H2_diff_ci_excludes_zero"] and conds["sa_groups_within_8_points"]
-    return {"verdict": "stop" if stop else "continue (add A6-A8 once)", "conditions": conds}
-
-
+             "H2_diff_ci_excludes_zero": excludes_zero("H2_diff")}
+    stop = conds["H1_diff_ci_excludes_zero"] and conds["H2_diff_ci_excludes_zero"]
+    return {"verdict": "stop" if stop else "continue (add A6-A8 once)", "conditions": conds,
+            "info_sa_group_half_widths": widths}

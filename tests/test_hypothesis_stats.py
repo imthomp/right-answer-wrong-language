@@ -53,19 +53,25 @@ def test_sa_and_span_agreements_are_complements_in_sa_disputed_groups():
     assert lo < 75 < hi
 
 
-def _boot(h1, h2, widths):
+def _boot(h1, h2, widths=(6, 7)):
     b = {"H1_diff": {"ci": h1}, "H2_diff": {"ci": h2}}
     for s, w in zip(SA_DISPUTED, widths):
         b[f"group_sa_{s}"] = {"ci": [50 - w, 50 + w]}
     return b
 
 
-@pytest.mark.parametrize("h1,h2,widths,verdict", [
-    ([10, 40], [5, 30], [6, 7.9], "stop"),
-    ([-3, 40], [5, 30], [6, 7], "continue"),          # H1 interval includes zero
-    ([10, 40], [-30, -5], [6, 7], "stop"),            # excluding zero in either direction counts
-    ([10, 40], [5, 30], [6, 8.5], "continue"),        # one SA group too wide
-    ([10, 40], [5, 30], [6], "continue"),             # a SA-disputed group has no interval
+@pytest.mark.parametrize("h1,h2,verdict", [
+    ([10, 40], [5, 30], "stop"),
+    ([-3, 40], [5, 30], "continue"),        # H1 interval includes zero
+    ([10, 40], [-1, 30], "continue"),       # H2 interval includes zero
+    ([10, 40], [-30, -5], "stop"),          # excluding zero in either direction counts
+    (None, [5, 30], "continue"),            # no interval (e.g. no labelled answers)
 ])
-def test_stopping_rule(h1, h2, widths, verdict):
-    assert stopping_rule(_boot(h1, h2, widths))["verdict"].startswith(verdict)
+def test_stopping_rule(h1, h2, verdict):
+    assert stopping_rule(_boot(h1, h2))["verdict"].startswith(verdict)
+
+
+def test_group_widths_are_information_only():
+    r = stopping_rule(_boot([10, 40], [5, 30], widths=(6, 11)))
+    assert r["verdict"] == "stop"
+    assert r["info_sa_group_half_widths"][SA_DISPUTED[1]] == pytest.approx(11)

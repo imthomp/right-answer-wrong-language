@@ -172,10 +172,10 @@ def main():
         out["harness"] = harness_summary(labels, key)
         out["harness_without_author"] = harness_summary(labels, key, exclude=(AUTHOR,))
         out["stopping_rule"] = {
-            "all_annotators": out["harness"]["stopping_rule"],
+            "verdict": out["harness_without_author"]["stopping_rule"]["verdict"],
+            "applied_to": "independent annotators only (A1 excluded), per PREREGISTRATION.md",
             "without_author": out["harness_without_author"]["stopping_rule"],
-            "variant_note": "PREREGISTRATION.md does not say whether the rule uses all annotators or excludes A1; "
-                            "both are reported and Isaac must choose (by dated amendment) before labels are seen",
+            "all_annotators_for_information": out["harness"]["stopping_rule"],
             "verdicts_agree": out["harness"]["stopping_rule"]["verdict"] == out["harness_without_author"]["stopping_rule"]["verdict"]}
         shared = assign["shared_harness"]
         rows_sh = [[SCORE[x[1]] >= 0.5 for x in labels[i]] for i in shared if labels.get(i)]
