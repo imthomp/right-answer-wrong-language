@@ -1,6 +1,5 @@
 # RETIRED (v1 pipeline): do not run. The paper is latex/main.tex; macros come from generate_macros_v2.py.
 """Apply macro substitutions to paper.tex."""
-import re
 
 with open("latex/paper.tex") as f:
     tex = f.read()

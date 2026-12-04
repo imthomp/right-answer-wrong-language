@@ -466,7 +466,7 @@ de_matrix["de"] = cell_avg_list(de_inlang, "de")
 
 for lang, v in de_matrix.items():
     add(f"RqSixDeSft{lang.capitalize()}", fmt1(v),
-        f"Llama-3.1-8B_xling_sft_de_eval_*_phaseL.json",
+        "Llama-3.1-8B_xling_sft_de_eval_*_phaseL.json",
         f"de-SFT F1 on {lang} (German Latin-script control)")
 
 # de-SFT QK significance vs en-SFT (read from qk_bootstrap_ci.json — rerun qk_bootstrap.py to update)
@@ -936,4 +936,4 @@ for name, rec in sorted(macros.items()):
 
 with open(OUT / "macros.tex", "w") as f:
     f.write("\n".join(lines) + "\n")
-print(f"Wrote latex/macros.tex")
+print("Wrote latex/macros.tex")

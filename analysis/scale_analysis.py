@@ -8,7 +8,6 @@ Reverse (X-language question, English context, stock score vs. the English span)
 english_output is only meaningful for non-Latin outputs (Latin-script answers are mostly ASCII).
 """
 
-import csv
 import glob
 import json
 import re

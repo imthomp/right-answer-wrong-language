@@ -24,7 +24,7 @@ HE = ROOT / "human_eval"
 sys.path.insert(0, str(HE))
 sys.path.insert(0, str(ROOT / "analysis"))
 from build_harness_batch_strat import answers_for, clean, MAX_CHARS  # noqa: E402
-from build_xmrc_batch import SYSTEMS, NAME as XNAME, same_key  # noqa: E402
+from build_xmrc_batch import SYSTEMS, same_key  # noqa: E402
 
 PILOT2_HARNESS, PILOT2_XMRC = 15, 10
 HNAME = {"ar": "Arabic", "zh": "Chinese", "hi": "Hindi"}

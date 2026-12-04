@@ -30,6 +30,6 @@ echo "TIMING full mlqa_sa_ar_en 1.5B: ${SECONDS}s"
 for M in "Qwen/Qwen3-4B|,enable_thinking=False|1" "google/gemma-3-4b-it||1" "microsoft/Phi-4-mini-instruct||1" "allenai/OLMo-2-1124-7B-Instruct||0" "google/gemma-2-2b||0" "CohereLabs/aya-expanse-8b||1" "mistralai/Mistral-Nemo-Instruct-2407||1"; do
   IFS='|' read -r MODEL EXTRA CHAT <<< "$M"; FL=(); [[ $CHAT == 1 ]] && FL+=(--apply_chat_template)
   if $PY -m lm_eval --model vllm --model_args "pretrained=$MODEL,dtype=bfloat16,gpu_memory_utilization=0.85,max_model_len=8192$EXTRA" \
-      --tasks mlqa_sa_ar_en --limit 10 "${COMMON[@]}" "${FL[@]}" --output_path results_scale/vsmoke >/tmp/vsmoke_$$.log 2>&1; then
-    echo "SMOKE OK $MODEL"; else echo "SMOKE FAIL $MODEL"; tail -5 /tmp/vsmoke_$$.log; fi
+      --tasks mlqa_sa_ar_en --limit 10 "${COMMON[@]}" "${FL[@]}" --output_path results_scale/vsmoke > logs/vsmoke_$$.log 2>&1; then
+    echo "SMOKE OK $MODEL"; else echo "SMOKE FAIL $MODEL"; tail -5 logs/vsmoke_$$.log; fi
 done

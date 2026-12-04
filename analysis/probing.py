@@ -42,7 +42,7 @@ import matplotlib.pyplot as plt
 
 sys_path_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, sys_path_dir)
-from qa_utils import load_model_and_tokenizer, _resolve_local
+from qa_utils import load_model_and_tokenizer
 from haystack import load_lang_split
 
 LANGS = ["ar", "zh", "hi", "th"]

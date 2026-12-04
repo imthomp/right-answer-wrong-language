@@ -121,7 +121,6 @@ def main():
         out_key["harness"][p] = mine          # sheet row n -> batch row mine[n-1]
         out_key["ranking"][p] = its           # sheet item n -> batch item its[n-1]
     json.dump(out_key, open(base / "assignment_key.json", "w"), indent=1)
-    lab = lambda ps: sum(len(h[p]) for p in ps)
     print(f"harness: round 1 {len(r1)} answers x2 + {len(shared)} shared x{len(NOW)} "
           f"({len(core)} core); reserve {len(r2)} answers x2")
     print("per annotator harness:", {p: len(h[p]) + len(shared) for p in NOW + RESERVE})

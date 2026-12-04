@@ -11,7 +11,6 @@ Handles two schemas:
 
 import json
 import glob
-import os
 
 import pandas as pd
 import seaborn as sns

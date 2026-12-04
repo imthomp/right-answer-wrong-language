@@ -1,7 +1,7 @@
 import os
 from huggingface_hub import snapshot_download, login
 from datasets import load_dataset
-import transformers
+import transformers  # noqa: F401  (fail early if transformers is missing)
 
 print("--- AUTHENTICATION ---")
 login(add_to_git_credential=False)

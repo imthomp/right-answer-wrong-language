@@ -10,7 +10,6 @@ Usage: .venv/bin/python plot_figures.py
 """
 
 import json
-import os
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -154,7 +153,7 @@ def fig2_needle_ablation():
             scores = sub.groupby("needle_type")["F1 Score"].mean()
             vals = [scores.get(nt, np.nan) for nt in NEEDLE_ORDER]
             offset = (j - n_langs / 2 + 0.5) * width
-            bars = ax.bar(x + offset, vals, width=width * 0.9,
+            ax.bar(x + offset, vals, width=width * 0.9,
                           color=lang_colors[lang], label=lang.upper(), zorder=3)
         ax.set_xticks(x)
         ax.set_xticklabels([NEEDLE_LABELS[nt] for nt in NEEDLE_ORDER], fontsize=8.5)
@@ -351,7 +350,6 @@ def fig7_transfer_matrix():
     """
     # --- data ---
     langs = ["Arabic", "Chinese", "Hindi", "Thai"]
-    lang_codes = ["ar", "zh", "hi", "th"]
     adapters = ["English SFT", "ar-SFT", "zh-SFT"]
     scores = {
         "English SFT": [18.6, 33.5, 27.6, 28.1],
@@ -376,7 +374,7 @@ def fig7_transfer_matrix():
         for li in range(n_langs):
             is_matched = (ai, li) in matched
             val = scores[adapter][li]
-            bar = ax.bar(
+            ax.bar(
                 x[li] + offsets[ai], val,
                 width=bar_w - 0.03,
                 color=colors[adapter],

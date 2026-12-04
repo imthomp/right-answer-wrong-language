@@ -1,10 +1,8 @@
 """Generate fig7: full 5×4 bidirectional transfer matrix as a heatmap + grouped bars."""
-import os
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-import matplotlib.colors as mcolors
 
 # Hardcoded from paper results (en-SFT from PhaseB, others from Phase F/G/H/I)
 MATRIX = {
@@ -44,7 +42,7 @@ def main():
             # Diagonal (matched) gets a box outline
             matched = (adapter.replace("-SFT","").lower() == lang)
             color = "white" if val > 45 else "black"
-            text = ax.text(j, i, f"{val:.1f}", ha="center", va="center",
+            ax.text(j, i, f"{val:.1f}", ha="center", va="center",
                            fontsize=8, color=color,
                            fontweight="bold" if matched else "normal")
             if matched:
@@ -64,7 +62,7 @@ def main():
 
     for i, (adapter, color) in enumerate(zip(ADAPTERS, colors)):
         vals = [MATRIX[adapter][l] for l in LANGS]
-        bars = ax2.bar(x + offsets[i], vals, width, label=adapter,
+        ax2.bar(x + offsets[i], vals, width, label=adapter,
                        color=color, alpha=0.88)
 
     ax2.set_xticks(x)

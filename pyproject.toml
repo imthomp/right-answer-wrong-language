@@ -32,6 +32,7 @@ dev = [
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
+testpaths = ["tests"]
 
 [tool.uv.sources]
 torch = { index = "pytorch" }
@@ -40,3 +41,16 @@ torch = { index = "pytorch" }
 name = "pytorch"
 url = "https://download.pytorch.org/whl/cu124"
 explicit = true
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["latex", "logs", "tmp", "reviews", "artifacts", "release", "data", "results_scale"]
+
+[tool.ruff.lint]
+# Bug-finding rules only; no reformatting of paper-pipeline code before ARR (diffs must stay reviewable).
+select = ["E9", "F", "B"]
+ignore = [
+    "B905",  # zip() strict=: adding it changes failure behaviour of frozen paper scripts; revisit after submission
+    "B007",  # unused loop variables in tuple unpacking are deliberate for readability
+    "B023",  # flagged lambdas are called within the same loop iteration (checked 2026-12-04), so late binding is harmless
+]

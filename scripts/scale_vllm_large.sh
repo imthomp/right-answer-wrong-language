@@ -17,7 +17,8 @@ export HF_HOME=/nobackup/autodelete/usr/it238/hf_lmeval HF_HUB_OFFLINE=1 HF_DATA
        HF_DATASETS_TRUST_REMOTE_CODE=1 TOKENIZERS_PARALLELISM=false VLLM_WORKER_MULTIPROC_METHOD=spawn
 TASKS=${TASKS:-mlqa_sa}
 # per-job compile caches: concurrent vLLM jobs on one node otherwise collide ("Inductor cache lookup failed")
-export TORCHINDUCTOR_CACHE_DIR=/tmp/inductor_${SLURM_JOB_ID:-$$} VLLM_CACHE_ROOT=/tmp/vllm_cache_${SLURM_JOB_ID:-$$}
+export TORCHINDUCTOR_CACHE_DIR=/nobackup/autodelete/usr/it238/raww_scratch/inductor_${SLURM_JOB_ID:-$$} VLLM_CACHE_ROOT=/nobackup/autodelete/usr/it238/raww_scratch/vllm_cache_${SLURM_JOB_ID:-$$}
+trap 'rm -rf "$TORCHINDUCTOR_CACHE_DIR" "$VLLM_CACHE_ROOT"' EXIT
 LINE=$(grep -v '^#' scripts/scale_configs_large.tsv | sed -n "$((SLURM_ARRAY_TASK_ID + 1))p")
 IFS=$'\t' read -r NAME MODEL CHAT TP <<< "$LINE"
 FLAGS=(); [[ "$CHAT" == 1 ]] && FLAGS+=(--apply_chat_template)

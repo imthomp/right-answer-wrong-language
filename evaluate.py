@@ -20,7 +20,6 @@ import random
 import argparse
 
 import torch
-from tqdm import tqdm
 
 from qa_utils import (
     best_f1,
@@ -36,7 +35,7 @@ from haystack import (
     factual_distractor_pool,
     SYNTHETIC_TYPES,
 )
-from translate import translate_text, translate_batch, LANG_CODE
+from translate import translate_text, translate_batch
 
 # --------------------------------------------------------------------------- #
 # Grids
@@ -54,14 +53,14 @@ PROMPT_HEADROOM = 200  # tokens reserved for prompt template + question + genera
 
 
 def eval_condition(model, tokenizer, length, depth, needle_text, question, answers,
-                   distractor_pool, n_examples, rng):
+                   distractor_pool, n_examples, rng, use_chat_template=False):
     """Average F1 over n_examples haystacks for a single (length, depth) cell."""
     scores = []
     for _ in range(n_examples):
         haystack = generate_haystack(needle_text, distractor_pool, length, depth, tokenizer)
         pred = get_model_response(
             model, tokenizer, haystack, question, max_input_tokens=length + PROMPT_HEADROOM,
-            use_chat_template=args.chat,
+            use_chat_template=use_chat_template,
         )
         scores.append(best_f1(pred, answers))
     return sum(scores) / len(scores)

@@ -112,14 +112,14 @@ FILES[("llamabig", "base")] = "preds_phaseX_llama70_base_standard.json"
 SMALL_INSTRUCT_N = len(INSTRUCT_NAME)
 INSTRUCT_NAME.update({"qwenbig": "Qwen2.5-32B-Instruct", "llamabig": "Llama-3-70B"})
 
-# dev only: V2_MODELS=llama restricts to finished models and writes to /tmp, never to latex/
+# dev only: V2_MODELS=llama restricts to finished models and writes to tmp/v2_partial (gitignored), never to latex/
 ALL_MODELS = sorted({k[0] for k in FILES})
 ACTIVE = os.environ.get("V2_MODELS", ",".join(ALL_MODELS)).split(",")
 PARTIAL = set(ACTIVE) != set(ALL_MODELS)
 FILES = {k: v for k, v in FILES.items() if k[0] in ACTIVE}
 if PARTIAL:
-    OUT = M = Path("/tmp/v2_partial")
-    OUT.mkdir(exist_ok=True)
+    OUT = M = ROOT / "tmp" / "v2_partial"
+    OUT.mkdir(parents=True, exist_ok=True)
     M_IN = ROOT / "metrics"
 else:
     M_IN = M

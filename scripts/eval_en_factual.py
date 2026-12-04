@@ -16,11 +16,10 @@ import argparse
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import torch
-from tqdm import tqdm
 
 from qa_utils import best_f1, get_model_response, load_model_and_tokenizer
 from haystack import generate_haystack, build_factual_item, factual_distractor_pool, load_lang_split
-from translate import translate_batch, LANG_CODE
+from translate import translate_batch
 
 GRIDS = {
     "coarse": {"lengths": [2000, 4000, 8000], "depths": [0, 50, 100]},

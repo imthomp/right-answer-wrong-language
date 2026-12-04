@@ -61,6 +61,9 @@ def translate_batch(texts, src_lang, tgt_lang="eng_Latn", max_length=512, batch_
     src = LANG_CODE.get(src_lang, src_lang)
     tgt = LANG_CODE.get(tgt_lang, tgt_lang)
     _load()
+    # NLLB tags the input with the tokenizer's src_lang (default eng_Latn); without this every source was
+    # encoded as English. Fixed 2026-12-04; outputs translated before then used the English tag.
+    _tokenizer.src_lang = src
     out = []
     for i in range(0, len(texts), batch_size):
         chunk = texts[i : i + batch_size]

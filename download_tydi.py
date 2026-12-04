@@ -12,7 +12,7 @@ python download_tydi.py
 """
 
 import os
-from datasets import load_dataset, Dataset, DatasetDict
+from datasets import load_dataset, Dataset
 
 
 TARGET_LANGS = {
