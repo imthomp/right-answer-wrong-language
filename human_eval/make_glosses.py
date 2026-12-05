@@ -3,9 +3,10 @@ annotators marked down correct answers in scripts they cannot read).
 
 Collects every answer shown in the main batches (key_harness_strat.json, key_xmrc.json) and in the second
 pilot (pilot2/key_pilot2_*.json, built by build_sheets.py --select), detects its language with Lingua
-among the study's 12 languages, and translates answers detected as non-English into English with
-Qwen2.5-7B-Instruct (few-shot, greedy; NLLB added content to one-word inputs in the pilot), Latin-script
-answers only if the detector is confident they are not English; outputs still not in English get no gloss. Glosses are
+among the study's 12 languages, and translates every answer into English with Qwen2.5-7B-Instruct (few-shot,
+greedy; NLLB added content to one-word inputs in the pilot) except ASCII-only answers the detector is confident
+(>= LATIN_MIN_CONF) are English. Sentences of 5+ words the LLM leaves untranslated fall back to NLLB-600M
+(marked "by": "nllb"); outputs still not in English get no gloss. Glosses are
 shown to annotators as "machine translation", never as the reference. Answers already glossed are kept.
 Writes human_eval/glosses.json: {answer text: {"lang": detected, "gloss": English text or null}}.
 
@@ -38,7 +39,7 @@ def shown_answers():
 
 NLLB = {"ar": "arb_Arab", "zh": "zho_Hans", "hi": "hin_Deva", "th": "tha_Thai", "de": "deu_Latn", "es": "spa_Latn",
         "ru": "rus_Cyrl", "vi": "vie_Latn", "el": "ell_Grek", "ro": "ron_Latn", "tr": "tur_Latn"}
-LATIN_MIN_CONF = 0.9   # Latin-script answers (names, numbers, English) are glossed only if clearly non-English
+LATIN_MIN_CONF = 0.9   # ASCII-only answers are left unglossed only if detected as English with this confidence
 GLOSS_MODEL = "Qwen/Qwen2.5-7B-Instruct"
 PROMPT = """Translate the text into English. It is a short answer to a question: often a name, a number or a phrase.
 Translate literally, write names in English letters, keep numbers as numbers, and do not add anything.
