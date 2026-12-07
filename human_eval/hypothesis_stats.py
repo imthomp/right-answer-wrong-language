@@ -70,9 +70,17 @@ def stratified_bootstrap(units, pop, n_boot=N_BOOT, seed=11):
     return out
 
 
+def is_just_the_answer(pred, refs):
+    """Automatic answer form (fixed before any labels): "just the answer" if the answer, stripped, is at most twice
+    as long in characters as the longer of its references (passage language and English). Full sentences, added
+    explanation and rambling exceed it; a bare span, name or number with an "Answer:" prefix does not."""
+    longest = max((len(r.strip()) for r in refs), default=0)
+    return len(pred.strip()) <= 2 * longest
+
+
 def form_gap_bootstrap(items, n_boot=N_BOOT, seed=13):
-    """H3: among human-correct answers, span F1's acceptance rate (%) for "just the answer" minus full-sentence answers.
-    items: list of (just_the_answer: bool, [span F1 accepts, one per model that gave the answer]). As in the point
+    """H3: among human-correct answers, span F1's acceptance rate (%) for "just the answer" minus longer answers
+    (form from is_just_the_answer). items: list of (just_the_answer: bool, [span F1 accepts, one per model that gave the answer]). As in the point
     estimate, the rate is over model-answers; answers are resampled within each form group. Not part of the stopping rule."""
     groups = {True: [acc for f, acc in items if f], False: [acc for f, acc in items if not f]}
 
@@ -84,7 +92,7 @@ def form_gap_bootstrap(items, n_boot=N_BOOT, seed=13):
         a, b = rate(g[True]), rate(g[False])
         return None if None in (a, b) else a - b
 
-    point = {"just_the_answer": rate(groups[True]), "full_sentence": rate(groups[False]), "gap": gap(groups)}
+    point = {"just_the_answer": rate(groups[True]), "longer": rate(groups[False]), "gap": gap(groups)}
     rng = np.random.default_rng(seed)
     draws = []
     for _ in range(n_boot):

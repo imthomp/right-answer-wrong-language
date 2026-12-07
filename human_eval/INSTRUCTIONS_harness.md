@@ -42,11 +42,8 @@ answer, and judge the answer by what it means. The translation can be imperfect,
 answer with the reference in the same language: if it matches or contains that reference, it is correct
 even if the translation looks odd. Don't look anything up yourself.
 
-## Two more columns
+## One more column
 
-- **just the answer? (y/n):** `y` if the answer is only the answer (a word, name, number or short phrase,
-  with or without "Answer:"); `n` if it is a full sentence, has extra explanation, or is cut off. This is
-  separate from correctness: a full sentence that states the right answer is **correct (4)** and **n**.
 - **reference problem? (x):** put `x` if the reference itself looks wrong or contradicts the question.
   Still give your best correctness score.
 

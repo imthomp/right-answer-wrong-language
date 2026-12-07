@@ -2,8 +2,8 @@
 
 Changes from the first pilot: (1) each non-English answer carries a machine-translation gloss
 (human_eval/glosses.json from make_glosses.py), because annotators marked down answers in scripts they
-could not read; (2) the harness sheet asks two separate questions, whether the answer is correct and
-whether it is given as just the answer, so that answer form is judged instead of ignored; (3) a
+could not read; (2) the second pilot also asked whether the answer was given as just the answer; the main
+evaluation drops that question and computes answer form automatically (hypothesis_stats.is_just_the_answer); (3) a
 "reference problem" column lets annotators flag items whose reference looks wrong; (4) notes are free text.
 
   --select   choose the second pilot (PILOT2_HARNESS answers, PILOT2_XMRC items) from items used in neither
@@ -83,11 +83,11 @@ def harness_sheet(rows, path, gl):
     with open(path, "w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f)
         w.writerow(["row", "question", "reference (passage language)", "reference (English)", "answer",
-                    "machine translation of answer", "correct? (1-4)", "just the answer? (y/n)",
+                    "machine translation of answer", "correct? (1-4)",
                     "reference problem? (x)", "note"])
         for r in rows:
             w.writerow([f"{r['row']:04d}", clean(r["question"]), clean(" / ".join(r["pref"])), clean(" / ".join(r["qref"])),
-                        clean(r["pred"], MAX_CHARS), gloss_of(gl, r["pred"]), "", "", "", ""])
+                        clean(r["pred"], MAX_CHARS), gloss_of(gl, r["pred"]), "", "", ""])
 
 
 def xmrc_sheet(items, path, gl, en_q):
