@@ -41,7 +41,7 @@ ALLOWED = {
     "rank 16": "hyperparameter", "\\alpha=32": "hyperparameter", "2\\times10^{-4}": "hyperparameter",
     "3 epochs": "hyperparameter", "batch size 2": "hyperparameter", "4 gradient": "hyperparameter",
     "50 new tokens": "decoding setting",
-"CC BY-SA 4.0": "license version", "95\\% CI": "CI level", "95\\% confidence": "CI level", "95\\% paragraph-bootstrap": "CI level", "95\\% bootstrap": "CI level", "at 0.05": "significance level", "MPEG-2": "example name (format standard)", "seed 42": "random seed", "dropout 0": "hyperparameter", "PEFT 0.18": "library version", "lm-evaluation-harness 0.4.13": "software version", "NLLB-600M": "model name", "4.0, because": "library version (datasets)", "all\n49 MLQA": "dataset structure (language pairs)", "49 MLQA": "dataset structure (language pairs)", "above 100": "definition (share over 100% = SA gap reverses)",
+"CC BY-SA 4.0": "license version", "95\\% CI": "CI level", "95\\% item-bootstrap": "CI level", "BLOOMZ-7B1": "model name", "Aya-23-8B": "model name", "Aya-23": "model name", "Aya-101": "model name", "95\\% confidence": "CI level", "95\\% paragraph-bootstrap": "CI level", "95\\% bootstrap": "CI level", "at 0.05": "significance level", "MPEG-2": "example name (format standard)", "seed 42": "random seed", "dropout 0": "hyperparameter", "PEFT 0.18": "library version", "lm-evaluation-harness 0.4.13": "software version", "NLLB-600M": "model name", "4.0, because": "library version (datasets)", "all\n49 MLQA": "dataset structure (language pairs)", "49 MLQA": "dataset structure (language pairs)", "above 100": "definition (share over 100% = SA gap reverses)",
     "to seven languages with MLQA": "MLNeedle language count (cited)",
 }
 

@@ -75,3 +75,19 @@ def test_group_widths_are_information_only():
     r = stopping_rule(_boot([10, 40], [5, 30], widths=(6, 11)))
     assert r["verdict"] == "stop"
     assert r["info_sa_group_half_widths"][SA_DISPUTED[1]] == pytest.approx(11)
+
+
+def test_form_gap_matches_point_estimate_and_is_exact_when_groups_are_uniform():
+    from hypothesis_stats import form_gap_bootstrap
+    items = [(True, [True, True])] * 5 + [(False, [False])] * 4     # just-answer always accepted, sentences never
+    b = form_gap_bootstrap(items, n_boot=200)
+    assert b["just_the_answer"] == 100 and b["full_sentence"] == 0 and b["gap"] == 100
+    assert b["gap_ci"] == pytest.approx([100.0, 100.0])
+
+
+def test_form_gap_counts_model_answers_and_handles_a_missing_group():
+    from hypothesis_stats import form_gap_bootstrap
+    b = form_gap_bootstrap([(True, [True, False, False]), (False, [True])], n_boot=50)
+    assert b["just_the_answer"] == pytest.approx(100 / 3) and b["full_sentence"] == 100
+    none = form_gap_bootstrap([(True, [True])], n_boot=50)
+    assert none["gap"] is None and none["gap_ci"] is None

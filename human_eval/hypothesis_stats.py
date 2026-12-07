@@ -70,6 +70,32 @@ def stratified_bootstrap(units, pop, n_boot=N_BOOT, seed=11):
     return out
 
 
+def form_gap_bootstrap(items, n_boot=N_BOOT, seed=13):
+    """H3: among human-correct answers, span F1's acceptance rate (%) for "just the answer" minus full-sentence answers.
+    items: list of (just_the_answer: bool, [span F1 accepts, one per model that gave the answer]). As in the point
+    estimate, the rate is over model-answers; answers are resampled within each form group. Not part of the stopping rule."""
+    groups = {True: [acc for f, acc in items if f], False: [acc for f, acc in items if not f]}
+
+    def rate(answers):
+        flat = [a for acc in answers for a in acc]
+        return 100 * float(np.mean(flat)) if flat else None
+
+    def gap(g):
+        a, b = rate(g[True]), rate(g[False])
+        return None if None in (a, b) else a - b
+
+    point = {"just_the_answer": rate(groups[True]), "full_sentence": rate(groups[False]), "gap": gap(groups)}
+    rng = np.random.default_rng(seed)
+    draws = []
+    for _ in range(n_boot):
+        g = {k: [v[j] for j in rng.integers(0, len(v), len(v))] if v else [] for k, v in groups.items()}
+        d = gap(g)
+        if d is not None:
+            draws.append(d)
+    point["gap_ci"] = [float(x) for x in np.percentile(draws, [2.5, 97.5])] if draws else None
+    return point
+
+
 def stopping_rule(boot):
     """Pre-registered rule: stop after A1-A5 if the 95% intervals of both paired differences (H1: containment minus
     span F1; H2: SA F1 minus span F1) exclude zero; otherwise add A6-A8 once. The SA-disputed groups' half-widths

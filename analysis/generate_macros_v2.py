@@ -1480,6 +1480,76 @@ if XMRC.exists():
     add("XmrcPostEightShrinkPct", f"{100 * (1 - ps / pf):.0f}", "metrics/xmrc_summary.json",
         "% of the 8B post-training F1 gain that disappears under script-aware F1")
 
+# --------------------------------------------------------------------------- published EC vs EQ conclusion (Gorodissky et al. 2025)
+SEM = ROOT / "metrics" / "sem2025_summary.json"
+if SEM.exists():
+    ss = json.load(open(SEM))
+    S_SRC = "metrics/sem2025_summary.json (analysis/sem2025_gaps.py)"
+    SNAME = {"bloomz": "Bloomz", "aya23_8b": "AyaTwentyThree", "aya101": "AyaHundredOne",
+             "gemma2_9b_base": "Gemma", "mistral_nemo": "Nemo", "gemma2_9b_it": "GemmaIt"}
+    SMET = {"f1": "F", "sa": "Sa", "sa_seg": "SaSeg"}
+    for grp in ["models", "robustness"]:
+        for m, r in ss[grp].items():
+            b = f"Sem{SNAME[m]}"
+            add(f"{b}Eq", f1(r["f1"]["eq"]), S_SRC, f"{r['label']}: English-Questions mean HasAns F1 (their metric), ours")
+            add(f"{b}Ec", f1(r["f1"]["ec"]), S_SRC, f"{r['label']}: English-Contexts mean HasAns F1 (their metric), ours")
+            for k, nm in SMET.items():
+                add(f"{b}Gap{nm}", f"{r[k]['gap']:+.1f}", S_SRC, f"{r['label']}: EC minus EQ, {k}")
+                add(f"{b}Gap{nm}Lo", f"{r[k]['gap_ci'][0]:+.1f}", S_SRC, f"{r['label']}: EC minus EQ, {k}, 95% CI low")
+                add(f"{b}Gap{nm}Hi", f"{r[k]['gap_ci'][1]:+.1f}", S_SRC, f"{r['label']}: EC minus EQ, {k}, 95% CI high")
+            add(f"{b}ClosedPct", f"{r['sa_seg']['pct_gap_closed']:.0f}", S_SRC,
+                f"{r['label']}: % of the EC-EQ gap removed by SA F1 with segmentation")
+            add(f"{b}Eng", f"{r['english_output_eq_nonlatin']:.0f}", S_SRC,
+                f"{r['label']}: % English answers, English questions on non-Latin passages")
+            if "published" in r:
+                add(f"{b}PubEq", f"{r['published']['eq']:.1f}", "Gorodissky et al. 2025, Table 4 (cited)",
+                    f"{r['label']}: published English-Questions HasAns F1, Regular prompt")
+                add(f"{b}PubEc", f"{r['published']['ec']:.1f}", "Gorodissky et al. 2025, Table 5 (cited)",
+                    f"{r['label']}: published English-Contexts HasAns F1, Regular prompt")
+                add(f"{b}PubGap", f"{r['published']['gap']:+.1f}", "Gorodissky et al. 2025, Tables 4-5 (cited)",
+                    f"{r['label']}: published EC minus EQ")
+    add("SemModelsN", str(len(ss["models"])), S_SRC, "open models rerun from Gorodissky et al.")
+    add("SemLangN", str(ss["n_langs"]), S_SRC, "languages (incl. English) per side")
+    add("SemItemsN", f"{ss['n_answerable_per_direction']:,}", S_SRC, "answerable items per direction")
+    add("SemMaxGapDiff", f"{ss['max_abs_gap_diff_vs_published']:.1f}", S_SRC,
+        "largest |ours - published| EC-EQ gap over the main models")
+    add("SemMaxLevelDiff", f"{ss['max_abs_level_diff_vs_published']:.1f}", S_SRC,
+        "largest |ours - published| EQ or EC HasAns F1 over the main models")
+    _hw = [(r[k]["gap_ci"][1] - r[k]["gap_ci"][0]) / 2 for r in ss["models"].values() for k in SMET]
+    add("SemMaxHalfWidth", f"{max(_hw):.1f}", S_SRC, "largest 95% CI half-width of any main-model EC-EQ gap")
+    _cl = [ss["models"][m]["sa_seg"]["pct_gap_closed"] for m in ["bloomz", "aya23_8b"]]
+    add("SemClosedMin", f"{min(_cl):.0f}", S_SRC, "BLOOMZ and Aya-23: smaller % of gap removed (SA+seg)")
+    add("SemClosedMax", f"{max(_cl):.0f}", S_SRC, "BLOOMZ and Aya-23: larger % of gap removed (SA+seg)")
+
+# --------------------------------------------------------------------------- systematic search for exposed conclusions
+SURV = ROOT / "metrics" / "survey_summary.json"
+if SURV.exists():
+    sv = json.load(open(SURV))
+    V_SRC = "metrics/survey_summary.json (analysis/survey_stats.py)"
+    for key, name, desc in [
+            ("n_records", "SurveyRecordsN", "OpenAlex works citing MLQA, XQuAD or XOR QA"),
+            ("year_min", "SurveyYearMin", "first publication year searched"),
+            ("n_screened", "SurveyScreenedN", "records passing the keyword screen"),
+            ("n_duplicates", "SurveyDupN", "duplicate records among the screened"),
+            ("n_first_pass", "SurveyFirstPassN", "full-text candidates, first pass"),
+            ("n_second_pass", "SurveySecondPassN", "full-text candidates added by the audit of exclusions"),
+            ("n_candidates", "SurveyCandidatesN", "full-text candidates"),
+            ("n_no_fulltext", "SurveyNoTextN", "candidates without an open full text"),
+            ("n_read", "SurveyReadN", "candidates read in full"),
+            ("n_ineligible", "SurveyIneligibleN", "read candidates failing E1-E3"),
+            ("n_eligible", "SurveyEligibleN", "eligible papers"),
+            ("n_handled", "SurveyHandledN", "eligible papers that require, measure, credit or translate the answer language"),
+            ("n_unhandled", "SurveyUnhandledN", "eligible papers with no answer-language handling found")]:
+        add(name, str(sv[key]) if key == "year_min" else f"{sv[key]:,}", V_SRC, desc)
+    for key, name in [("confirmed", "Confirmed"), ("plausible_strong", "PlausibleStrong"),
+                      ("plausible_minor", "PlausibleMinor"), ("no_hidden", "Acknowledged"),
+                      ("no_direction", "NoDirection"), ("no", "NotAtRisk")]:
+        add(f"Survey{name}N", str(sv["at_risk"][key]), V_SRC, f"eligible papers coded {key}")
+    add("SurveyPlausibleN", str(sv["at_risk"]["plausible_strong"] + sv["at_risk"]["plausible_minor"]), V_SRC,
+        "eligible papers coded plausible (strong or minor)")
+    add("SurveySafeN", str(sv["at_risk"]["no"] + sv["at_risk"]["no_hidden"] + sv["at_risk"]["no_direction"]), V_SRC,
+        "eligible papers whose conclusions the artifact cannot produce or that state it themselves")
+
 # --------------------------------------------------------------------------- Thai segmenter robustness
 # The transfer residuals depend on how Thai is scored: re-score only the Thai rows with PyThaiNLP's
 # dictionary longest-matching segmenter and with Thai characters as tokens (an earlier draft's method),

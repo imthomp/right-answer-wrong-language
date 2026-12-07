@@ -36,7 +36,7 @@ sys.path.insert(0, str(HE))
 sys.path.insert(0, str(ROOT / "analysis"))
 from analyze_human_eval import fleiss_kappa, krippendorff_alpha_ordinal  # noqa: E402
 from xmrc_analysis import contains  # noqa: E402
-from hypothesis_stats import stratified_bootstrap, stopping_rule  # noqa: E402
+from hypothesis_stats import form_gap_bootstrap, stratified_bootstrap, stopping_rule  # noqa: E402
 
 AUTHOR = "A1"
 SCORE = {4: 1.0, 3: 0.5, 2: 0.0, 1: 0.0}
@@ -116,6 +116,8 @@ def harness_summary(labels, key, exclude=()):
                             if sel else None)
     out["span_f1_accepts_human_correct"] = {"just_the_answer": span_acc([i for i in corr if form[i]]),
                                             "full_sentence": span_acc([i for i in corr if not form[i]])}
+    out["hypotheses"]["H3_form_gap"] = form_gap_bootstrap(
+        [(bool(form[i]), [accepts(rows[i], m)["span F1"] for m in rows[i]["models"]]) for i in corr])
     multi = [[x[1] - 1 for x in lab[i]] for i in use if len(lab[i]) >= 2]
     if multi:
         out["krippendorff_alpha_ordinal"] = float(krippendorff_alpha_ordinal(multi, 4))

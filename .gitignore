@@ -1,6 +1,6 @@
 data/
 logs/
-.venv*/
+.venv*
 metrics/
 models/
 tmp/
