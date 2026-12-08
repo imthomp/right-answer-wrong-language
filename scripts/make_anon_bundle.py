@@ -33,8 +33,8 @@ SCRUB = [(r"/nobackup/autodelete/usr/it238/hf_lmeval", "${HF_HOME_LARGE:?set HF_
 # Code and documents: full name, user name, e-mail, institution, cluster paths. Data (dataset text and
 # model outputs) contains the institution and first or last names by chance (an MLQA answer is "Brigham
 # Young University"; XQuAD has "Isaac Newton"), so data files are checked for personal identifiers only.
-FORBIDDEN = re.compile(r"it238|imthomp|isaacmthomp|isaac\s+thompson|thompson,\s*isaac|byu\.edu|brigham young|/home/|/nobackup/", re.I)
-FORBIDDEN_DATA = re.compile(r"it238|imthomp|isaacmthomp|isaac\s+thompson|thompson,\s*isaac|/nobackup/autodelete", re.I)
+FORBIDDEN = re.compile(r"it238|imthomp|isaacmthomp|isaac\s+(m\.?\s+)?thompson|ringger|thompson,\s*isaac|byu\.edu|brigham young|/home/|/nobackup/", re.I)
+FORBIDDEN_DATA = re.compile(r"it238|imthomp|isaacmthomp|isaac\s+(m\.?\s+)?thompson|ringger|thompson,\s*isaac|/nobackup/autodelete", re.I)
 TEXT_SUFFIX = {".py", ".sh", ".md", ".txt", ".json", ".jsonl", ".tsv", ".yaml", ".yml", ".tex", ".toml", ".cfg", ".lock", ""}
 
 

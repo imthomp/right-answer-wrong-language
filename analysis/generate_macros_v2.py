@@ -1521,6 +1521,19 @@ if SEM.exists():
     add("SemClosedMin", f"{min(_cl):.0f}", S_SRC, "BLOOMZ and Aya-23: smaller % of gap removed (SA+seg)")
     add("SemClosedMax", f"{max(_cl):.0f}", S_SRC, "BLOOMZ and Aya-23: larger % of gap removed (SA+seg)")
 
+SEMB = ROOT / "metrics" / "sem2025_backend.json"
+if SEMB.exists():
+    sb = json.load(open(SEMB))
+    B_SRC = "metrics/sem2025_backend.json (analysis/sem2025_backend.py)"
+    assert sb["mistral_nemo"]["n_items"] == sb["gemma2_it"]["n_items"]
+    assert sb["mistral_nemo"]["n_directions"] == sb["gemma2_it"]["n_directions"]
+    add("SemBackendItemsN", str(sb["mistral_nemo"]["n_items"]), B_SRC, "items per direction in the HF float16 check")
+    add("SemBackendDirN", str(sb["mistral_nemo"]["n_directions"]), B_SRC, "directions in the HF float16 check")
+    add("SemBackendIdentMin", f"{min(r['identical_min'] for r in sb.values()):.0f}", B_SRC,
+        "lowest per-direction % identical outputs, HF float16 vs our vLLM (Mistral-Nemo, Gemma-2-it)")
+    add("SemBackendFDiffMax", f"{max(r['f1_diff_max'] for r in sb.values()):.1f}", B_SRC,
+        "largest per-direction |HasAns F1 difference|, HF float16 vs our vLLM")
+
 # --------------------------------------------------------------------------- systematic search for exposed conclusions
 SURV = ROOT / "metrics" / "survey_summary.json"
 if SURV.exists():
