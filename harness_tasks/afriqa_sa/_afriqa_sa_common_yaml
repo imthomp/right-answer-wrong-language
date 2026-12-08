@@ -1,0 +1,59 @@
+# Same data, prompt (afrobench afriqa prompt_1, copied verbatim), generation and filters as the stock task, plus
+# answer-language-aware metrics (utils.py). Stock: lm_eval/tasks/afrobench/afriqa/prompt_1/afriqa. Zero-shot like the
+# stock task; fewshot_split is dropped because Swahili has no train split (the stock afriqa_swa task fails to build).
+tag:
+- afriqa_sa
+dataset_kwargs:
+  trust_remote_code: true
+dataset_path: masakhane/afriqa-gold-passages
+output_type: generate_until
+test_split: test
+doc_to_text: 'Your task is to answer a qestion given a context.Make sure you respond with the shortest span containing the answer in the context.
+
+  Question: {{question_lang}}
+
+  Context: {{context}}
+
+  Answer:'
+doc_to_target: answer_pivot
+target_delimiter: ' '
+generation_kwargs:
+  until:
+  - '
+
+    '
+  do_sample: false
+  temperature: 0.0
+filter_list:
+- name: remove_whitespace
+  filter:
+  - function: remove_whitespace
+  - function: take_first
+process_results: !function utils.process_results
+metric_list:
+- metric: exact_match
+  aggregation: mean
+  higher_is_better: true
+- metric: f1
+  aggregation: mean
+  higher_is_better: true
+- metric: exact_match_sa
+  aggregation: mean
+  higher_is_better: true
+- metric: f1_sa
+  aggregation: mean
+  higher_is_better: true
+- metric: contains
+  aggregation: mean
+  higher_is_better: true
+- metric: f1_lang
+  aggregation: mean
+  higher_is_better: true
+- metric: refs_differ
+  aggregation: mean
+  higher_is_better: true
+- metric: lang_output
+  aggregation: mean
+  higher_is_better: false
+metadata:
+  version: 0.1

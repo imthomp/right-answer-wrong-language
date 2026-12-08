@@ -1,0 +1,3 @@
+include: _afriqa_sa_common_yaml
+task: afriqa_sa_bem
+dataset_name: bem

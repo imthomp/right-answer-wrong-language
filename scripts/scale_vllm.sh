@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --job-name=niah-vllm
+#SBATCH --job-name=RW_vllm
 #SBATCH --output=logs/vllm_%A_%a.out
 #SBATCH --time=8:00:00
 #SBATCH --ntasks=1
@@ -10,7 +10,7 @@
 # At-scale study with lm-evaluation-harness 0.4.13, vLLM backend (.venv-vllm: vllm 0.11.0, torch 2.8,
 # transformers 4.57.1, datasets 3.6). Stock and companion tasks give identical generations and native F1
 # under vLLM (300/300, job 14044459). Generation capped at 256 new tokens, which is lm-eval's default for
-# the vLLM backend (set explicitly; the HF backend's default is larger). TASKS: mlqa_sa | mlqa_sa_rev | xor_rc.
+# the vLLM backend (set explicitly; the HF backend's default is larger). TASKS: mlqa_sa | mlqa_sa_rev | xor_rc | afriqa_sa.
 # Index = line of scripts/scale_configs.tsv (comments excluded). OUTTAG (optional) names the output directory.
 # NOTE: .venv-vllm's opencv bundles OpenSSL 1.1.1k, which fails the FIPS self-test on this cluster;
 # its libcrypto/libssl are symlinked to /usr/lib64 (originals kept as *.bundled-bak).
@@ -20,6 +20,7 @@ export HF_HOME="${HF_HOME:-${XDG_CACHE_HOME:-$HOME/.cache}/huggingface}" HF_HUB_
        HF_DATASETS_TRUST_REMOTE_CODE=1 TOKENIZERS_PARALLELISM=false VLLM_WORKER_MULTIPROC_METHOD=spawn
 TASKS=${TASKS:-mlqa_sa}
 INC=harness_tasks/mlqa_sa; [[ "$TASKS" == xor_rc ]] && INC=harness_tasks/xor_rc
+[[ "$TASKS" == afriqa_sa* ]] && INC=harness_tasks/afriqa_sa   # AfriQA: TASKS=afriqa_sa[,stock afriqa_<lang>_prompt_1 ...]
 LINE=$(grep -v '^#' scripts/scale_configs.tsv | sed -n "$((SLURM_ARRAY_TASK_ID + 1))p")
 IFS=$'\t' read -r NAME MODEL CHAT EXTRA <<< "$LINE"
 FLAGS=(); [[ "$CHAT" == 1 ]] && FLAGS+=(--apply_chat_template)

@@ -46,3 +46,14 @@ logged predictions to English afterwards.
 - SA F1 still misses some correct answers in the other language: paraphrases, verbose chat answers and
   normalization differences such as "dirt-road" vs. "dirt roads". The gain it reports is therefore
   conservative.
+
+## `afriqa_sa/`: AfriQA (nine African languages)
+
+The stock `afriqa_<lang>_prompt_1` tasks (afrobench) pose a question in an African language about a gold passage in
+English (French for Fon) and score the answer against the passage-language span only. The companion tasks
+`afriqa_sa_<lang>` (tag `afriqa_sa`) keep the stock prompt, generation and filters (zero-shot; the stock Swahili task
+fails to build because it asks for a train split that Swahili lacks) and add `f1_sa` / `exact_match_sa` against
+AfriQA's annotated answer in the question's language, `contains`, `f1_lang`, `refs_differ` and `lang_output` (the
+answer matches the question-language reference better; all nine languages are in Latin script, so an ASCII test
+cannot tell). In a five-model pilot, models answered in the question's language on at most 9% of items and the
+gain was below 1 F1: with an English prompt and passage, this task shows little answer-language artifact.

@@ -1521,6 +1521,21 @@ if SEM.exists():
     add("SemClosedMin", f"{min(_cl):.0f}", S_SRC, "BLOOMZ and Aya-23: smaller % of gap removed (SA+seg)")
     add("SemClosedMax", f"{max(_cl):.0f}", S_SRC, "BLOOMZ and Aya-23: larger % of gap removed (SA+seg)")
 
+AFQ = ROOT / "metrics" / "afriqa_summary.json"
+if AFQ.exists():
+    aq = json.load(open(AFQ))
+    A_SRC = "metrics/afriqa_summary.json (analysis/afriqa_analysis.py)"
+    assert len({r["n"] for r in aq.values()}) == 1, "AfriQA models must share the item set"
+    add("AfriqaModelsN", str(len(aq)), A_SRC, "open models run on the harness AfriQA task (pilot)")
+    add("AfriqaItemsN", f"{next(iter(aq.values()))['n']:,}", A_SRC, "AfriQA test items (gold passages), nine languages")
+    add("AfriqaLangN", str(len(next(iter(aq.values()))["per_lang"])), A_SRC, "AfriQA question languages")
+    add("AfriqaGainMax", f"{max(r['gain'] for r in aq.values()):.1f}", A_SRC,
+        "largest SA F1 minus span F1 over the AfriQA models")
+    add("AfriqaLangOutMax", f"{max(r['lang_output_pct'] for r in aq.values()):.0f}", A_SRC,
+        "largest % of answers matching the question-language reference better (items whose references differ)")
+    add("AfriqaFormGapMax", f"{max(r['contains'] - r['f1'] for r in aq.values()):.0f}", A_SRC,
+        "largest containment minus span F1 over the AfriQA models")
+
 SEMB = ROOT / "metrics" / "sem2025_backend.json"
 if SEMB.exists():
     sb = json.load(open(SEMB))
