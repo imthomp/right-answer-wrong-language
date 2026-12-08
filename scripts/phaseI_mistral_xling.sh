@@ -15,7 +15,7 @@
 # its LoRA weight analysis is unconfounded — a clean cross-model check.
 
 set -e
-cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f evaluate.py ]] || cd ..   # sbatch runs a spooled copy of this script
+cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f pyproject.toml ]] || cd ..   # sbatch runs a spooled copy of this script
 export HF_HUB_OFFLINE=1
 export TORCHDYNAMO_DISABLE=1
 export CUDA_LAUNCH_BLOCKING=1
@@ -25,7 +25,7 @@ LANGS="ar zh hi th"
 
 # --- en-SFT baseline on hi and th ---
 echo "=== en-SFT baseline on hi and th ==="
-.venv/bin/python evaluate.py \
+.venv/bin/python scripts/evaluate.py \
     --model_id $MODEL \
     --adapter_path models/Mistral-7B-v0.1_finetuned \
     --langs hi th \
@@ -36,14 +36,14 @@ echo "=== en-SFT baseline on hi and th ==="
 
 # --- ar-SFT ---
 echo "=== Training Mistral ar-SFT ==="
-.venv/bin/python train.py \
+.venv/bin/python scripts/train.py \
     --model_id $MODEL \
     --data_langs ar \
     --epochs 3 \
     --out models/Mistral-7B-v0.1_finetuned_xling_ar
 
 echo "=== Evaluating Mistral ar-SFT on ar zh hi th ==="
-.venv/bin/python evaluate.py \
+.venv/bin/python scripts/evaluate.py \
     --model_id $MODEL \
     --adapter_path models/Mistral-7B-v0.1_finetuned_xling_ar \
     --langs $LANGS \
@@ -54,14 +54,14 @@ echo "=== Evaluating Mistral ar-SFT on ar zh hi th ==="
 
 # --- zh-SFT ---
 echo "=== Training Mistral zh-SFT ==="
-.venv/bin/python train.py \
+.venv/bin/python scripts/train.py \
     --model_id $MODEL \
     --data_langs zh \
     --epochs 3 \
     --out models/Mistral-7B-v0.1_finetuned_xling_zh
 
 echo "=== Evaluating Mistral zh-SFT on ar zh hi th ==="
-.venv/bin/python evaluate.py \
+.venv/bin/python scripts/evaluate.py \
     --model_id $MODEL \
     --adapter_path models/Mistral-7B-v0.1_finetuned_xling_zh \
     --langs $LANGS \

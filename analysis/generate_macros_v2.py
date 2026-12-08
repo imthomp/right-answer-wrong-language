@@ -10,6 +10,7 @@ Metrics (per example, aggregated per model-condition x language):
          XQuAD-English gold)
   eng  — prediction is English-script output (>80% of letters ASCII)
 """
+import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))  # raww package  # noqa: E401,E702
 
 import json
 import os
@@ -24,7 +25,7 @@ from scipy import stats
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from qa_utils import f1_score, normalize_answer  # noqa: E402
+from raww.qa_utils import f1_score, normalize_answer  # noqa: E402
 
 M = ROOT / "metrics"
 OUT = ROOT / "latex"
@@ -1196,7 +1197,7 @@ for model_key, fname in [("Base", "preds_phaseY_cf_base.json"), ("EnSft", "preds
         continue
     rows = json.load(open(M_IN / fname))["results"]
     # exclude items whose swap changed a digit run's length (thousands-separated numbers such as
-    # "70,000", whose "000" run was replaced by a single digit in the run; see evaluate_counterfactual.py)
+    # "70,000", whose "000" run was replaced by a single digit in the run; see scripts/evaluate_counterfactual.py)
     n_all = len({r["idx"] for r in rows})
     rows = [r for r in rows if all(len(o) == len(n) for o, n in zip(r["orig"], r["new"]))]
     if "CfExcludedN" not in macros:
@@ -1234,7 +1235,7 @@ for model_key, fname in [("Base", "preds_phaseY_cf_base.json"), ("EnSft", "preds
 # --------------------------------------------------------------------------- held-out-content transfer (phaseZ)
 # ar/zh-SFT trained on XQuAD without the 35 needle paragraphs, vs. the held-out matched English adapter
 # and a SQuAD adapter of the same size (990 items). Off-diagonal non-Latin cells, paired by example.
-NEEDLE_POOL_N = 200   # evaluate.py / train.py needle pool: the first 200 XQuAD items
+NEEDLE_POOL_N = 200   # scripts/evaluate.py / scripts/train.py needle pool: the first 200 XQuAD items
 HO = [("ar_sft_ho", "ar"), ("zh_sft_ho", "zh")]
 if all(("llama", a) in S for a, _ in HO) and ("llama", "en_matched_ho") in S:
     s_ho = src(*[("llama", a) for a, _ in HO], ("llama", "en_matched_ho"), ("llama", "en_sft_small"))
@@ -2095,7 +2096,7 @@ def _const(path, name):
     m = re.search(rf"^{name}\s*=\s*([0-9]+)", (ROOT / path).read_text(), re.M)
     assert m, f"{name} not found in {path}"
     return m.group(1)
-add("PromptHeadroom", _const("evaluate.py", "PROMPT_HEADROOM"), "evaluate.py", "extra tokens for prompt, question and answer beyond the haystack budget")
+add("PromptHeadroom", _const("scripts/evaluate.py", "PROMPT_HEADROOM"), "scripts/evaluate.py", "extra tokens for prompt, question and answer beyond the haystack budget")
 add("JudgePerCell", _const("analysis/judge_answers.py", "PER_CELL"), "analysis/judge_answers.py", "judged predictions per system and language")
 add("NBoot", _const("analysis/generate_macros_v2.py", "N_BOOT"), "analysis/generate_macros_v2.py", "bootstrap replicates")
 add("ArShuffles", _const("analysis/generate_macros_v2.py", "AR_SHUFFLES"), "analysis/generate_macros_v2.py", "approximate-randomization shuffles")

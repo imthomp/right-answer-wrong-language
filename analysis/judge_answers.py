@@ -5,6 +5,7 @@ and asks Qwen2.5-32B-Instruct whether each prediction gives the same answer as t
 in either language. Writes metrics/judge_sample.json (items + YES/NO labels) and
 notes/human_check.csv (100 items, judge label hidden) for human validation of the judge.
 """
+import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))  # raww package  # noqa: E401,E702
 
 import csv
 import json
@@ -72,7 +73,7 @@ Does the candidate give the same answer as the reference? Small differences in w
 
 def judge(items):
     import torch
-    from qa_utils import load_model_and_tokenizer
+    from raww.qa_utils import load_model_and_tokenizer
     model, tok = load_model_and_tokenizer("Qwen/Qwen2.5-32B-Instruct")
     tok.padding_side = "left"
     yes = tok.encode("YES", add_special_tokens=False)[0]

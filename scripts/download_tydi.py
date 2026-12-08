@@ -2,13 +2,13 @@
 
 TyDiQA covers Bengali (bn) and Korean (ko) — non-Latin scripts not in XQuAD.
 Converts to the same HuggingFace Dataset schema as data/xquad/{lang}/ so that
-the existing haystack.py, evaluate.py, and train.py work unchanged.
+the existing src/raww/haystack.py, scripts/evaluate.py, and scripts/train.py work unchanged.
 
 Run this on the LOGIN NODE (needs internet). Compute nodes have HF_HUB_OFFLINE=1.
 
 Usage
 -----
-python download_tydi.py
+python scripts/download_tydi.py
 """
 
 import os

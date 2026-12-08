@@ -13,6 +13,7 @@ NIAH     Llama-3.1-8B base and en-SFT (seeded standard runs): Latin/non-Latin ga
          native gap removed under real and chance English credit
 Writes metrics/chance_baseline.json.
 """
+import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))  # raww package  # noqa: E401,E702
 import json
 import re
 import string
@@ -28,7 +29,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "analysis"))
 from scale_analysis import configs, load_samples, RES, MOVE_THRESH  # noqa: E402
-from qa_utils import f1_score as qa_f1  # noqa: E402
+from raww.qa_utils import f1_score as qa_f1  # noqa: E402
 
 SEED = 2026
 NONLATIN_H = ["ar", "zh", "hi"]

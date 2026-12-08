@@ -1,7 +1,7 @@
 """Summarize the reproduction of Gao et al. (2025; arXiv 2504.10906) en-x xMRC under their F1 and
 script-aware F1, for every model in scripts/xmrc_configs.tsv.
 
-Inputs: metrics/xmrc_<name>-<size>[-v1].json from reproduce_xmrc.py (v2 = their test_xquad_v2.py prompt,
+Inputs: metrics/xmrc_<name>-<size>[-v1].json from scripts/reproduce_xmrc.py (v2 = their test_xquad_v2.py prompt,
 v1 = test_xquad_v1.py); data/gao2025_published.json (their Table 7(a) per-language F1 and Table 5
 Qwen-2.5 series means; analysis/parse_gao2025_tables.py).
 
@@ -23,7 +23,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "scripts"))
 from reproduce_xmrc import native_f1  # noqa: E402
 
 M = ROOT / "metrics"
@@ -45,7 +45,7 @@ for s in QWEN_SIZES:
 
 
 def load(model, ptag=""):
-    """ptag: "-p8b" etc. for runs whose prompt was built for another size (reproduce_xmrc.py --prompt_size)."""
+    """ptag: "-p8b" etc. for runs whose prompt was built for another size (scripts/reproduce_xmrc.py --prompt_size)."""
     runs = {}
     for v, suffix in [("v2", ""), ("v1", "-v1")]:
         f = M / f"xmrc_{model}{suffix}{ptag}.json"

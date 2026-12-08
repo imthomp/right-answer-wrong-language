@@ -12,6 +12,7 @@ mteval adequacy mode (one answer per row; 4 correct, 3 partly correct, 2 wrong, 
 Writes human_eval/batch_harness_strat.tsv, human_eval/key_harness_strat.json,
 human_eval/pilot/pilot_harness.tsv and human_eval/pilot/key_pilot_harness.json.
 """
+import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))  # raww package  # noqa: E401,E702
 
 import json
 import random
@@ -23,7 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "analysis"))
-from qa_utils import normalize_answer  # noqa: E402
+from raww.qa_utils import normalize_answer  # noqa: E402
 from xmrc_analysis import contains  # noqa: E402
 
 OUT = ROOT / "human_eval"

@@ -14,11 +14,11 @@
 # These are typologically distinct from Arabic and Chinese. If ar-SFT/zh-SFT transfer
 # to bn and ko, the skill spans at least 6 distinct writing systems.
 #
-# PREREQUISITE: run download_tydi.py on the LOGIN NODE first to populate
+# PREREQUISITE: run scripts/download_tydi.py on the LOGIN NODE first to populate
 # data/xquad/bn/ and data/xquad/ko/ from TyDiQA GoldP.
 
 set -e
-cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f evaluate.py ]] || cd ..   # sbatch runs a spooled copy of this script
+cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f pyproject.toml ]] || cd ..   # sbatch runs a spooled copy of this script
 export HF_HUB_OFFLINE=1
 export TORCHDYNAMO_DISABLE=1
 export CUDA_LAUNCH_BLOCKING=1
@@ -29,7 +29,7 @@ MODEL=meta-llama/Llama-3.1-8B
 for LANG in bn ko; do
     if [ ! -d "data/xquad/${LANG}" ]; then
         echo "ERROR: data/xquad/${LANG} not found."
-        echo "Run: python download_tydi.py   (on login node, needs internet)"
+        echo "Run: python scripts/download_tydi.py   (on login node, needs internet)"
         exit 1
     fi
 done
@@ -42,7 +42,7 @@ for ADAPTER_PATH in \
     models/llama3.1_finetuned_xling_zh; do
 
     TAG=$(basename $ADAPTER_PATH)
-    .venv/bin/python evaluate.py \
+    .venv/bin/python scripts/evaluate.py \
         --model_id $MODEL \
         --adapter_path $ADAPTER_PATH \
         --langs bn ko \
@@ -55,14 +55,14 @@ done
 # --- Train bn-SFT and ko-SFT on Llama ---
 for LANG in bn ko; do
     echo "=== Training ${LANG}-SFT ==="
-    .venv/bin/python train.py \
+    .venv/bin/python scripts/train.py \
         --model_id $MODEL \
         --data_langs $LANG \
         --epochs 3 \
         --out models/llama3.1_finetuned_xling_${LANG}
 
     echo "=== Evaluating ${LANG}-SFT on ar zh hi th bn ko ==="
-    .venv/bin/python evaluate.py \
+    .venv/bin/python scripts/evaluate.py \
         --model_id $MODEL \
         --adapter_path models/llama3.1_finetuned_xling_${LANG} \
         --langs ar zh hi th bn ko \

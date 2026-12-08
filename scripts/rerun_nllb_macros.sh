@@ -11,7 +11,7 @@
 # number scanner, and diff old vs new macros -> metrics/nllb_srcfix_macro_diff.json. The old macros are kept as
 # metrics/macros_v2_srcbug.json; git still holds the old latex/ files.
 set -e
-cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f evaluate.py ]] || cd ..
+cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f pyproject.toml ]] || cd ..
 export HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1
 [[ -f metrics/macros_v2_srcbug.json ]] || cp latex/macros_v2.json metrics/macros_v2_srcbug.json
 .venv/bin/python -u analysis/scale_analysis.py

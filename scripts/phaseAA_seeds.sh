@@ -13,10 +13,10 @@
 
 # Phase AA: training-seed replicates of the transfer adapters (the main results train each adapter once,
 # seed 42). Task = family (Llama / Gemma / Mistral) x adapter (en-SFT on SQuAD, matched English on XQuAD,
-# ar-SFT, zh-SFT) x seed (1, 2); each trains with train.py --seed, then runs the standard seeded
+# ar-SFT, zh-SFT) x seed (1, 2); each trains with scripts/train.py --seed, then runs the standard seeded
 # evaluation exactly as phaseS (same haystacks).
 set -e
-cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f evaluate.py ]] || cd ..   # sbatch runs a spooled copy of this script
+cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f pyproject.toml ]] || cd ..   # sbatch runs a spooled copy of this script
 export HF_HUB_OFFLINE=1
 export HF_DATASETS_OFFLINE=1
 export TORCHDYNAMO_DISABLE=1
@@ -37,9 +37,9 @@ NAME=${FAM}_${AD}_s${SEED}
 
 echo "=== phaseAA: $NAME ($M, data ${DATA[$AD]}, seed $SEED) ==="
 if [[ ! -f "$A/adapter_model.safetensors" ]]; then
-    .venv/bin/python -u train.py --model_id $M --data_langs ${DATA[$AD]} --seed $SEED --out $A
+    .venv/bin/python -u scripts/train.py --model_id $M --data_langs ${DATA[$AD]} --seed $SEED --out $A
 fi
-.venv/bin/python -u evaluate.py \
+.venv/bin/python -u scripts/evaluate.py \
     --model_id $M --adapter_path $A \
     --langs ar zh hi th de es \
     --needle_types factual \

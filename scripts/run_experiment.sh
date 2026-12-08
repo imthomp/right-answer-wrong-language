@@ -22,8 +22,8 @@ MODEL_ID=$1
 echo "--- STARTING JOB FOR: $MODEL_ID ---"
 
 EPOCHS=${2:-3} 
-python run_model.py --model_id "$MODEL_ID" --epochs $EPOCHS
+python scripts/run_model.py --model_id "$MODEL_ID" --epochs $EPOCHS
 
-python plot_heatmap.py
+python scripts/plot_heatmap.py
 
 echo "--- FINISHED ---"

@@ -1,10 +1,11 @@
-"""LoRA fine-tuning on English SQuAD (lifted verbatim from run_model.py).
+"""LoRA fine-tuning on English SQuAD (lifted verbatim from scripts/run_model.py).
 
 Kept separate from evaluation so adapters can be re-evaluated cross-lingually without
 retraining. The core cross-lingual study (RQ2) tests *transfer* of these adapters and
 does not require running this script — the three adapters already exist under
 models/*_finetuned/.
 """
+import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))  # raww package  # noqa: E401,E702
 
 import os
 import argparse
@@ -15,7 +16,7 @@ from transformers import TrainingArguments
 from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
 from trl import SFTTrainer
 
-from qa_utils import load_model_and_tokenizer
+from raww.qa_utils import load_model_and_tokenizer
 
 
 def format_prompt_manual(example, tokenizer):
@@ -25,7 +26,7 @@ def format_prompt_manual(example, tokenizer):
     return {"text": text}
 
 
-NEEDLE_POOL = 200   # evaluate.py samples needles from the first 200 XQuAD items
+NEEDLE_POOL = 200   # scripts/evaluate.py samples needles from the first 200 XQuAD items
 
 
 def load_train_data(data_langs):

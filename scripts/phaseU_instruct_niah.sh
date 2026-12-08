@@ -12,7 +12,7 @@
 # Llama-Instruct + language instruction (rerun after the double-BOS fix), and bf16 (unquantized)
 # Llama base / en-SFT. Partition/QoS given on the sbatch command line.
 set -e
-cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f evaluate.py ]] || cd ..   # sbatch runs a spooled copy of this script
+cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f pyproject.toml ]] || cd ..   # sbatch runs a spooled copy of this script
 export HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 TORCHDYNAMO_DISABLE=1
 INSTR="Answer with the exact words copied from the context, in the same language and script as the context."
 MODELS=(meta-llama/Llama-3.1-8B-Instruct Qwen/Qwen2.5-7B-Instruct Qwen/Qwen3-8B google/gemma-2-9b-it mistralai/Mistral-7B-Instruct-v0.3 CohereForAI/aya-expanse-8b)
@@ -30,5 +30,5 @@ else
   ARGS=(--model_id meta-llama/Llama-3.1-8B --adapter_path models/llama3.1_finetuned --no_quant); OUT=metrics/preds_phaseU_llama_en_sft_bf16.json
 fi
 echo "=== phaseU task $T -> $OUT ==="
-.venv/bin/python -u evaluate.py "${ARGS[@]}" --langs ar zh hi th de es --needle_types factual \
+.venv/bin/python -u scripts/evaluate.py "${ARGS[@]}" --langs ar zh hi th de es --needle_types factual \
     --grid coarse --n_examples 50 --seed_per_cell --save_preds --out $OUT

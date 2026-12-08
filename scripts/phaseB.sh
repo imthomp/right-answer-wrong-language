@@ -52,12 +52,12 @@ A=${ADAPTERS[$SLURM_ARRAY_TASK_ID]}
 
 if [[ -z "$A" ]]; then
     echo "=== $M BASE (cross-lingual, coarse) ==="
-    $PY evaluate.py --model_id "$M" \
+    $PY scripts/evaluate.py --model_id "$M" \
         --langs $LANGS --needle_types factual \
         --grid coarse --n_examples 10 --question_lang en
 else
     echo "=== $M TUNED (cross-lingual, coarse) ==="
-    $PY evaluate.py --model_id "$M" --adapter_path "$A" \
+    $PY scripts/evaluate.py --model_id "$M" --adapter_path "$A" \
         --langs $LANGS --needle_types factual \
         --grid coarse --n_examples 10 --question_lang en
 fi

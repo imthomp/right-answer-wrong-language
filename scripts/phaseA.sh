@@ -31,11 +31,11 @@ A=${ADAPTERS[$SLURM_ARRAY_TASK_ID]}
 
 if [[ -z "$A" ]]; then
     echo "=== $M BASE (fine, en) ==="
-    $PY evaluate.py --model_id "$M" --langs en --needle_types factual \
+    $PY scripts/evaluate.py --model_id "$M" --langs en --needle_types factual \
         --grid fine --n_examples 10
 else
     echo "=== $M TUNED (fine, en) ==="
-    $PY evaluate.py --model_id "$M" --adapter_path "$A" --langs en --needle_types factual \
+    $PY scripts/evaluate.py --model_id "$M" --adapter_path "$A" --langs en --needle_types factual \
         --grid fine --n_examples 10
 fi
 

@@ -12,6 +12,7 @@ Writes human_eval/glosses.json: {answer text: {"lang": detected, "gloss": Englis
 
 Usage (GPU node): .venv-vllm/bin/python human_eval/make_glosses.py
 """
+import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))  # raww package  # noqa: E401,E702
 import json
 import sys
 from pathlib import Path
@@ -115,7 +116,7 @@ def main():
     # fallback for full sentences the LLM left untranslated: NLLB is reliable on sentences (its problem in
     # pilot 1 was one- or two-word inputs)
     if failed:
-        import translate as T
+        from raww import translate as T
         for lang, t in failed:
             o = T.translate_batch([t[:MAX_CHARS]], NLLB[lang], "eng_Latn")[0].strip()
             if is_english(o):

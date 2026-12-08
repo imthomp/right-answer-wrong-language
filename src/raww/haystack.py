@@ -1,7 +1,7 @@
 """Haystack construction for the cross-lingual needle-in-a-haystack experiment.
 
 Provides:
-  - generate_haystack: token-budget needle insertion (moved verbatim from run_model.py)
+  - generate_haystack: token-budget needle insertion (moved verbatim from scripts/run_model.py)
   - NEEDLE_TEMPLATES + build_needle: synthetic needle types for the RQ3 ablation
   - build_factual_item / build_synthetic_item: assemble a (needle, question, answer,
     distractor_pool) tuple from parallel XQuAD splits for a given condition.
@@ -13,7 +13,7 @@ import random
 from datasets import load_from_disk
 
 # --------------------------------------------------------------------------- #
-# Token-budget needle insertion (verbatim from run_model.py)
+# Token-budget needle insertion (verbatim from scripts/run_model.py)
 # --------------------------------------------------------------------------- #
 def generate_haystack(correct_context, distractors, total_tokens, depth_percent, tokenizer):
     needle_ids = tokenizer(correct_context, add_special_tokens=False)["input_ids"]

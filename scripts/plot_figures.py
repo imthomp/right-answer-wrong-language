@@ -6,7 +6,7 @@ Produces four figures saved to figures/:
   fig3_fine_grid.png     — RQ1: depth × length heatmaps, Llama base vs tuned (English)
   fig4_sft_gain.png      — RQ2 supplement: per-language SFT gain (base→tuned delta)
 
-Usage: .venv/bin/python plot_figures.py
+Usage: .venv/bin/python scripts/plot_figures.py
 """
 
 import json

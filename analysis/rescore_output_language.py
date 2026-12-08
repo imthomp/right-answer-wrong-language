@@ -4,6 +4,7 @@ XQuAD-en gold, to separate "answered in English" from "failed to find the answer
 Usage: python analysis/rescore_output_language.py metrics/preds_phaseP_*.json
 Writes metrics/phaseP_rescore.json.
 """
+import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))  # raww package  # noqa: E401,E702
 
 import sys
 import json
@@ -14,7 +15,7 @@ import numpy as np
 from datasets import load_from_disk
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from qa_utils import best_f1
+from raww.qa_utils import best_f1
 
 EN = load_from_disk("data/xquad/en")
 _answer_to_idx = {}

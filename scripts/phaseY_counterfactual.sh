@@ -16,7 +16,7 @@
 # Llama-3.1-8B base and en-SFT, 2k tokens, depths 0/50/100, six languages, original + counterfactual.
 
 set -e
-cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f evaluate.py ]] || cd ..   # sbatch runs a spooled copy of this script
+cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f pyproject.toml ]] || cd ..   # sbatch runs a spooled copy of this script
 export HF_HUB_OFFLINE=1
 export HF_DATASETS_OFFLINE=1
 export TORCHDYNAMO_DISABLE=1
@@ -29,7 +29,7 @@ EXTRA=()
 [[ -n "$ADAPTER" ]] && EXTRA+=(--adapter_path "$ADAPTER")
 
 echo "=== phaseY counterfactual: $NAME ==="
-.venv/bin/python evaluate_counterfactual.py \
+.venv/bin/python scripts/evaluate_counterfactual.py \
     --model_id meta-llama/Llama-3.1-8B \
     "${EXTRA[@]}" \
     --out metrics/preds_phaseY_cf_${NAME}.json

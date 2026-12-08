@@ -16,16 +16,16 @@
 #        plus a size-matched SQuAD English adapter; then the standard seeded evaluation (as phaseS)
 #   4-5  topic-cue control: needle replaced by another same-article paragraph without the answer
 set -e
-cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f evaluate.py ]] || cd ..   # sbatch runs a spooled copy of this script
+cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f pyproject.toml ]] || cd ..   # sbatch runs a spooled copy of this script
 export HF_HUB_OFFLINE=1
 export HF_DATASETS_OFFLINE=1
 export TORCHDYNAMO_DISABLE=1
 L=meta-llama/Llama-3.1-8B
 
-train() {   # $1 = adapter dir, rest = train.py args
+train() {   # $1 = adapter dir, rest = scripts/train.py args
     local out=$1; shift
     if [[ ! -f "$out/adapter_model.safetensors" ]]; then
-        .venv/bin/python -u train.py --model_id $L --out "$out" "$@"
+        .venv/bin/python -u scripts/train.py --model_id $L --out "$out" "$@"
     fi
 }
 
@@ -39,7 +39,7 @@ case $SLURM_ARRAY_TASK_ID in
 esac
 
 echo "=== phaseZ: $NAME ==="
-.venv/bin/python -u evaluate.py --model_id $L \
+.venv/bin/python -u scripts/evaluate.py --model_id $L \
     "${ARGS[@]}" \
     --langs ar zh hi th de es \
     --needle_types factual \

@@ -7,7 +7,7 @@
 #SBATCH --mem=200G
 #SBATCH --cpus-per-task=8
 # Run Gao et al.'s released test_xquad_{v1,v2}.py UNMODIFIED (2-shot, en context, all 12 question languages)
-# to check our reimplementation (reproduce_xmrc.py). Args via env: M (their model key), S (size), V (v1|v2).
+# to check our reimplementation (scripts/reproduce_xmrc.py). Args via env: M (their model key), S (size), V (v1|v2).
 set -e
 cd /nobackup/autodelete/usr/it238/gao2025_run/repo
 export HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 VLLM_WORKER_MULTIPROC_METHOD=fork \

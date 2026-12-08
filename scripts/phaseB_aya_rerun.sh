@@ -20,7 +20,7 @@ PY=.venv/bin/python
 mkdir -p logs metrics
 
 echo "=== aya-expanse-8b BASE (cross-lingual, coarse, chat-template fixed) ==="
-$PY evaluate.py --model_id CohereForAI/aya-expanse-8b \
+$PY scripts/evaluate.py --model_id CohereForAI/aya-expanse-8b \
     --langs en ar zh hi th de es ru --needle_types factual \
     --grid coarse --n_examples 10 --question_lang en --chat \
     --out metrics/aya-expanse-8b_base_phaseB_chat.json

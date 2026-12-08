@@ -20,7 +20,7 @@
 # If not, the script-transferable skill account survives.
 
 set -e
-cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f evaluate.py ]] || cd ..   # sbatch runs a spooled copy of this script
+cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f pyproject.toml ]] || cd ..   # sbatch runs a spooled copy of this script
 export HF_HUB_OFFLINE=1
 export TORCHDYNAMO_DISABLE=1
 export CUDA_LAUNCH_BLOCKING=1
@@ -28,14 +28,14 @@ export CUDA_LAUNCH_BLOCKING=1
 MODEL=meta-llama/Llama-3.1-8B
 
 echo "=== Training matched en-SFT on 1,190 XQuAD English passages ==="
-.venv/bin/python train.py \
+.venv/bin/python scripts/train.py \
     --model_id $MODEL \
     --data_langs xquad_en \
     --epochs 3 \
     --out models/llama3.1_finetuned_xquad_en_matched
 
 echo "=== Evaluating matched en-SFT in-language (English) ==="
-.venv/bin/python evaluate.py \
+.venv/bin/python scripts/evaluate.py \
     --model_id $MODEL \
     --adapter_path models/llama3.1_finetuned_xquad_en_matched \
     --langs en \
@@ -45,7 +45,7 @@ echo "=== Evaluating matched en-SFT in-language (English) ==="
     --out metrics/Llama-3.1-8B_xquad_en_matched_eval_en_phaseO.json
 
 echo "=== Evaluating matched en-SFT cross-lingual (ar zh hi th) ==="
-.venv/bin/python evaluate.py \
+.venv/bin/python scripts/evaluate.py \
     --model_id $MODEL \
     --adapter_path models/llama3.1_finetuned_xquad_en_matched \
     --langs ar zh hi th \

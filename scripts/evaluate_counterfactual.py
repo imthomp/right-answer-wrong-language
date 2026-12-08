@@ -14,9 +14,10 @@ haystacks differ only in the swapped digits.
 
 Example
 -------
-python evaluate_counterfactual.py --model_id meta-llama/Llama-3.1-8B \
+python scripts/evaluate_counterfactual.py --model_id meta-llama/Llama-3.1-8B \
     --adapter_path models/llama3.1_finetuned --out metrics/preds_cf_en_sft.json
 """
+import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))  # raww package  # noqa: E401,E702
 
 import argparse
 import json
@@ -25,8 +26,8 @@ import re
 
 import torch
 
-from haystack import generate_haystack, load_lang_split
-from qa_utils import get_model_response, load_model_and_tokenizer
+from raww.haystack import generate_haystack, load_lang_split
+from raww.qa_utils import get_model_response, load_model_and_tokenizer
 
 LANGS = ["ar", "zh", "hi", "th", "de", "es"]
 PROMPT_HEADROOM = 200

@@ -37,13 +37,13 @@ OUT="metrics/${SLUGS[$SLURM_ARRAY_TASK_ID]}.json"
 
 if [[ ${CHAT[$SLURM_ARRAY_TASK_ID]} -eq 1 ]]; then
     echo "=== $M BASE (needle ablation, chat) -> $OUT ==="
-    $PY evaluate.py --model_id "$M" \
+    $PY scripts/evaluate.py --model_id "$M" \
         --langs $LANGS --needle_types $NEEDLE_TYPES \
         --grid coarse --n_examples 10 --question_lang en --chat \
         --out "$OUT"
 else
     echo "=== $M BASE (needle ablation, raw) -> $OUT ==="
-    $PY evaluate.py --model_id "$M" \
+    $PY scripts/evaluate.py --model_id "$M" \
         --langs $LANGS --needle_types $NEEDLE_TYPES \
         --grid coarse --n_examples 10 --question_lang en \
         --out "$OUT"

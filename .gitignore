@@ -2,9 +2,9 @@ data/
 logs/
 .venv*
 metrics/
-models/
+models
 tmp/
-results_scale/
+results_scale
 __pycache__/
 *.py[cod]
 *.log

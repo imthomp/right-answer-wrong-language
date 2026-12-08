@@ -1,7 +1,7 @@
 """Flag standard-condition haystacks whose distractors contain a full second copy of the needle.
 
 The standard distractor pool is every XQuAD context in the haystack language, one entry per
-question, so it includes the needle paragraph itself. This replays evaluate.py's seeded sampling
+question, so it includes the needle paragraph itself. This replays scripts/evaluate.py's seeded sampling
 (--seed_per_cell: global `random` seeded per cell, generate_haystack's random.choice loop) with the
 Llama-3.1 tokenizer and records, per (lang, length, depth, idx), how many complete needle copies
 fall inside the distractor token budget. The replayed example order is checked against the saved
@@ -9,6 +9,7 @@ prediction file. Writes metrics/needle_duplicates_llama.json.
 
 Usage: .venv/bin/python analysis/needle_duplicates.py
 """
+import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))  # raww package  # noqa: E401,E702
 import json
 import random
 import sys
@@ -17,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from transformers import AutoTokenizer  # noqa: E402
-from haystack import load_lang_split, factual_distractor_pool  # noqa: E402
+from raww.haystack import load_lang_split, factual_distractor_pool  # noqa: E402
 
 LANGS = ["ar", "zh", "hi", "th", "de", "es"]
 LENGTHS, DEPTHS, N_EXAMPLES = [2000, 4000, 8000], [0, 50, 100], 50

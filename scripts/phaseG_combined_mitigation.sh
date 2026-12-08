@@ -14,13 +14,13 @@
 # Completes the 2x2 mitigation table (SFT type x translation).
 
 set -e
-cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f evaluate.py ]] || cd ..   # sbatch runs a spooled copy of this script
+cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f pyproject.toml ]] || cd ..   # sbatch runs a spooled copy of this script
 export HF_HUB_OFFLINE=1
 
 MODEL=meta-llama/Llama-3.1-8B
 
 echo "=== ar-SFT + extract_then_translate on ar ==="
-.venv/bin/python evaluate.py \
+.venv/bin/python scripts/evaluate.py \
     --model_id $MODEL \
     --adapter_path models/llama3.1_finetuned_xling_ar \
     --langs ar \
@@ -31,7 +31,7 @@ echo "=== ar-SFT + extract_then_translate on ar ==="
     --out metrics/Llama-3.1-8B_xling_sft_ar_phaseG_pipeline.json
 
 echo "=== zh-SFT + extract_then_translate on zh ==="
-.venv/bin/python evaluate.py \
+.venv/bin/python scripts/evaluate.py \
     --model_id $MODEL \
     --adapter_path models/llama3.1_finetuned_xling_zh \
     --langs zh \

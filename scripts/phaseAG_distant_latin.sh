@@ -14,7 +14,7 @@
 # (completion prompt), Llama-3.1-8B-Instruct and Qwen2.5-7B-Instruct (chat template).
 # Partition/QoS given on the sbatch command line.
 set -e
-cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f evaluate.py ]] || cd ..   # sbatch runs a spooled copy of this script
+cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f pyproject.toml ]] || cd ..   # sbatch runs a spooled copy of this script
 export HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 TORCHDYNAMO_DISABLE=1
 L=meta-llama/Llama-3.1-8B
 SYS=(base en_sft llama_inst qwen25_inst)
@@ -29,5 +29,5 @@ esac
 if (( T % 2 == 0 )); then C=standard; else C=needle_absent; ARGS+=(--needle_absent); fi
 OUT=metrics/preds_phaseAG_${S}_${C}.json
 echo "=== phaseAG task $T -> $OUT ==="
-.venv/bin/python -u evaluate.py "${ARGS[@]}" --langs vi tr --needle_types factual \
+.venv/bin/python -u scripts/evaluate.py "${ARGS[@]}" --langs vi tr --needle_types factual \
     --grid coarse --n_examples 50 --seed_per_cell --save_preds --out $OUT

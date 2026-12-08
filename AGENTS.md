@@ -6,8 +6,9 @@
 - Git: local `main` holds the full private history (paper, answer keys, labels). It has no upstream and must NEVER be
   pushed. The public repo (origin/main) receives code-only changes, copied file by file into a temporary worktree
   from origin/main, committed there, and pushed. Never force-push. No AI attribution in commits.
-- Layout: legacy entry points live at the repo root (evaluate*.py, qa_utils.py, ...). Do not move them before the
-  ARR submission unless every reference (scripts, sbatch, harness_tasks, tests) is updated and tested in the same commit.
+- Layout: shared code is the `raww` package in src/raww/ (qa_utils, haystack, translate); entry points are in scripts/
+  (evaluate*.py, train.py, run_model.py, reproduce_xmrc.py, ...) and are run from the repo root. Scripts outside src/
+  put src/ on sys.path themselves; pytest uses pythonpath = ["src", "scripts", "."].
 - Every bug fix gets a regression test. Run `pytest` and `uvx ruff check .` before committing.
 - Run `~/tools/repokit/bin/repokit check --run .` before ending a session and drive errors to zero
   (justified exceptions go in repokit.toml with a reason).

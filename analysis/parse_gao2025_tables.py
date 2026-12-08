@@ -4,7 +4,7 @@ Input: text of their PDF (pypdf extract), path as argv[1]. Output: data/gao2025_
   per_lang: Table 7(a), 2-shot F1 on en-x, columns en-en then the 11 en-x languages;
   qwen_series: Table 5, en-en and mean en-x F1 for Qwen-2.5 base / Instruct, 1.5B-72B;
   table1: Table 1 en-en, mean en-x F1 and mean language-error rate (%).
-Keys are reproduce_xmrc.py run names (<their model name>-<size>). Every value is checked against the
+Keys are scripts/reproduce_xmrc.py run names (<their model name>-<size>). Every value is checked against the
 row text (and Table 7 en-x means against Table 5 where both exist).
 """
 import json

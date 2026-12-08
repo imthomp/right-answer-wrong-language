@@ -9,7 +9,7 @@
 #SBATCH --output=logs/phaseM_en_factual_%j.out
 
 export HF_HUB_OFFLINE=1
-cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f evaluate.py ]] || cd ..   # sbatch runs a spooled copy of this script
+cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f pyproject.toml ]] || cd ..   # sbatch runs a spooled copy of this script
 
 # Run en-factual needle control: English-translated XQuAD answers inserted into
 # foreign-language haystacks. Tests whether factual needle degradation is due to

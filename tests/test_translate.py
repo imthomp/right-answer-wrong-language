@@ -15,7 +15,7 @@ def translate_mod(monkeypatch):
     monkeypatch.setitem(sys.modules, "transformers",
                         types.SimpleNamespace(AutoTokenizer=None, AutoModelForSeq2SeqLM=None))
     monkeypatch.delitem(sys.modules, "translate", raising=False)
-    import translate
+    from raww import translate
     return translate
 
 

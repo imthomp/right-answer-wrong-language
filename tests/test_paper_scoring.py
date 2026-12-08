@@ -92,7 +92,7 @@ def _extract(path, name):
 
 IS_ENGLISH_08 = [("analysis/generate_macros_v2.py", "is_english"), ("analysis/sa_neutrality.py", "is_english"),
                  ("analysis/translate_preds.py", "is_english"), ("scripts/translate_xor_preds.py", "is_english"),
-                 ("reproduce_xmrc.py", "is_english"), ("harness_tasks/mlqa_sa/utils.py", "_is_english")]
+                 ("scripts/reproduce_xmrc.py", "is_english"), ("harness_tasks/mlqa_sa/utils.py", "_is_english")]
 
 CASES = [("Berlin", True), ("برلين", False), ("柏林", False), ("", False), ("1990", False),
          ("Đại Việt", False),

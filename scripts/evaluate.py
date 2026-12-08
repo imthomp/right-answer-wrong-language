@@ -6,13 +6,14 @@ base+adapter) and writes a JSON of per-condition F1 scores.
 Examples
 --------
 # Smoke test: zh, 2x2 grid, factual needle, 5 examples
-python evaluate.py --model_id meta-llama/Llama-3.1-8B \
+python scripts/evaluate.py --model_id meta-llama/Llama-3.1-8B \
     --adapter_path models/llama3.1_finetuned \
     --langs zh --needle_types factual --grid smoke --n_examples 5
 
 # Phase A: fine grid, English, base model
-python evaluate.py --model_id google/gemma-7b --langs en --grid fine
+python scripts/evaluate.py --model_id google/gemma-7b --langs en --grid fine
 """
+import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))  # raww package  # noqa: E401,E702
 
 import os
 import json
@@ -21,13 +22,13 @@ import argparse
 
 import torch
 
-from qa_utils import (
+from raww.qa_utils import (
     best_f1,
     get_model_response,
     load_model_and_tokenizer,
     MODEL_CONTEXT_WINDOW,
 )
-from haystack import (
+from raww.haystack import (
     generate_haystack,
     build_needle,
     load_lang_split,
@@ -35,7 +36,7 @@ from haystack import (
     factual_distractor_pool,
     SYNTHETIC_TYPES,
 )
-from translate import translate_text, translate_batch
+from raww.translate import translate_text, translate_batch
 
 # --------------------------------------------------------------------------- #
 # Grids

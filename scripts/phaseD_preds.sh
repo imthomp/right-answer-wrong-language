@@ -25,14 +25,14 @@ mkdir -p logs metrics
 
 if [[ $SLURM_ARRAY_TASK_ID -eq 0 ]]; then
     echo "=== aya: temporal+named_entity, zh, language-switching check ==="
-    $PY evaluate.py --model_id CohereForAI/aya-expanse-8b \
+    $PY scripts/evaluate.py --model_id CohereForAI/aya-expanse-8b \
         --langs zh --needle_types temporal named_entity \
         --grid smoke --n_examples 30 --question_lang en --chat --save_preds \
         --out metrics/preds_aya_templates_zh.json
     echo "--- PHASE D task 0 DONE ---"
 else
     echo "=== Llama tuned: factual, zh+ar, failure modes ==="
-    $PY evaluate.py --model_id meta-llama/Llama-3.1-8B \
+    $PY scripts/evaluate.py --model_id meta-llama/Llama-3.1-8B \
         --adapter_path models/llama3.1_finetuned \
         --langs zh ar --needle_types factual \
         --grid smoke --n_examples 30 --question_lang en --save_preds \

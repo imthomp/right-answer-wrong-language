@@ -6,6 +6,7 @@ and evaluates whether en-SFT retrieves them at ceiling (like named_entity/tempor
 If yes: the factual degradation is specifically about the foreign-script span text,
 not about question-answer difficulty or content type.
 """
+import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))  # raww package  # noqa: E401,E702
 
 import os
 import sys
@@ -17,9 +18,9 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import torch
 
-from qa_utils import best_f1, get_model_response, load_model_and_tokenizer
-from haystack import generate_haystack, build_factual_item, factual_distractor_pool, load_lang_split
-from translate import translate_batch
+from raww.qa_utils import best_f1, get_model_response, load_model_and_tokenizer
+from raww.haystack import generate_haystack, build_factual_item, factual_distractor_pool, load_lang_split
+from raww.translate import translate_batch
 
 GRIDS = {
     "coarse": {"lengths": [2000, 4000, 8000], "depths": [0, 50, 100]},

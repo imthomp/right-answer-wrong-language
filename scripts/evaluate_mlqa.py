@@ -2,8 +2,9 @@
 gold = context-language span. Saves per-example predictions plus the parallel English gold
 (same MLQA id) so they can be rescored with script-aware F1.
 
-python evaluate_mlqa.py --model_id meta-llama/Llama-3.1-8B-Instruct --chat --out metrics/mlqa_x.json
+python scripts/evaluate_mlqa.py --model_id meta-llama/Llama-3.1-8B-Instruct --chat --out metrics/mlqa_x.json
 """
+import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))  # raww package  # noqa: E401,E702
 
 import argparse
 import json
@@ -11,7 +12,7 @@ import random
 
 import torch
 
-from qa_utils import best_f1, get_model_response, load_model_and_tokenizer
+from raww.qa_utils import best_f1, get_model_response, load_model_and_tokenizer
 
 LANGS = ["ar", "zh", "hi", "vi", "de", "es"]
 BASE = "data/mlqa/MLQA_V1/test"

@@ -52,11 +52,11 @@ OUT="metrics/${SLUGS[$SLURM_ARRAY_TASK_ID]}.json"
 
 echo "=== $M (cross-lingual, coarse, phaseB rerun) -> $OUT ==="
 if [[ -z "$A" ]]; then
-    $PY evaluate.py --model_id "$M" \
+    $PY scripts/evaluate.py --model_id "$M" \
         --langs $LANGS --needle_types factual \
         --grid coarse --n_examples 10 --out "$OUT"
 else
-    $PY evaluate.py --model_id "$M" --adapter_path "$A" \
+    $PY scripts/evaluate.py --model_id "$M" --adapter_path "$A" \
         --langs $LANGS --needle_types factual \
         --grid coarse --n_examples 10 --out "$OUT"
 fi

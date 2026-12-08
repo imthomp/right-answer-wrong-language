@@ -18,7 +18,7 @@
 # ruling out any asymmetry due to pretraining data coverage of Arabic/Chinese.
 
 set -e
-cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f evaluate.py ]] || cd ..   # sbatch runs a spooled copy of this script
+cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f pyproject.toml ]] || cd ..   # sbatch runs a spooled copy of this script
 export HF_HUB_OFFLINE=1
 export TORCHDYNAMO_DISABLE=1
 export CUDA_LAUNCH_BLOCKING=1
@@ -28,14 +28,14 @@ LANGS="ar zh hi th"
 
 # --- hi-SFT ---
 echo "=== Training Llama hi-SFT ==="
-.venv/bin/python train.py \
+.venv/bin/python scripts/train.py \
     --model_id $MODEL \
     --data_langs hi \
     --epochs 3 \
     --out models/llama3.1_finetuned_xling_hi
 
 echo "=== Evaluating Llama hi-SFT on ar zh hi th ==="
-.venv/bin/python evaluate.py \
+.venv/bin/python scripts/evaluate.py \
     --model_id $MODEL \
     --adapter_path models/llama3.1_finetuned_xling_hi \
     --langs $LANGS \
@@ -46,14 +46,14 @@ echo "=== Evaluating Llama hi-SFT on ar zh hi th ==="
 
 # --- th-SFT ---
 echo "=== Training Llama th-SFT ==="
-.venv/bin/python train.py \
+.venv/bin/python scripts/train.py \
     --model_id $MODEL \
     --data_langs th \
     --epochs 3 \
     --out models/llama3.1_finetuned_xling_th
 
 echo "=== Evaluating Llama th-SFT on ar zh hi th ==="
-.venv/bin/python evaluate.py \
+.venv/bin/python scripts/evaluate.py \
     --model_id $MODEL \
     --adapter_path models/llama3.1_finetuned_xling_th \
     --langs $LANGS \

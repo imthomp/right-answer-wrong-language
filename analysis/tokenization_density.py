@@ -27,6 +27,7 @@ Outputs
 
 Run on the LOGIN NODE (CPU only, needs tokenizer but not model weights).
 """
+import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))  # raww package  # noqa: E401,E702
 
 import os
 import sys
@@ -38,8 +39,8 @@ import matplotlib.pyplot as plt
 from scipy import stats
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from qa_utils import _resolve_local
-from haystack import load_lang_split
+from raww.qa_utils import _resolve_local
+from raww.haystack import load_lang_split
 
 from transformers import AutoTokenizer
 

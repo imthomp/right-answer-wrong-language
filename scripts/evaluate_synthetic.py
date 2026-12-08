@@ -1,22 +1,23 @@
 """NIAH with contamination-free needles (data/synthetic_needles.json from analysis/make_synthetic_needles.py).
 
-Same protocol as evaluate.py's seeded factual condition: the needle (an invented-fact passage in the haystack
+Same protocol as scripts/evaluate.py's seeded factual condition: the needle (an invented-fact passage in the haystack
 language) is inserted into same-language XQuAD distractor paragraphs filling the length budget at the given
 depth, the question is in English, and the model's answer is generated greedily (qa_utils.get_model_response).
 Writes per-example predictions with both references; scoring is in analysis/generate_macros_v2.py.
 
-Usage: python evaluate_synthetic.py --model_id meta-llama/Llama-3.1-8B [--adapter_path ...] [--chat]
+Usage: python scripts/evaluate_synthetic.py --model_id meta-llama/Llama-3.1-8B [--adapter_path ...] [--chat]
        [--needle_absent] --out metrics/preds_synth_<name>.json
 """
+import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))  # raww package  # noqa: E401,E702
 import argparse
 import json
 import random
 from pathlib import Path
 
-from haystack import generate_haystack, load_lang_split, factual_distractor_pool
-from qa_utils import get_model_response, load_model_and_tokenizer
+from raww.haystack import generate_haystack, load_lang_split, factual_distractor_pool
+from raww.qa_utils import get_model_response, load_model_and_tokenizer
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 LANGS = ["ar", "zh", "hi", "th", "de", "es"]
 LENGTHS, DEPTHS = [2000, 4000, 8000], [0, 50, 100]
 PROMPT_HEADROOM = 200

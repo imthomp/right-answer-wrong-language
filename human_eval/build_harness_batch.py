@@ -13,6 +13,7 @@ never the passage. Rows are shuffled.
 Writes human_eval/batch_harness.tsv and human_eval/key_harness.json (hidden: item, answer, which models
 gave it, automatic scores, judge labels).
 """
+import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))  # raww package  # noqa: E401,E702
 
 import json
 import random
@@ -23,7 +24,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from qa_utils import normalize_answer  # noqa: E402
+from raww.qa_utils import normalize_answer  # noqa: E402
 
 OUT = ROOT / "human_eval"
 NAME = {"ar": "Arabic", "zh": "Chinese", "hi": "Hindi"}

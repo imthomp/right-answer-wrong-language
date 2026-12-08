@@ -5,6 +5,7 @@ how often each metric misses judge-accepted answers and accepts judge-rejected o
 metric definitions as analysis/generate_macros_v2.py (copied, so this runs without the full generator).
 Exploratory: prints only, writes nothing to the macro SSOT.
 """
+import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))  # raww package  # noqa: E401,E702
 
 import json
 import re
@@ -18,7 +19,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from qa_utils import f1_score  # noqa: E402
+from raww.qa_utils import f1_score  # noqa: E402
 
 ARTICLES = {"en": r"\b(a|an|the)\b", "es": r"\b(un|una|unos|unas|el|la|los|las)\b",
             "vi": r"\b(của|là|cái|chiếc|những)\b",

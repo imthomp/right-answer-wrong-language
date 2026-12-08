@@ -26,6 +26,7 @@ python analysis/probing.py --model_id meta-llama/Llama-3.1-8B \
 python analysis/probing.py --model_id meta-llama/Llama-3.1-8B \
     --adapter_path models/llama3.1_finetuned_xling_ar --label ar_sft
 """
+import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))  # raww package  # noqa: E401,E702
 
 import os
 import sys
@@ -42,8 +43,8 @@ import matplotlib.pyplot as plt
 
 sys_path_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, sys_path_dir)
-from qa_utils import load_model_and_tokenizer
-from haystack import load_lang_split
+from raww.qa_utils import load_model_and_tokenizer
+from raww.haystack import load_lang_split
 
 LANGS = ["ar", "zh", "hi", "th"]
 PAIRS = list(combinations(LANGS, 2))

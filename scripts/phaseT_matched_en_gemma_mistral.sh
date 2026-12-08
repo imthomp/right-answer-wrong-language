@@ -16,7 +16,7 @@
 # familiarity in their residual ar/zh-SFT transfer gain. cs3 excluded (B200 unsupported).
 
 set -e
-cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f evaluate.py ]] || cd ..   # sbatch runs a spooled copy of this script
+cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f pyproject.toml ]] || cd ..   # sbatch runs a spooled copy of this script
 export HF_HUB_OFFLINE=1
 export HF_DATASETS_OFFLINE=1
 export TORCHDYNAMO_DISABLE=1
@@ -29,10 +29,10 @@ NAME=${NAMES[$SLURM_ARRAY_TASK_ID]}
 ADIR=${ADIRS[$SLURM_ARRAY_TASK_ID]}
 
 echo "=== phaseT: train matched en-SFT for $MODEL ==="
-.venv/bin/python -u train.py --model_id $MODEL --data_langs xquad_en --epochs 3 --out $ADIR
+.venv/bin/python -u scripts/train.py --model_id $MODEL --data_langs xquad_en --epochs 3 --out $ADIR
 
 echo "=== phaseT: evaluate $NAME matched en-SFT ==="
-.venv/bin/python -u evaluate.py \
+.venv/bin/python -u scripts/evaluate.py \
     --model_id $MODEL --adapter_path $ADIR \
     --langs ar zh hi th de es --needle_types factual --grid coarse --n_examples 50 \
     --seed_per_cell --save_preds \

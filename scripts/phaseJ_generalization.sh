@@ -17,7 +17,7 @@
 # not specific to the long-context retrieval setting.
 
 set -e
-cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f evaluate.py ]] || cd ..   # sbatch runs a spooled copy of this script
+cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f pyproject.toml ]] || cd ..   # sbatch runs a spooled copy of this script
 export HF_HUB_OFFLINE=1
 
 MODEL=meta-llama/Llama-3.1-8B
@@ -25,14 +25,14 @@ LANGS="ar zh hi th"
 N=200   # examples per language — enough for stable F1 estimates
 
 echo "=== Base model ==="
-.venv/bin/python evaluate_qa_direct.py \
+.venv/bin/python scripts/evaluate_qa_direct.py \
     --model_id $MODEL \
     --langs $LANGS \
     --n_examples $N \
     --out metrics/qa_direct_llama_base_phaseJ.json
 
 echo "=== English SFT ==="
-.venv/bin/python evaluate_qa_direct.py \
+.venv/bin/python scripts/evaluate_qa_direct.py \
     --model_id $MODEL \
     --adapter_path models/llama3.1_finetuned \
     --langs $LANGS \
@@ -40,7 +40,7 @@ echo "=== English SFT ==="
     --out metrics/qa_direct_llama_en_sft_phaseJ.json
 
 echo "=== ar-SFT ==="
-.venv/bin/python evaluate_qa_direct.py \
+.venv/bin/python scripts/evaluate_qa_direct.py \
     --model_id $MODEL \
     --adapter_path models/llama3.1_finetuned_xling_ar \
     --langs $LANGS \
@@ -48,7 +48,7 @@ echo "=== ar-SFT ==="
     --out metrics/qa_direct_llama_ar_sft_phaseJ.json
 
 echo "=== zh-SFT ==="
-.venv/bin/python evaluate_qa_direct.py \
+.venv/bin/python scripts/evaluate_qa_direct.py \
     --model_id $MODEL \
     --adapter_path models/llama3.1_finetuned_xling_zh \
     --langs $LANGS \

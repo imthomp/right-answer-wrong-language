@@ -16,7 +16,7 @@
 # Array 0=base, 1=en_sft, 2=ar_sft, 3=zh_sft.
 
 set -e
-cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f evaluate.py ]] || cd ..   # sbatch runs a spooled copy of this script
+cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f pyproject.toml ]] || cd ..   # sbatch runs a spooled copy of this script
 export HF_HUB_OFFLINE=1
 
 MODEL=meta-llama/Llama-3.1-8B
@@ -29,13 +29,13 @@ LABEL=${LABELS[$SLURM_ARRAY_TASK_ID]}
 echo "=== Task generalization: ${LABEL} ==="
 
 if [ -z "$ADAPTER" ]; then
-    .venv/bin/python evaluate_qa_direct.py \
+    .venv/bin/python scripts/evaluate_qa_direct.py \
         --model_id $MODEL \
         --langs ar zh hi th \
         --n_examples 200 \
         --out metrics/qa_direct_llama_${LABEL}_phaseJ.json
 else
-    .venv/bin/python evaluate_qa_direct.py \
+    .venv/bin/python scripts/evaluate_qa_direct.py \
         --model_id $MODEL \
         --adapter_path $ADAPTER \
         --langs ar zh hi th \

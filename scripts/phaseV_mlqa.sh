@@ -11,7 +11,7 @@
 # Phase V: MLQA G-XLT (English question, non-English context, span F1 vs context-language gold),
 # 1000 items per language, predictions saved with parallel English gold.
 set -e
-cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f evaluate.py ]] || cd ..   # sbatch runs a spooled copy of this script
+cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f pyproject.toml ]] || cd ..   # sbatch runs a spooled copy of this script
 export HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 TORCHDYNAMO_DISABLE=1
 case $SLURM_ARRAY_TASK_ID in
   0) N=llama_base;   A=(--model_id meta-llama/Llama-3.1-8B) ;;
@@ -23,4 +23,4 @@ case $SLURM_ARRAY_TASK_ID in
   6) N=mistral_inst; A=(--model_id mistralai/Mistral-7B-Instruct-v0.3 --chat) ;;
   7) N=aya;          A=(--model_id CohereForAI/aya-expanse-8b --chat) ;;
 esac
-.venv/bin/python -u evaluate_mlqa.py "${A[@]}" --out metrics/mlqa_${N}.json
+.venv/bin/python -u scripts/evaluate_mlqa.py "${A[@]}" --out metrics/mlqa_${N}.json

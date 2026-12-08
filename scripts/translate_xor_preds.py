@@ -6,6 +6,7 @@ Non-Latin languages: only predictions that are not already English (letters <= 8
 translated. Finnish is Latin-script, so the English test cannot separate it from English; all Finnish
 predictions are translated.
 """
+import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))  # raww package  # noqa: E401,E702
 import glob
 import json
 import sys
@@ -13,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from translate import translate_batch  # noqa: E402
+from raww.translate import translate_batch  # noqa: E402
 
 NLLB = {"ar": "ara_Arab", "bn": "ben_Beng", "fi": "fin_Latn", "ja": "jpn_Jpan", "ko": "kor_Hang",
         "ru": "rus_Cyrl", "te": "tel_Telu"}

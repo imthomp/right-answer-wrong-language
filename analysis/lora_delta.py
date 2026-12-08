@@ -5,6 +5,7 @@ Reports both absolute Frobenius norms and *relative* norms ‖ΔW‖ / ‖W_base
 remove the GQA dimensionality confound (Llama/Mistral k/v output dims are 1/4 of q/o
 due to 8 KV heads vs 32 query heads; raw norms over-count q/o for those models).
 """
+import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))  # raww package  # noqa: E401,E702
 
 import os
 import re
@@ -15,7 +16,7 @@ from safetensors import safe_open
 
 sys_path_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 import sys; sys.path.insert(0, sys_path_dir)
-from qa_utils import _resolve_local
+from raww.qa_utils import _resolve_local
 
 ADAPTERS = {
     "Llama-3.1-8B":    ("models/llama3.1_finetuned",          "meta-llama/Llama-3.1-8B"),

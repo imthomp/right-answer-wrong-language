@@ -1,11 +1,4 @@
-# Right Answer, Wrong Language
-
-**Paper in progress:** *Right Answer, Wrong Language: How Span F1 Changes
-Conclusions in Cross-Lingual QA Evaluation*
-
-**Repository study:** *Span F1 Misreads Cross-Lingual Retrieval*
-
-[![tests](https://github.com/imthomp/right-answer-wrong-language/actions/workflows/tests.yml/badge.svg)](https://github.com/imthomp/right-answer-wrong-language/actions/workflows/tests.yml)
+# Span F1 Misreads Cross-Lingual Retrieval
 
 Cross-lingual reading tests often ask a question in one language about a passage in another, then score the answer against a span written in the passage language. A model that retrieves the right fact but answers in the question language can receive zero token-overlap F1. This project measures how strongly that scoring choice changes model rankings, apparent fine-tuning gains, and claims of cross-script transfer.
 
@@ -18,7 +11,7 @@ The repository began as a multilingual needle-in-a-haystack experiment; the curr
 - Fair-language credit removes 61% of that model's apparent gap to German and Spanish.
 - Apparent held-out cross-script transfer of +9.4 to +30.8 F1 shrinks to −0.4 to +5.6 after matched controls and fair credit.
 
-All reported values are generated from analysis artifacts by `analysis/generate_macros_v2.py` rather than typed by hand. The accompanying paper is in preparation and is not included in this repository.
+All paper values are generated from analysis artifacts rather than typed directly into the manuscript. See [`latex/main.pdf`](latex/main.pdf) for the current preprint and [`latex/main.tex`](latex/main.tex) for its evidence map and limitations.
 
 ## Technical scope
 
@@ -37,11 +30,12 @@ This is an evaluation and research repository, not a hosted production service.
 analysis/        metric audits, rescoring, bootstrap analyses, and paper macros
 harness_tasks/   lm-evaluation-harness task implementations
 human_eval/      human-evaluation utilities
+latex/           current paper source and preprint
 scripts/         SLURM launchers and experiment matrices
-app.py           optional local FastAPI inference wrapper
-train.py         4-bit QLoRA adapter training
-evaluate.py      controlled needle evaluation
-qa_utils.py      shared prompting and span-F1 implementation
+scripts/app.py           optional local FastAPI inference wrapper
+scripts/train.py         4-bit QLoRA adapter training
+scripts/evaluate.py      controlled needle evaluation
+src/raww/qa_utils.py      shared prompting and span-F1 implementation
 tests/           lightweight unit/API tests
 ```
 
@@ -62,7 +56,7 @@ uv run --extra dev pytest
 ## QLoRA training
 
 ```bash
-uv run python train.py \
+uv run python scripts/train.py \
   --model_id meta-llama/Llama-3.1-8B \
   --data_langs en \
   --exclude_needle_pool \
@@ -85,7 +79,7 @@ The service provides `GET /health` and `POST /generate`. It loads the model duri
 
 ## Reproducibility notes
 
-- The manuscript is not part of this repository while it is in preparation.
+- The canonical manuscript is `latex/main.tex`; older drafts are not part of the public release.
 - `analysis/generate_macros_v2.py` regenerates data-derived paper values.
 - `analysis/scan_hardcoded_numbers.py` checks that headline results remain linked to generated artifacts.
 - Cluster scripts resolve the repository relative to their own location and read cache paths from environment variables.

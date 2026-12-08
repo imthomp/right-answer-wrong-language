@@ -16,7 +16,7 @@
 # All three run in parallel — total wall time ~3-4h instead of 10h.
 
 set -e
-cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f evaluate.py ]] || cd ..   # sbatch runs a spooled copy of this script
+cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f pyproject.toml ]] || cd ..   # sbatch runs a spooled copy of this script
 export HF_HUB_OFFLINE=1
 export TORCHDYNAMO_DISABLE=1
 export CUDA_LAUNCH_BLOCKING=1
@@ -26,7 +26,7 @@ N=${SIZES[$SLURM_ARRAY_TASK_ID]}
 MODEL=meta-llama/Llama-3.1-8B
 
 echo "=== Training ar-SFT (n=${N}) ==="
-.venv/bin/python train.py \
+.venv/bin/python scripts/train.py \
     --model_id $MODEL \
     --data_langs ar \
     --epochs 3 \
@@ -34,7 +34,7 @@ echo "=== Training ar-SFT (n=${N}) ==="
     --out models/llama3.1_finetuned_xling_ar_n${N}
 
 echo "=== Evaluating ar-SFT (n=${N}) on ar zh hi th ==="
-.venv/bin/python evaluate.py \
+.venv/bin/python scripts/evaluate.py \
     --model_id $MODEL \
     --adapter_path models/llama3.1_finetuned_xling_ar_n${N} \
     --langs ar zh hi th \

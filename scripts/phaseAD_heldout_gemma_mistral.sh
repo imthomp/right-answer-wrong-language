@@ -10,11 +10,11 @@
 
 # Phase AD (persona review round 3): held-out-content adapters for Gemma and Mistral, as phaseZ did for
 # Llama. ar-SFT, zh-SFT and the matched English adapter are trained on XQuAD without the needle paragraphs
-# (train.py --exclude_needle_pool), all three of a family in ONE library environment: Gemma in .venv
+# (scripts/train.py --exclude_needle_pool), all three of a family in ONE library environment: Gemma in .venv
 # (its seed replicates are healthy there), Mistral in .venv-legacy (the current stack gives degenerate
 # Mistral adapters). Evaluation in .venv, standard seeded grid, as phaseS/phaseZ.
 set -e
-cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f evaluate.py ]] || cd ..   # sbatch runs a spooled copy of this script
+cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f pyproject.toml ]] || cd ..   # sbatch runs a spooled copy of this script
 export HF_HUB_OFFLINE=1
 export HF_DATASETS_OFFLINE=1
 export TORCHDYNAMO_DISABLE=1
@@ -30,9 +30,9 @@ A=models/heldout/${FAM}_${AD}_heldout
 NAME=${FAM}_${AD}_heldout
 echo "=== phaseAD: $NAME ($M, data ${DATA[$AD]}, trained with ${TRAINPY[$FAM]}) ==="
 if [[ ! -f "$A/adapter_model.safetensors" ]]; then
-    ${TRAINPY[$FAM]} -u train.py --model_id $M --data_langs ${DATA[$AD]} --exclude_needle_pool --out $A
+    ${TRAINPY[$FAM]} -u scripts/train.py --model_id $M --data_langs ${DATA[$AD]} --exclude_needle_pool --out $A
 fi
-.venv/bin/python -u evaluate.py \
+.venv/bin/python -u scripts/evaluate.py \
     --model_id $M --adapter_path $A \
     --langs ar zh hi th de es \
     --needle_types factual \

@@ -8,7 +8,7 @@
 #SBATCH --output=logs/%x-%j.out
 #SBATCH --qos=matrix
 
-# Usage: sbatch scripts/run_eval.sh "<extra args to evaluate.py>"
+# Usage: sbatch scripts/run_eval.sh "<extra args to scripts/evaluate.py>"
 # Example (smoke): sbatch scripts/run_eval.sh "--model_id meta-llama/Llama-3.1-8B \
 #                    --adapter_path models/llama3.1_finetuned --langs en zh \
 #                    --needle_types factual --grid smoke --n_examples 5"
@@ -20,5 +20,5 @@ PY=.venv/bin/python   # invoke by path: `source activate` is shadowed by conda b
 mkdir -p logs metrics
 
 echo "--- EVAL: $@ ---"
-$PY evaluate.py $@
+$PY scripts/evaluate.py $@
 echo "--- DONE ---"

@@ -21,7 +21,7 @@ PY=.venv/bin/python
 mkdir -p logs metrics
 
 echo "=== Qwen2.5-32B BASE (needle ablation, chat) ==="
-$PY evaluate.py --model_id Qwen/Qwen2.5-32B-Instruct \
+$PY scripts/evaluate.py --model_id Qwen/Qwen2.5-32B-Instruct \
     --langs en zh ar de \
     --needle_types factual numeric temporal named_entity code \
     --grid coarse --n_examples 5 --question_lang en --chat \

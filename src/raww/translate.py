@@ -1,7 +1,7 @@
 """Translation utility using NLLB-200-distilled-600M (offline-safe).
 
 Provides translate_text() for single strings and translate_batch() for lists.
-Used by evaluate.py for the translate_then_extract and extract_then_translate pipelines.
+Used by scripts/evaluate.py for the translate_then_extract and extract_then_translate pipelines.
 
 NLLB language codes for our target languages:
   en -> eng_Latn, ar -> ara_Arab, zh -> zho_Hans,

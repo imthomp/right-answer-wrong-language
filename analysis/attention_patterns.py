@@ -10,6 +10,7 @@ attention from the final position (the model's first generated step attends back
 context) averaged over heads, and bucket the mass into needle / context-start / context-end /
 elsewhere, aggregated per layer.
 """
+import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))  # raww package  # noqa: E401,E702
 
 import os
 import json
@@ -18,8 +19,8 @@ import argparse
 
 import torch
 
-from qa_utils import load_model_and_tokenizer, MODEL_CONTEXT_WINDOW
-from haystack import load_lang_split, build_factual_item, factual_distractor_pool
+from raww.qa_utils import load_model_and_tokenizer, MODEL_CONTEXT_WINDOW
+from raww.haystack import load_lang_split, build_factual_item, factual_distractor_pool
 
 
 def build_prompt_ids(needle_text, distractors, total_tokens, depth_percent, question, tokenizer):

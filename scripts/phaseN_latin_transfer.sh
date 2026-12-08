@@ -15,7 +15,7 @@
 # Also runs en-SFT baseline on de/es for the comparison anchor.
 
 export HF_HUB_OFFLINE=1
-cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f evaluate.py ]] || cd ..   # sbatch runs a spooled copy of this script
+cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f pyproject.toml ]] || cd ..   # sbatch runs a spooled copy of this script
 
 ADAPTERS=(
     "models/llama3.1_finetuned"
@@ -36,7 +36,7 @@ OUT="metrics/Llama-3.1-8B_${TAG}_eval_de_es_phaseN.json"
 
 echo "Running: adapter=${ADAPTER} langs=de es -> ${OUT}"
 
-.venv/bin/python evaluate.py \
+.venv/bin/python scripts/evaluate.py \
     --model_id meta-llama/Llama-3.1-8B \
     --adapter_path "${ADAPTER}" \
     --langs de es \

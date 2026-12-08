@@ -32,7 +32,7 @@ M=${MODELS[$SLURM_ARRAY_TASK_ID]}
 A=${ADAPTERS[$SLURM_ARRAY_TASK_ID]}
 
 echo "=== $M TUNED (needle ablation, cross-lingual) ==="
-$PY evaluate.py --model_id "$M" --adapter_path "$A" \
+$PY scripts/evaluate.py --model_id "$M" --adapter_path "$A" \
     --langs $LANGS --needle_types $NEEDLE_TYPES \
     --grid coarse --n_examples 10 --question_lang en
 

@@ -17,7 +17,7 @@
 #   0-1  validation: en-SFT and ar-SFT with seed 42 (should match the original adapters)
 #   2-9  en-SFT, matched English, ar-SFT, zh-SFT x seeds 1, 2
 set -e
-cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f evaluate.py ]] || cd ..   # sbatch runs a spooled copy of this script
+cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f pyproject.toml ]] || cd ..   # sbatch runs a spooled copy of this script
 export HF_HUB_OFFLINE=1
 export HF_DATASETS_OFFLINE=1
 export TORCHDYNAMO_DISABLE=1
@@ -34,9 +34,9 @@ A=models/seeds_legacy/mistral_${AD}_s${SEED}
 NAME=mistral_${AD}_s${SEED}
 echo "=== phaseAC: $NAME (data ${DATA[$AD]}, seed $SEED, legacy training stack) ==="
 if [[ ! -f "$A/adapter_model.safetensors" ]]; then
-    .venv-legacy/bin/python -u train.py --model_id $M --data_langs ${DATA[$AD]} --seed $SEED --out $A
+    .venv-legacy/bin/python -u scripts/train.py --model_id $M --data_langs ${DATA[$AD]} --seed $SEED --out $A
 fi
-.venv/bin/python -u evaluate.py \
+.venv/bin/python -u scripts/evaluate.py \
     --model_id $M --adapter_path $A \
     --langs ar zh hi th de es \
     --needle_types factual \

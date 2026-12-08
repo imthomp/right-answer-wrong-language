@@ -7,13 +7,14 @@ to the long-context retrieval setting.
 
 Example
 -------
-python evaluate_qa_direct.py \
+python scripts/evaluate_qa_direct.py \
     --model_id meta-llama/Llama-3.1-8B \
     --adapter_path models/llama3.1_finetuned_xling_ar \
     --langs ar zh hi th \
     --n_examples 200 \
     --out metrics/qa_direct_llama_ar_sft.json
 """
+import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))  # raww package  # noqa: E401,E702
 
 import os
 import json
@@ -23,8 +24,8 @@ import argparse
 import torch
 from tqdm import tqdm
 
-from qa_utils import best_f1, get_model_response, load_model_and_tokenizer
-from haystack import load_lang_split
+from raww.qa_utils import best_f1, get_model_response, load_model_and_tokenizer
+from raww.haystack import load_lang_split
 
 
 def eval_lang(model, tokenizer, lang, n_examples, rng, max_input_tokens=4096):

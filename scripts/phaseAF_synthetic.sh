@@ -12,7 +12,7 @@
 # answers; data/synthetic_needles.json). Systems as in the main NIAH results: Llama-3.1-8B base and en-SFT,
 # Llama-3.1-8B-Instruct and Qwen2.5-7B-Instruct (chat), plus needle-absent floors for base and en-SFT.
 set -e
-cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f evaluate.py ]] || cd ..   # sbatch runs a spooled copy of this script
+cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f pyproject.toml ]] || cd ..   # sbatch runs a spooled copy of this script
 export HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 TORCHDYNAMO_DISABLE=1
 L=meta-llama/Llama-3.1-8B
 case $SLURM_ARRAY_TASK_ID in
@@ -24,5 +24,5 @@ case $SLURM_ARRAY_TASK_ID in
   5) NAME=llama_en_sft_absent; ARGS=(--model_id $L --adapter_path models/llama3.1_finetuned --needle_absent) ;;
 esac
 echo "=== phaseAF: $NAME ==="
-.venv/bin/python -u evaluate_synthetic.py "${ARGS[@]}" --out metrics/preds_synth_${NAME}.json
+.venv/bin/python -u scripts/evaluate_synthetic.py "${ARGS[@]}" --out metrics/preds_synth_${NAME}.json
 echo "phaseAF $NAME done."

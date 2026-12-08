@@ -1,6 +1,6 @@
 import pytest
 
-from qa_utils import best_f1, f1_score, normalize_answer
+from raww.qa_utils import best_f1, f1_score, normalize_answer
 
 
 def test_normalize_answer_matches_squad_conventions():

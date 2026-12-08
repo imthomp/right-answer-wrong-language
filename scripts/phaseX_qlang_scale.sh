@@ -11,7 +11,7 @@
 # Phase X: (a) question in the haystack language (mechanism test: does question language drive answer
 # language?), (b) larger models: Qwen2.5-32B-Instruct (standard + needle-absent), Llama-3-70B base.
 set -e
-cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f evaluate.py ]] || cd ..   # sbatch runs a spooled copy of this script
+cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f pyproject.toml ]] || cd ..   # sbatch runs a spooled copy of this script
 export HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 TORCHDYNAMO_DISABLE=1
 L=meta-llama/Llama-3.1-8B
 case $SLURM_ARRAY_TASK_ID in
@@ -26,5 +26,5 @@ case $SLURM_ARRAY_TASK_ID in
   8) N=llama70_base_standard;     A=(--model_id meta-llama/Meta-Llama-3-70B) ;;
 esac
 echo "=== phaseX: $N ==="
-.venv/bin/python -u evaluate.py "${A[@]}" --langs ar zh hi th de es --needle_types factual \
+.venv/bin/python -u scripts/evaluate.py "${A[@]}" --langs ar zh hi th de es --needle_types factual \
     --grid coarse --n_examples 50 --seed_per_cell --save_preds --out metrics/preds_phaseX_${N}.json

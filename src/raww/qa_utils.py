@@ -1,4 +1,4 @@
-"""Shared QA scoring + model-loading utilities (extracted from run_model.py)."""
+"""Shared QA scoring + model-loading utilities (extracted from scripts/run_model.py)."""
 
 import re
 import string
@@ -27,7 +27,7 @@ def _resolve_local(model_id):
 
 
 # --------------------------------------------------------------------------- #
-# SQuAD-style scoring (verbatim from run_model.py)
+# SQuAD-style scoring (verbatim from scripts/run_model.py)
 # --------------------------------------------------------------------------- #
 def normalize_answer(s):
     def remove_articles(text):

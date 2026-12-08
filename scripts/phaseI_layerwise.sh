@@ -15,7 +15,7 @@
 # Answers: do ar/zh/hi/th-SFT modify different layers than en-SFT?
 
 set -e
-cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f evaluate.py ]] || cd ..   # sbatch runs a spooled copy of this script
+cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f pyproject.toml ]] || cd ..   # sbatch runs a spooled copy of this script
 export HF_HUB_OFFLINE=1
 
 .venv/bin/python analysis/lora_delta_layerwise.py

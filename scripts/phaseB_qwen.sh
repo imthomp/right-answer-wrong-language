@@ -19,7 +19,7 @@ PY=.venv/bin/python
 mkdir -p logs metrics
 
 echo "=== Qwen2.5-32B BASE (cross-lingual, coarse) ==="
-$PY evaluate.py --model_id Qwen/Qwen2.5-32B-Instruct \
+$PY scripts/evaluate.py --model_id Qwen/Qwen2.5-32B-Instruct \
     --langs en ar zh hi th de es ru --needle_types factual \
     --grid coarse --n_examples 5 --question_lang en
 

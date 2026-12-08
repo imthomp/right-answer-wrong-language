@@ -1,6 +1,6 @@
 # Running Gao et al. (2025)'s released code unmodified
 
-Used to verify our reimplementation (`reproduce_xmrc.py`); results in `metrics/gao_original_code.json`
+Used to verify our reimplementation (`scripts/reproduce_xmrc.py`); results in `metrics/gao_original_code.json`
 via `analysis/gao_original_code.py`.
 
 1. `git clone https://github.com/NJUNLP/Cross-Lingual-Context-Retrieval.git repo` into a run directory

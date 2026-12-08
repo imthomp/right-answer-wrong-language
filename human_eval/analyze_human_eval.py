@@ -11,6 +11,7 @@ unanimous / soft / hard-with-tie / hard disagreements, paired approximate-random
 rank difference, and how often standard and script-aware F1 agree with the human majority.
 Writes metrics/human_eval_summary.json.
 """
+import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))  # raww package  # noqa: E401,E702
 
 import csv
 import json
@@ -80,7 +81,7 @@ def approx_randomization(diffs, n=10000, seed=0):
 
 def char_f1(pred, gold):
     """Character-level F1 (same definition as analysis/generate_macros_v2.py)."""
-    from qa_utils import normalize_answer
+    from raww.qa_utils import normalize_answer
     p = [c for c in normalize_answer(pred) if not c.isspace()]
     g = [c for c in normalize_answer(gold) if not c.isspace()]
     common = sum((Counter(p) & Counter(g)).values())
@@ -91,7 +92,7 @@ def char_f1(pred, gold):
 
 
 def metric_pref(item, metric):
-    from qa_utils import f1_score
+    from raww.qa_utils import f1_score
 
     def score(pred):
         std = max(f1_score(pred, g) for g in item["gold"])

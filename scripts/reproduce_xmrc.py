@@ -11,7 +11,7 @@ whole output; their score = SQuAD F1 against the single English answer (eval_xqu
 
 Added: script-aware F1 = max(their F1, F1 against XQuAD's parallel answer in the question language).
 
-Usage: python reproduce_xmrc.py --model meta-llama/Llama-3.1-8B --name llama-3.1-base --size 8b \
+Usage: python scripts/reproduce_xmrc.py --model meta-llama/Llama-3.1-8B --name llama-3.1-base --size 8b \
            --tp 1 --out metrics/xmrc_llama-3.1-base-8b.json
 """
 import argparse

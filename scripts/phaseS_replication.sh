@@ -18,7 +18,7 @@
 # cs3 excluded: B200 GPUs unsupported by the installed PyTorch.
 
 set -e
-cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f evaluate.py ]] || cd ..   # sbatch runs a spooled copy of this script
+cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f pyproject.toml ]] || cd ..   # sbatch runs a spooled copy of this script
 export HF_HUB_OFFLINE=1
 export HF_DATASETS_OFFLINE=1
 export TORCHDYNAMO_DISABLE=1
@@ -55,7 +55,7 @@ case $SLURM_ARRAY_TASK_ID in
 esac
 
 echo "=== phaseS: $NAME ==="
-.venv/bin/python -u evaluate.py \
+.venv/bin/python -u scripts/evaluate.py \
     "${ARGS[@]}" \
     --langs ar zh hi th de es \
     --needle_types factual \

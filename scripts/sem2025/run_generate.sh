@@ -15,7 +15,7 @@
 #    and VLLM_FLASH_ATTN_VERSION=2, since FlashAttention 3 does not support ALiBi)
 #   HF_HOME=... sbatch scripts/sem2025/run_generate.sh bigscience/bloomz-7b1 bloomz --limit 200 --pairs en_ar ar_en
 set -e
-cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/../..}"; [[ -f evaluate.py ]] || cd ../..
+cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/../..}"; [[ -f pyproject.toml ]] || cd ../..
 SCR=/nobackup/autodelete/usr/it238/raww_scratch
 export HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false VLLM_WORKER_MULTIPROC_METHOD=spawn \
        TORCHINDUCTOR_CACHE_DIR=$SCR/inductor_${SLURM_JOB_ID:-$$} VLLM_CACHE_ROOT=$SCR/vllm_cache_${SLURM_JOB_ID:-$$}

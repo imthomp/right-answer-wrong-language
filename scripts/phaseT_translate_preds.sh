@@ -13,7 +13,7 @@
 # Phase T: NLLB-translate all non-English predictions to English (MLNeedle-style scoring check).
 # Rerun after phaseT_matched finishes to pick up the new prediction files (cached; only new strings run).
 set -e
-cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f evaluate.py ]] || cd ..   # sbatch runs a spooled copy of this script
+cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f pyproject.toml ]] || cd ..   # sbatch runs a spooled copy of this script
 export HF_HUB_OFFLINE=1
 export HF_DATASETS_OFFLINE=1
 .venv/bin/python -u analysis/translate_preds.py

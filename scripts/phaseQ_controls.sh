@@ -19,7 +19,7 @@
 # cs3 excluded: its B200 GPUs are unsupported by the installed PyTorch.
 
 set -e
-cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f evaluate.py ]] || cd ..   # sbatch runs a spooled copy of this script
+cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f pyproject.toml ]] || cd ..   # sbatch runs a spooled copy of this script
 export HF_HUB_OFFLINE=1
 export HF_DATASETS_OFFLINE=1
 export TORCHDYNAMO_DISABLE=1
@@ -41,7 +41,7 @@ EXTRA=()
 [[ "$COND" == instruct ]] && EXTRA+=(--instruction "$INSTRUCTION")
 
 echo "=== phaseQ: $NAME / $COND ==="
-.venv/bin/python evaluate.py \
+.venv/bin/python scripts/evaluate.py \
     --model_id meta-llama/Llama-3.1-8B \
     "${EXTRA[@]}" \
     --langs ar zh hi th de es \

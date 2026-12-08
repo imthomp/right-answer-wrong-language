@@ -15,7 +15,7 @@
 # rescored against native-script gold OR the parallel XQuAD-en gold (output-language audit).
 
 set -e
-cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f evaluate.py ]] || cd ..   # sbatch runs a spooled copy of this script
+cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f pyproject.toml ]] || cd ..   # sbatch runs a spooled copy of this script
 export HF_HUB_OFFLINE=1
 export HF_DATASETS_OFFLINE=1
 export TORCHDYNAMO_DISABLE=1
@@ -32,7 +32,7 @@ ADAPTER_ARG=()
 [[ -n "$ADAPTER" ]] && ADAPTER_ARG=(--adapter_path "$ADAPTER")
 
 echo "=== phaseP: $NAME (${ADAPTER:-no adapter}) ==="
-.venv/bin/python evaluate.py \
+.venv/bin/python scripts/evaluate.py \
     --model_id meta-llama/Llama-3.1-8B \
     "${ADAPTER_ARG[@]}" \
     --langs ar zh hi th de es \

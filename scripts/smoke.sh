@@ -22,14 +22,14 @@ M=meta-llama/Llama-3.1-8B
 A=models/llama3.1_finetuned
 
 echo "=== BASE ==="
-$PY evaluate.py --model_id $M --langs en zh --needle_types factual \
+$PY scripts/evaluate.py --model_id $M --langs en zh --needle_types factual \
     --grid smoke --n_examples 5 --out metrics/smoke_llama_base.json
 
 echo "=== TUNED ==="
-$PY evaluate.py --model_id $M --adapter_path $A --langs en zh --needle_types factual \
+$PY scripts/evaluate.py --model_id $M --adapter_path $A --langs en zh --needle_types factual \
     --grid smoke --n_examples 5 --out metrics/smoke_llama_tuned.json
 
 echo "=== PLOT ==="
-$PY plot_heatmap.py
+$PY scripts/plot_heatmap.py
 
 echo "--- SMOKE DONE ---"

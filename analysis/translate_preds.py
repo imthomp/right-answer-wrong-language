@@ -6,6 +6,7 @@ as-is. German/Spanish predictions are always translated, since the ASCII test ca
 from English. Writes metrics/v2_translated_preds.json:
 {"<lang>\\t<pred>": "<english translation>"} over all unique predictions in the v2 files.
 """
+import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))  # raww package  # noqa: E401,E702
 
 import glob
 import json
@@ -14,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from translate import translate_batch  # noqa: E402
+from raww.translate import translate_batch  # noqa: E402
 
 OUT = ROOT / "metrics" / "v2_translated_preds.json"
 

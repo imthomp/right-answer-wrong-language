@@ -16,6 +16,7 @@ passage and the reference in the question's language, never the passage.
 Writes human_eval/batch_xmrc.tsv and human_eval/key_xmrc.json (hidden: column order, system answers,
 references, automatic scores, judge labels, auto-tied items).
 """
+import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))  # raww package  # noqa: E401,E702
 
 import json
 import random
@@ -26,7 +27,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from qa_utils import normalize_answer  # noqa: E402
+from raww.qa_utils import normalize_answer  # noqa: E402
 
 OUT = ROOT / "human_eval"
 SYSTEMS = {"base8": "llama-3.1-base-8b", "base70": "llama-3.1-base-70b-p8b", "inst70": "llama-3.1-instruct-70b"}

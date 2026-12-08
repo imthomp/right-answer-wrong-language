@@ -1,7 +1,7 @@
 #!/bin/bash
 # Submit Gao et al. reproduction runs (both prompt versions) for configs whose model is cached and
 # whose outputs do not exist yet. Usage: scripts/xmrc_submit.sh [pattern]
-cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f evaluate.py ]] || cd ..   # sbatch runs a spooled copy of this script
+cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f pyproject.toml ]] || cd ..   # sbatch runs a spooled copy of this script
 HUB="${HF_HOME:-${XDG_CACHE_HOME:-$HOME/.cache}/huggingface}/hub"
 grep -v '^#' scripts/xmrc_configs.tsv | grep -- "${1:-.}" | while IFS=$'\t' read -r MODEL NAME SIZE G; do
   # ready = snapshot exists and, for models fetched by the XMRC download, the download finished

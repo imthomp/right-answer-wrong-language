@@ -14,10 +14,10 @@
 # Bengali (Bangla) and Korean (Hangul) NIAH — two new scripts beyond XQuAD.
 # Each array task handles one language independently. Both run in parallel.
 # Array 0=bn (Bengali), 1=ko (Korean).
-# PREREQUISITE: download_tydi.py must have run on login node first.
+# PREREQUISITE: scripts/download_tydi.py must have run on login node first.
 
 set -e
-cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f evaluate.py ]] || cd ..   # sbatch runs a spooled copy of this script
+cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f pyproject.toml ]] || cd ..   # sbatch runs a spooled copy of this script
 export HF_HUB_OFFLINE=1
 export TORCHDYNAMO_DISABLE=1
 export CUDA_LAUNCH_BLOCKING=1
@@ -27,13 +27,13 @@ LANG=${LANGS[$SLURM_ARRAY_TASK_ID]}
 MODEL=meta-llama/Llama-3.1-8B
 
 if [ ! -d "data/xquad/${LANG}" ]; then
-    echo "ERROR: data/xquad/${LANG} not found. Run download_tydi.py on login node first."
+    echo "ERROR: data/xquad/${LANG} not found. Run scripts/download_tydi.py on login node first."
     exit 1
 fi
 
 # Zero-shot transfer: existing adapters on this new script
 echo "=== Zero-shot: en-SFT on ${LANG} ==="
-.venv/bin/python evaluate.py \
+.venv/bin/python scripts/evaluate.py \
     --model_id $MODEL \
     --adapter_path models/llama3.1_finetuned \
     --langs $LANG \
@@ -43,7 +43,7 @@ echo "=== Zero-shot: en-SFT on ${LANG} ==="
     --out metrics/Llama-3.1-8B_en_sft_eval_${LANG}_phaseK.json
 
 echo "=== Zero-shot: ar-SFT on ${LANG} ==="
-.venv/bin/python evaluate.py \
+.venv/bin/python scripts/evaluate.py \
     --model_id $MODEL \
     --adapter_path models/llama3.1_finetuned_xling_ar \
     --langs $LANG \
@@ -53,7 +53,7 @@ echo "=== Zero-shot: ar-SFT on ${LANG} ==="
     --out metrics/Llama-3.1-8B_ar_sft_eval_${LANG}_phaseK.json
 
 echo "=== Zero-shot: zh-SFT on ${LANG} ==="
-.venv/bin/python evaluate.py \
+.venv/bin/python scripts/evaluate.py \
     --model_id $MODEL \
     --adapter_path models/llama3.1_finetuned_xling_zh \
     --langs $LANG \
@@ -64,14 +64,14 @@ echo "=== Zero-shot: zh-SFT on ${LANG} ==="
 
 # Train in-language adapter
 echo "=== Training ${LANG}-SFT ==="
-.venv/bin/python train.py \
+.venv/bin/python scripts/train.py \
     --model_id $MODEL \
     --data_langs $LANG \
     --epochs 3 \
     --out models/llama3.1_finetuned_xling_${LANG}
 
 echo "=== Evaluating ${LANG}-SFT on ar zh hi th ${LANG} ==="
-.venv/bin/python evaluate.py \
+.venv/bin/python scripts/evaluate.py \
     --model_id $MODEL \
     --adapter_path models/llama3.1_finetuned_xling_${LANG} \
     --langs ar zh hi th $LANG \

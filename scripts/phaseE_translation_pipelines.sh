@@ -13,7 +13,7 @@
 # Compares against standard pipeline results from phaseB.
 
 set -e
-cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f evaluate.py ]] || cd ..   # sbatch runs a spooled copy of this script
+cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"; [[ -f pyproject.toml ]] || cd ..   # sbatch runs a spooled copy of this script
 export HF_HUB_OFFLINE=1
 
 MODEL=meta-llama/Llama-3.1-8B
@@ -25,7 +25,7 @@ N=50
 for PIPELINE in extract_then_translate translate_then_extract; do
     echo "=== Pipeline: $PIPELINE ==="
 
-    .venv/bin/python evaluate.py \
+    .venv/bin/python scripts/evaluate.py \
         --model_id $MODEL \
         --langs $LANGS \
         --needle_types factual \
@@ -34,7 +34,7 @@ for PIPELINE in extract_then_translate translate_then_extract; do
         --pipeline $PIPELINE \
         --out metrics/Llama-3.1-8B_base_phaseE_${PIPELINE}.json
 
-    .venv/bin/python evaluate.py \
+    .venv/bin/python scripts/evaluate.py \
         --model_id $MODEL \
         --adapter_path $ADAPTER \
         --langs $LANGS \
