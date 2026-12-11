@@ -1,6 +1,9 @@
 import sys
 from pathlib import Path
 
+import pytest
+
+pytest.importorskip("scipy")
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "analysis"))
 from harness_prompt_sensitivity import summarize  # noqa: E402
 
