@@ -1,0 +1,7 @@
+# Prompt-sensitivity variant (not part of the drop-in set): terse Q/A format, otherwise as mlqa_sa_hi_en.
+include: _mlqa_sa_common_yaml
+task: mlqa_sa_robust_p3_hi_en
+tag: mlqa_sa_robust_p3
+dataset_name: mlqa.hi.en
+doc_to_text: "{{context}}\n\nQ: {{question}}\nA:"
+process_results: !function utils.process_results_hi

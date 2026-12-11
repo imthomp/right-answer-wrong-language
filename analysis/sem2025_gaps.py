@@ -12,6 +12,8 @@ Scores per answerable item:
   sa      best of f1 and their F1 against the parallel English gold (same XQuAD id in en_en)
   sa_seg  sa after splitting CJK and Thai characters into tokens on the native side (whitespace F1 gives
           unsegmented scripts all-or-nothing credit)
+  sa_wseg robustness: as sa_seg but with word segmentation instead of characters (Chinese: jieba 0.42.1 default
+          dictionary; Thai: PyThaiNLP newmm), applied to answer and gold alike
 English output: share of non-empty answers whose letters are > 80% ASCII, EQ directions with a non-Latin passage.
 
 Intervals: 95% percentile bootstrap resampling XQuAD question ids (shared by all 23 directions, so EQ and EC stay
@@ -37,7 +39,7 @@ OUT = ROOT / "metrics" / "sem2025_summary.json"
 PTYPE = "Regular-Prompt"
 LANGS = ["en", "ar", "de", "el", "es", "hi", "ro", "ru", "th", "tr", "vi", "zh"]
 NONLATIN = ["ar", "el", "hi", "ru", "th", "zh"]
-METRICS = ["f1", "sa", "sa_seg"]
+METRICS = ["f1", "sa", "sa_seg", "sa_wseg"]
 N_BOOT, SEED = 2000, 7
 
 # Main models as in their Tables 4-5 (Gemma-2: the base checkpoint reproduces their numbers, the instruct one does not;
@@ -55,6 +57,22 @@ UNSEG = re.compile(r"([฀-๿぀-ヿ㐀-鿿豈-﫿])")
 
 def seg(text):
     return UNSEG.sub(r" \1 ", text)
+
+
+HAN_RUN = re.compile(r"[\u3400-\u9fff\uf900-\ufaff]+")
+THAI_RUN = re.compile(r"[\u0e00-\u0e7f]+")
+
+
+def wseg(text):
+    """Word segmentation of Han runs (jieba) and Thai runs (PyThaiNLP newmm); other text unchanged."""
+    import logging
+
+    import jieba
+    from pythainlp.tokenize import word_tokenize
+    jieba.setLogLevel(logging.WARNING)
+    text = HAN_RUN.sub(lambda m: " " + " ".join(jieba.lcut(m.group())) + " ", text)
+    return THAI_RUN.sub(lambda m: " " + " ".join(t for t in word_tokenize(m.group(), engine="newmm") if t.strip()) + " ",
+                        text)
 
 
 def is_english(text):
@@ -84,6 +102,7 @@ def item_scores(raw, rows, en_gold, clean_output, f1_score):
         nat = f1_score(p, g)
         alt = f1_score(p, e)
         out.append({"f1": 100 * nat, "sa": 100 * max(nat, alt), "sa_seg": 100 * max(f1_score(seg(p), seg(g)), alt),
+                    "sa_wseg": 100 * max(f1_score(wseg(p), wseg(g)), alt),
                     "nonempty": bool(p.strip()), "english": bool(p.strip()) and is_english(p)})
     return out
 
@@ -114,7 +133,7 @@ def summarize(model, gold, en_gold, ids, clean_output, f1_score, preds_dir):
                   "gap_ci": [float(x) for x in np.percentile(bgap, [2.5, 97.5])],
                   "per_pair": {p: float(per_pair[i]) for i, p in enumerate(allp)}}
         res[m]["_boot_gap"] = bgap
-    for m in ["sa", "sa_seg"]:
+    for m in ["sa", "sa_seg", "sa_wseg"]:
         closed = 100 * (1 - res[m]["_boot_gap"] / res["f1"]["_boot_gap"])
         res[m]["pct_gap_closed"] = float(100 * (1 - res[m]["gap"] / res["f1"]["gap"]))
         res[m]["pct_gap_closed_ci"] = [float(x) for x in np.percentile(closed, [2.5, 97.5])]

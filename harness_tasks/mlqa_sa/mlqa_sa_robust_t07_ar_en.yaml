@@ -1,0 +1,11 @@
+# Decoding-sensitivity variant (not part of the drop-in set): stock prompt, sampled at temperature 0.7.
+include: _mlqa_sa_common_yaml
+task: mlqa_sa_robust_t07_ar_en
+tag: mlqa_sa_robust_t07
+dataset_name: mlqa.ar.en
+process_results: !function utils.process_results_ar
+generation_kwargs:
+  until:
+    - "\n"
+  do_sample: true
+  temperature: 0.7

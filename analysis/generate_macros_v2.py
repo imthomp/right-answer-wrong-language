@@ -1500,6 +1500,12 @@ if SEM.exists():
                 add(f"{b}Gap{nm}Hi", f"{r[k]['gap_ci'][1]:+.1f}", S_SRC, f"{r['label']}: EC minus EQ, {k}, 95% CI high")
             add(f"{b}ClosedPct", f"{r['sa_seg']['pct_gap_closed']:.0f}", S_SRC,
                 f"{r['label']}: % of the EC-EQ gap removed by SA F1 with segmentation")
+            if "sa_wseg" in r:   # robustness: word segmentation (jieba, newmm) instead of characters
+                add(f"{b}GapSaWseg", f"{r['sa_wseg']['gap']:+.1f}", S_SRC, f"{r['label']}: EC minus EQ, SA F1 with word segmentation")
+                add(f"{b}GapSaWsegLo", f"{r['sa_wseg']['gap_ci'][0]:+.1f}", S_SRC, f"{r['label']}: same, 95% CI low")
+                add(f"{b}GapSaWsegHi", f"{r['sa_wseg']['gap_ci'][1]:+.1f}", S_SRC, f"{r['label']}: same, 95% CI high")
+                add(f"{b}ClosedPctWseg", f"{r['sa_wseg']['pct_gap_closed']:.0f}", S_SRC,
+                    f"{r['label']}: % of the EC-EQ gap removed by SA F1 with word segmentation")
             add(f"{b}Eng", f"{r['english_output_eq_nonlatin']:.0f}", S_SRC,
                 f"{r['label']}: % English answers, English questions on non-Latin passages")
             if "published" in r:
@@ -1521,6 +1527,35 @@ if SEM.exists():
     _cl = [ss["models"][m]["sa_seg"]["pct_gap_closed"] for m in ["bloomz", "aya23_8b"]]
     add("SemClosedMin", f"{min(_cl):.0f}", S_SRC, "BLOOMZ and Aya-23: smaller % of gap removed (SA+seg)")
     add("SemClosedMax", f"{max(_cl):.0f}", S_SRC, "BLOOMZ and Aya-23: larger % of gap removed (SA+seg)")
+
+HPS = ROOT / "metrics" / "harness_prompt_sensitivity.json"
+if HPS.exists():
+    hp = json.load(open(HPS))
+    H_SRC = "metrics/harness_prompt_sensitivity.json (analysis/harness_prompt_sensitivity.py)"
+    vv = hp["variants"]
+    assert set(vv) == {"p2", "p3", "t07"}, f"prompt-sensitivity variants incomplete: {sorted(vv)}"
+    assert abs(hp["stock"]["tau_f1_sa"] - json.load(open(ROOT / "metrics" / "harness_robustness.json"))["tau"]) < 1e-12
+    add("HpsVariantsN", str(len(vv)), H_SRC, "prompt/decoding variants of the harness MLQA run")
+    add("HpsModelsN", str(hp["n_models"]), H_SRC, "models per variant")
+    g = [v["mean_gain"] for v in vv.values()]
+    add("HpsGainMin", f"{min(g):.1f}", H_SRC, "smallest mean either-language gain over the variants (F1)")
+    add("HpsGainMax", f"{max(g):.1f}", H_SRC, "largest mean either-language gain over the variants (F1)")
+    t = [v["tau_f1_sa"] for v in vv.values()]
+    add("HpsTauMin", f"{min(t):.2f}", H_SRC, "smallest tau(span F1, SA F1) over the variants")
+    add("HpsTauMax", f"{max(t):.2f}", H_SRC, "largest tau(span F1, SA F1) over the variants")
+    mv = [v["moved_f1_sa"] for v in vv.values()]
+    add("HpsMovedMin", str(min(mv)), H_SRC, "fewest models moving >= threshold places, span vs SA, over the variants")
+    add("HpsMovedMax", str(max(mv)), H_SRC, "most models moving >= threshold places, span vs SA, over the variants")
+    pt = [vv[k]["tau_f1_vs_stock"] for k in ("p2", "p3")]
+    add("HpsPromptTauMin", f"{min(pt):.2f}", H_SRC, "smallest tau between the stock-prompt and other-prompt span-F1 rankings")
+    add("HpsPromptTauMax", f"{max(pt):.2f}", H_SRC, "largest tau between the stock-prompt and other-prompt span-F1 rankings")
+    add("HpsPromptMovedMax", str(max(vv[k]["moved_f1_vs_stock"] for k in ("p2", "p3"))), H_SRC,
+        "most models whose span-F1 rank moves >= threshold places when only the prompt changes")
+    add("HpsSampleTau", f"{vv['t07']['tau_f1_vs_stock']:.2f}", H_SRC, "tau between greedy and temperature-0.7 span-F1 rankings")
+    add("HpsSampleMoved", str(vv["t07"]["moved_f1_vs_stock"]), H_SRC, "models moving >= threshold places, greedy vs sampled span F1")
+    _tcfg = ROOT / "harness_tasks" / "mlqa_sa" / "mlqa_sa_robust_t07_ar_en.yaml"
+    _temp = re.search(r"^\s*temperature:\s*([0-9.]+)\s*$", _tcfg.read_text(), re.M).group(1)
+    add("HpsTemp", _temp, str(_tcfg.relative_to(ROOT)), "sampling temperature of the decoding variant")
 
 AFQ = ROOT / "metrics" / "afriqa_summary.json"
 if AFQ.exists():

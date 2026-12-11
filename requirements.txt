@@ -16,3 +16,5 @@ pandas
 fastapi
 uvicorn
 pydantic
+pythainlp==5.4.0
+jieba==0.42.1

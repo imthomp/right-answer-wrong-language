@@ -1,0 +1,7 @@
+# Prompt-sensitivity variant (not part of the drop-in set): neutral instruction line, otherwise as mlqa_sa_hi_en.
+include: _mlqa_sa_common_yaml
+task: mlqa_sa_robust_p2_hi_en
+tag: mlqa_sa_robust_p2
+dataset_name: mlqa.hi.en
+doc_to_text: "Read the passage and answer the question.\n\nPassage: {{context}}\n\nQuestion: {{question}}\n\nAnswer:"
+process_results: !function utils.process_results_hi

@@ -55,5 +55,8 @@ English (French for Fon) and score the answer against the passage-language span 
 fails to build because it asks for a train split that Swahili lacks) and add `f1_sa` / `exact_match_sa` against
 AfriQA's annotated answer in the question's language, `contains`, `f1_lang`, `refs_differ` and `lang_output` (the
 answer matches the question-language reference better; all nine languages are in Latin script, so an ASCII test
-cannot tell). In a five-model pilot, models answered in the question's language on at most 9% of items and the
+cannot tell). Checked against the stock tasks on Llama-3.1-8B (eight languages): identical prompts and generation
+arguments on every item, and the companion's `f1` reproduces the stock F1 exactly on the same answers. Two runs on
+different GPUs (H100, A100) gave identical answers on 94-97% of items per language; vLLM greedy decoding is not
+hardware-invariant. In a five-model pilot, models answered in the question's language on at most 9% of items and the
 gain was below 1 F1: with an English prompt and passage, this task shows little answer-language artifact.
