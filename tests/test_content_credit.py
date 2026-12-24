@@ -33,3 +33,19 @@ def test_all_importers_share_the_rule():
     import harness_robustness
     import xmrc_analysis
     assert harness_robustness.contains is contains and xmrc_analysis.contains is contains
+
+
+def test_released_harness_task_uses_the_same_rule():
+    """Regression (2026-12-24): harness_tasks/mlqa_sa/utils.py kept the old whole-word rule after the fix."""
+    import ast
+    src = (ROOT / "harness_tasks" / "mlqa_sa" / "utils.py").read_text()
+    tree = ast.parse(src)
+    keep = [n for n in tree.body if (isinstance(n, ast.FunctionDef) and n.name in ("_cnorm", "_contains"))
+            or (isinstance(n, ast.Assign) and any(getattr(t, "id", "") == "_UNSEG_CHARS" for t in n.targets))]
+    ns = {"re": __import__("re"), "string": __import__("string"), "unicodedata": __import__("unicodedata")}
+    exec(compile(ast.Module(body=keep, type_ignores=[]), "mlqa_sa_utils", "exec"), ns)
+    cases = [("博林是英国人", ["博林"]), ("该公司成立于1998年。", ["1998年"]), ("เมืองหลวงคือกรุงเทพ", ["กรุงเทพ"]),
+             ("The kingdom fell.", ["king"]), ("He married Anne Boleyn.", ["Boleyn"]), ("x", ["", "..."]),
+             ("東京タワーです", ["タワー"]), ("It was in the 1990s", ["1990"]), ("Berlin, Germany", ["berlin"])]
+    for pred, refs in cases:
+        assert ns["_contains"](pred, refs) == contains(pred, refs), (pred, refs)

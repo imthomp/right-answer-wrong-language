@@ -55,9 +55,16 @@ def _cnorm(t):
     return " " + " ".join(re.sub(r"\b(a|an|the)\b", " ", t).split()) + " "
 
 
+# Same rule as analysis/content_credit.py (kept identical by tests/test_content_credit.py; this file is loaded
+# standalone by lm-evaluation-harness, so it cannot import it): whole-word match in space-delimited scripts,
+# substring match for references containing Han, kana or Thai characters.
+_UNSEG_CHARS = re.compile(r"[\u0e00-\u0e7f\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff]")
+
+
 def _contains(pred, refs):
     p = _cnorm(pred)
-    return float(any(_cnorm(r).strip() and _cnorm(r) in p for r in refs))
+    hit = lambda r: bool(r.strip()) and (r.strip() in p if _UNSEG_CHARS.search(r) else r in p)  # noqa: E731
+    return float(any(hit(_cnorm(r)) for r in refs))
 
 
 def _is_english(text):
