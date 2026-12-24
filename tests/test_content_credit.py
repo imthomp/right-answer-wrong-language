@@ -2,6 +2,8 @@
 import sys
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "analysis"))
 from content_credit import contains, contains_padded  # noqa: E402
@@ -27,6 +29,7 @@ def test_empty_reference_never_matches():
 
 
 def test_all_importers_share_the_rule():
+    pytest.importorskip("scipy")   # harness_robustness needs it; offline CI has no scipy
     import harness_robustness
     import xmrc_analysis
     assert harness_robustness.contains is contains and xmrc_analysis.contains is contains
