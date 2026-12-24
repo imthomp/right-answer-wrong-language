@@ -153,7 +153,11 @@ def main():
         sums = np.array([d[cl == i].sum() for i in ids])
         boots = [sums[p].sum() / cnts[p].sum() for p in picks]
         lo, hi = np.percentile(boots, [2.5, 97.5])
-        return {"diff": float(d.mean()), "lo": float(lo), "hi": float(hi)}
+        lo90, hi90 = np.percentile(boots, [5, 95])
+        # TOST at alpha 0.05: equivalent within +-m iff the 90% interval lies inside (-m, m); eq_margin is the
+        # smallest such m
+        return {"diff": float(d.mean()), "lo": float(lo), "hi": float(hi), "lo90": float(lo90), "hi90": float(hi90),
+                "eq_margin": float(max(abs(lo90), abs(hi90)))}
 
     def item_diff(a, b, j):
         return 100 * np.array([per_item[b][k][j] - per_item[a][k][j] for k in keys])   # per-item F1 is 0-1
