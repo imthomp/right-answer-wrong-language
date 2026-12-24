@@ -57,7 +57,7 @@ fig, axes = plt.subplots(1, 2, figsize=(6.9, 2.4), sharey=True)
 for ax, (cond, title) in zip(axes, [("base", "Llama-3.1-8B base"), ("en_sft", "Llama-3.1-8B + English SFT")]):
     grouped_bars(ax, [
         ("Standard F1", [val("llama", cond, l, "std") for l in LANGS], BLUE, None),
-        ("Script-aware F1", [val("llama", cond, l, "sa") for l in LANGS], ORANGE, "////"),
+        ("Either-language F1", [val("llama", cond, l, "sa") for l in LANGS], ORANGE, "////"),
     ], width=0.38)
     style_axis(ax)
     ax.set_title(title, loc="left")
@@ -116,7 +116,7 @@ print("Wrote figures/v2_fig{1,2,3}_*.{pdf,png}")
 fig, ax = plt.subplots(figsize=(3.3, 2.3))
 grouped_bars(ax, [
     ("Standard F1", [val("llama", "en_sft", l, "std") for l in LANGS], BLUE, None),
-    ("Script-aware F1", [val("llama", "en_sft", l, "sa") for l in LANGS], ORANGE, "////"),
+    ("Either-language F1", [val("llama", "en_sft", l, "sa") for l in LANGS], ORANGE, "////"),
 ], width=0.38)
 style_axis(ax)
 ax.set_ylabel("F1")

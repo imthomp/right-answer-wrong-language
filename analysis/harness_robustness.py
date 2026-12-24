@@ -69,7 +69,13 @@ def load_model(name, prefix="mlqa_sa"):
                                             _best_f1(_first(pred_of(x)), x["doc"]["alt_answers"], "en")) for x in s]),
                   # content credit insensitive to answer length/format: passage-language reference only, or either
                   "cn": np.array([contains(pred_of(x), x["doc"]["answers"]) for x in s]),
-                  "cx": np.array([contains(pred_of(x), x["doc"]["answers"] + x["doc"]["alt_answers"]) for x in s])}
+                  "cx": np.array([contains(pred_of(x), x["doc"]["answers"] + x["doc"]["alt_answers"]) for x in s]),
+                  # sensitivity: content credit on the first sentence only (length cap), and with one-character
+                  # Chinese references matched as whole words only
+                  "cx_first": np.array([contains(_first(pred_of(x)), x["doc"]["answers"] + x["doc"]["alt_answers"])
+                                        for x in s]),
+                  "cx_min2": np.array([contains(pred_of(x), x["doc"]["answers"] + x["doc"]["alt_answers"], 2)
+                                       for x in s])}
     return out
 
 

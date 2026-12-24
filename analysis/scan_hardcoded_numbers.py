@@ -17,7 +17,7 @@ ALLOWED = {
     "95\\% intervals": "CI level", "seed-42 residual": "random seed label",
     "Qwen2.5-72B-Instruct": "model name", "Qwen-2.5-14B": "model name", "Qwen2.5-32B": "model name", "Qwen2.5-72B": "model name", "(14B:": "model size label",
     "42 (held-out single seed; original Llama 42/1/2)": "training seeds",
-    "97.5\\% of": "quantile definition (2.5th percentile)", "SA F1 $\\geq$ 0.5": "closed-book threshold (design)",
+    "97.5\\% of": "quantile definition (2.5th percentile)", "EL F1 $\\geq$ 0.5": "closed-book threshold (design)",
     "google/gemma-7b": "checkpoint id", "mistralai/Mistral-7B-v0.1": "checkpoint id", "float16": "dtype",
     "facebook/nllb-200-distilled-600M": "checkpoint id",
     "72B": "model size", "all 49 language pairs": "dataset structure (MLQA language pairs)",
@@ -31,7 +31,7 @@ ALLOWED = {
     "qwem-2.5-instruct": "string in their code", "test\\_xquad\\_v1.py": "file name", "test\\_xquad\\_v2.py": "file name",
     "at most 256 new tokens": "decoding setting of their code",
     "the 1.5B model": "model size", "seeds 1 and 2": "training seeds (design)",
-    "Llama-3.1-8B": "model name", "Llama-3.1-8B-Instruct": "model name", "Gemma-7B": "model name",
+    "Llama-3.1-8B": "model name", "Qwen3-235B-A22B-Instruct-2507": "model name", "Qwen3-235B-A22B": "model name", "Llama-3.3-70B-Instruct": "model name", "Llama-3.1-8B-Instruct": "model name", "Gemma-7B": "model name",
     "Mistral-7B": "model name", "NLLB-200": "model name", "Qwen2.5-32B-Instruct": "model name", "Llama-3-70B": "model name", "Gemma-2-9B": "model name", "32B": "model size", "70B": "model size", "8B": "model size", "Llama-3.1": "model name", "Qwen2.5-7B": "model name", "Llama~3": "model name", "Llama-3.1-8B-Inst.": "model name", "Qwen2.5-7B-Inst.": "model name", "Qwen3-8B": "model name", "Qwen3": "model name", "Gemma-2-9B-it": "model name", "Mistral-7B-Inst.-v0.3": "model name", "Aya-Expanse-8B": "model name", "7--9B": "model sizes", "bf16": "precision setting", "7--8B": "model sizes", "4-bit": "quantization setting",
     "NF4": "quantization setting", "2k": "grid design", "4k": "grid design", "8k": "grid design",
     "8k-token": "grid design", "at 0\\%, 50\\%": "grid design (depths)", "or 100\\% depth": "grid design (depths)",
@@ -43,6 +43,8 @@ ALLOWED = {
     "50 new tokens": "decoding setting",
 "CC BY-SA 4.0": "license version", "95\\% CI": "CI level", "95\\% item-bootstrap": "CI level", "BLOOMZ-7B1": "model name", "Aya-23-8B": "model name", "Aya-23": "model name", "Aya-101": "model name", "95\\% confidence": "CI level", "95\\% paragraph-bootstrap": "CI level", "95\\% bootstrap": "CI level", "at 0.05": "significance level", "MPEG-2": "example name (format standard)", "seed 42": "random seed", "dropout 0": "hyperparameter", "PEFT 0.18": "library version", "lm-evaluation-harness 0.4.13": "software version", "NLLB-600M": "model name", "4.0, because": "library version (datasets)", "all\n49 MLQA": "dataset structure (language pairs)", "49 MLQA": "dataset structure (language pairs)", "above 100": "definition (share over 100% = SA gap reverses)",
     "to seven languages with MLQA": "MLNeedle language count (cited)",
+    "1--4 scale": "human-label scale (design)", "4~$\\to$~1, 3~$\\to$~0.5, 1--2~$\\to$~0, is at least 0.5": "pre-registered label rule (design)",
+    "H1 from": "hypothesis label", "aspredicted.org/zt6z5t": "preregistration URL", "only a 4 as correct": "human-label scale point (design)", "H2 from": "hypothesis label", "H3 from": "hypothesis label",
 }
 
 ANCHORS = [re.escape(k) for k in sorted(ALLOWED, key=len, reverse=True)]

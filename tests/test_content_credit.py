@@ -49,3 +49,9 @@ def test_released_harness_task_uses_the_same_rule():
              ("東京タワーです", ["タワー"]), ("It was in the 1990s", ["1990"]), ("Berlin, Germany", ["berlin"])]
     for pred, refs in cases:
         assert ns["_contains"](pred, refs) == contains(pred, refs), (pred, refs)
+
+
+def test_min_unseg_len_blocks_single_character_substring_matches():
+    assert contains("金属导线", ["金"]) == 1.0
+    assert contains("金属导线", ["金"], min_unseg_len=2) == 0.0
+    assert contains("金属导线", ["金属"], min_unseg_len=2) == 1.0

@@ -60,6 +60,12 @@ def main():
         out["effects"][e] = {"gain": float((pt[a] - pt[b]).mean()), "gain_ci": ci([(x[a] - x[b]).mean() for x in boots]),
                              "tau": float(stats.kendalltau(pt[b], pt[a])[0]), "moved": moved(pt[b], pt[a])}
     out["interaction"] = float(((pt["cx"] - pt["cn"]) - (pt["sa"] - pt["f1"])).mean())
+    # sensitivity of the cx cell: first sentence only (length cap) and no one-character substring matches
+    for k in ("cx_first", "cx_min2"):
+        v = 100 * np.array([np.mean([data[n][l][k].mean() for l in LANGS]) for n in names])
+        out[k] = {"mean": float(v.mean()), "gain_vs_f1": float((v - pt["f1"]).mean()),
+                  "tau_vs_f1": float(stats.kendalltau(pt["f1"], v)[0]), "tau_vs_cx": float(stats.kendalltau(pt["cx"], v)[0]),
+                  "moved_vs_f1": moved(pt["f1"], v)}
 
     en = {}
     for n in names:
@@ -79,6 +85,7 @@ def main():
     for k, v in out["effects"].items():
         print(f"{k}: gain {v['gain']:+.1f} {[round(x, 1) for x in v['gain_ci']]} tau {v['tau']:.2f} moved {v['moved']}")
     print("interaction", round(out["interaction"], 1), "english_only", out["english_only"])
+    print("cx_first", out["cx_first"], "cx_min2", out["cx_min2"])
 
 
 if __name__ == "__main__":

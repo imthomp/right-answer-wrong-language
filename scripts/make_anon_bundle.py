@@ -24,7 +24,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "release" / "anon_bundle.tar.gz"
-EXCLUDE = re.compile(r"^(notes/|reviews/|release/|scripts/make_anon_bundle\.py$|latex/(?!macros_v2\.json$|v2_.*\.tex$))")
+EXCLUDE = re.compile(r"^(notes/|reviews/|release/|scripts/make_anon_bundle\.py$|AGENTS\.md$|BYU_ORC_AGENTS\.md$|human_eval/annotators/MESSAGE_TO_VOLUNTEERS\.md$|latex/(?!macros_v2\.json$|v2_.*\.tex$))")
 SCRUB = [(r"/nobackup/autodelete/usr/it238/hf_lmeval", "${HF_HOME_LARGE:?set HF_HOME_LARGE to a Hugging Face cache with the 32-72B models}"),
          (r"/nobackup/autodelete/usr/it238", "/path/to/scratch"),
          (r"/home/it238/projects/right-answer-wrong-language", "."),
@@ -33,7 +33,7 @@ SCRUB = [(r"/nobackup/autodelete/usr/it238/hf_lmeval", "${HF_HOME_LARGE:?set HF_
 # Code and documents: full name, user name, e-mail, institution, cluster paths. Data (dataset text and
 # model outputs) contains the institution and first or last names by chance (an MLQA answer is "Brigham
 # Young University"; XQuAD has "Isaac Newton"), so data files are checked for personal identifiers only.
-FORBIDDEN = re.compile(r"it238|imthomp|isaacmthomp|isaac\s+(m\.?\s+)?thompson|ringger|thompson,\s*isaac|byu\.edu|brigham young|/home/|/nobackup/", re.I)
+FORBIDDEN = re.compile(r"it238|imthomp|isaacmthomp|isaac\s+(m\.?\s+)?thompson|ringger|thompson,\s*isaac|byu\.edu|\bbyu\b|brigham young|/home/|/nobackup/", re.I)
 FORBIDDEN_DATA = re.compile(r"it238|imthomp|isaacmthomp|isaac\s+(m\.?\s+)?thompson|ringger|thompson,\s*isaac|/nobackup/autodelete", re.I)
 TEXT_SUFFIX = {".py", ".sh", ".md", ".txt", ".json", ".jsonl", ".tsv", ".yaml", ".yml", ".tex", ".toml", ".cfg", ".lock", ""}
 

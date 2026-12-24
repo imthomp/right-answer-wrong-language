@@ -39,7 +39,7 @@ def main():
         color = ("#c0392b" if base else "#2471a3") if moved else "#bbbbbb"
         ax.plot([0, 1, 2], [r1[n], r2[n], r3[n]], color=color, lw=1.4 if moved else 0.8,
                 marker="o", ms=2.5, zorder=3 if moved else 1)
-    ax.set_xticks([0, 1, 2]); ax.set_xticklabels(["Span F1\n(harness)", "SA F1", "Content\ncredit"], fontsize=8)
+    ax.set_xticks([0, 1, 2]); ax.set_xticklabels(["Span F1\n(harness)", "EL F1", "Content\ncredit"], fontsize=8)
     ax.set_ylim(len(names) + 0.5, 0.5); ax.set_ylabel("Rank (1 = best)", fontsize=8)
     ax.tick_params(axis="y", labelsize=7)
     for side in ["top", "right"]:

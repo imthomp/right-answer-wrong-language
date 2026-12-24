@@ -21,19 +21,21 @@ def _cnorm(t):
     return " " + " ".join(re.sub(r"\b(a|an|the)\b", " ", t).split()) + " "
 
 
-def _hit(ref, p):
+def _hit(ref, p, min_unseg_len=1):
     r = _cnorm(ref)
     if not r.strip():
         return False
-    if UNSEG_CHARS.search(r):
+    if UNSEG_CHARS.search(r) and len(r.strip()) >= min_unseg_len:
         return r.strip() in p
     return r in p
 
 
-def contains(pred, refs):
-    """1.0 if any reference in `refs` occurs in `pred` under the matching rule above, else 0.0."""
+def contains(pred, refs, min_unseg_len=1):
+    """1.0 if any reference in `refs` occurs in `pred` under the matching rule above, else 0.0.
+    min_unseg_len (sensitivity check only): unsegmented-script references shorter than this fall back to
+    whole-word matching, so a one-character reference cannot match inside an unrelated word."""
     p = _cnorm(pred)
-    return float(any(_hit(r, p) for r in refs))
+    return float(any(_hit(r, p, min_unseg_len) for r in refs))
 
 
 def contains_padded(pred, refs):

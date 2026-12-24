@@ -13,6 +13,7 @@ Scores per answerable item:
           English questions, en_X for questions in X). Symmetric since 2026-12-24: before, the alternative gold was
           always English, so on the English-context side (X_en) answers in the question's language got no credit
           (fixed 2026-12-24; regression tests in tests/test_sem2025_gaps.py)
+  f1_seg  f1 after splitting CJK and Thai characters on both sides, no other-language credit (segmentation alone)
   sa_seg  sa after splitting CJK and Thai characters into tokens on both sides (whitespace F1 gives
           unsegmented scripts all-or-nothing credit)
   sa_wseg robustness: as sa_seg but with word segmentation instead of characters (Chinese: jieba 0.42.1 default
@@ -42,7 +43,7 @@ OUT = ROOT / "metrics" / "sem2025_summary.json"
 PTYPE = "Regular-Prompt"
 LANGS = ["en", "ar", "de", "el", "es", "hi", "ro", "ru", "th", "tr", "vi", "zh"]
 NONLATIN = ["ar", "el", "hi", "ru", "th", "zh"]
-METRICS = ["f1", "sa", "sa_seg", "sa_wseg"]
+METRICS = ["f1", "f1_seg", "sa", "sa_seg", "sa_wseg"]
 N_BOOT, SEED = 2000, 7
 
 # Main models as in their Tables 4-5 (Gemma-2: the base checkpoint reproduces their numbers, the instruct one does not;
@@ -110,7 +111,7 @@ def item_scores(raw, rows, q_gold, clean_output, f1_score):
     for p, r in zip(preds, rows, strict=True):
         g, e = r["gold"], q_gold[r["id"]]
         nat = f1_score(p, g)
-        out.append({"f1": 100 * nat, "sa": 100 * max(nat, f1_score(p, e)),
+        out.append({"f1": 100 * nat, "f1_seg": 100 * f1_score(seg(p), seg(g)), "sa": 100 * max(nat, f1_score(p, e)),
                     "sa_seg": 100 * max(f1_score(seg(p), seg(g)), f1_score(seg(p), seg(e))),
                     "sa_wseg": 100 * max(f1_score(wseg(p), wseg(g)), f1_score(wseg(p), wseg(e))),
                     "nonempty": bool(p.strip()), "english": bool(p.strip()) and is_english(p)})
@@ -143,7 +144,7 @@ def summarize(model, gold, ids, clean_output, f1_score, preds_dir):
                   "gap_ci": [float(x) for x in np.percentile(bgap, [2.5, 97.5])],
                   "per_pair": {p: float(per_pair[i]) for i, p in enumerate(allp)}}
         res[m]["_boot_gap"] = bgap
-    for m in ["sa", "sa_seg", "sa_wseg"]:
+    for m in ["f1_seg", "sa", "sa_seg", "sa_wseg"]:
         closed = 100 * (1 - res[m]["_boot_gap"] / res["f1"]["_boot_gap"])
         res[m]["pct_gap_closed"] = float(100 * (1 - res[m]["gap"] / res["f1"]["gap"]))
         res[m]["pct_gap_closed_ci"] = [float(x) for x in np.percentile(closed, [2.5, 97.5])]

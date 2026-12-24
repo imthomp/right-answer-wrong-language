@@ -54,7 +54,7 @@ def main():
             markeredgecolor="white", markeredgewidth=0.8, zorder=5)
     ax.annotate("Qwen2.5-72B-\nInstruct", (2, ranks["cx"][q]), xytext=(6, 0), textcoords="offset points",
                 va="center", fontsize=7, color=INK)
-    ax.set_xticks(xs, ["Span F1", "SA F1", "Content\ncredit"], fontsize=8, color=INK)
+    ax.set_xticks(xs, ["Span F1", "EL F1", "Content\ncredit"], fontsize=8, color=INK)
     ax.set_ylim(len(names) + 1, 0)
     ax.set_yticks([1, 10, 20, 30, len(names)])
     ax.tick_params(axis="y", labelsize=7, colors=MUTED, length=0)

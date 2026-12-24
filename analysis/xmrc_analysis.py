@@ -77,7 +77,7 @@ LABEL = {"llama-3.1": "Llama-3.1", "mistral-v0.3": "Mistral-v0.3", "gemma-2": "G
 def write_table(out):
     """Appendix table: every reproduced model, published vs ours, SA F1 and question-language answers."""
     lines = [r"\begin{table}[t]", r"\centering\footnotesize\setlength{\tabcolsep}{1.6pt}", r"\begin{tabular}{ll rrrr}", r"\toprule",
-             r"\textbf{Model} & \textbf{Size} & \textbf{Publ.} & \textbf{Ours} & \textbf{SA} & \textbf{Q-lang.\%} \\", r"\midrule"]
+             r"\textbf{Model} & \textbf{Size} & \textbf{Publ.} & \textbf{Ours} & \textbf{EL} & \textbf{Q-lang.\%} \\", r"\midrule"]
     order = sorted(out["models"], key=lambda m: (m.split("-base-")[0].split("-instruct-")[0].split("-it-")[0].split("-chat-")[0],
                                                   float(m.rsplit("-", 1)[1][:-1]), "base" not in m))
     for m in order:
@@ -89,7 +89,7 @@ def write_table(out):
         lines.append(f"{fam} {kind} & {size} & {pub} & {r['enx_f1']:.1f} & {r['enx_sa']:.1f} & {r['nonlatin_native_output']:.1f} \\\\")
     lines += [r"\bottomrule", r"\end{tabular}",
               r"\caption{All reproduced models of \citet{gao-etal-2025-understanding}: mean F1 over the "
-              r"\XmrcNX{} non-English question languages (published, ours) and script-aware F1 (SA); Q-lang.\%: "
+              r"\XmrcNX{} non-English question languages (published, ours) and either-language F1 (EL); Q-lang.\%: "
               r"answers in the question's language on non-Latin question languages. Post: Instruct, "
               r"IT or Chat.}", r"\label{tab:xmrc_all}", r"\end{table}"]
     (ROOT / "latex" / "v2_xmrc_table.tex").write_text("\n".join(lines) + "\n")

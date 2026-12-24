@@ -1109,13 +1109,13 @@ for cond in ["base", "en_sft"]:
     tests.append(("Instruction (Std)", f"Llama {'base' if cond == 'base' else 'en-SFT'}",
                   f"Llama{camel(cond)}InstrVs{camel(cond)}Std",
                   [(("llama", cond), ("llama", f"{cond}_instr"), l, "std") for l in NONLATIN]))
-for ref, grp, tag in [("en_sft", "ar/zh-SFT vs.\\ en-SFT (SA)", "TransferArZhSa"),
-                      ("en_matched", "ar/zh-SFT vs.\\ matched (SA)", "TransferVsMatchedSa")]:
+for ref, grp, tag in [("en_sft", "ar/zh-SFT vs.\\ en-SFT (EL)", "TransferArZhSa"),
+                      ("en_matched", "ar/zh-SFT vs.\\ matched (EL)", "TransferVsMatchedSa")]:
     for mdl in ["llama", "gemma", "mistral"]:
         cells = [((mdl, ref), (mdl, a), l, "sa") for a in ["ar_sft", "zh_sft"] for l in NONLATIN if a != f"{l}_sft"]
         tests.append((grp, NAME[mdl], f"{NAME[mdl]}{tag}", cells))
 for (mdl, cond) in QSAME:
-    tests.append(("Same-language question (SA)", SYS[(mdl, cond)], f"Qsame{camel(mdl)}{camel(cond)}Sa",
+    tests.append(("Same-language question (EL)", SYS[(mdl, cond)], f"Qsame{camel(mdl)}{camel(cond)}Sa",
                   [((mdl, cond), (mdl, f"{cond}_qsame"), l, "sa") for l in NONLATIN]))
 
 # CI macros computed earlier for the same comparisons (Lo/Hi suffixes)
@@ -1448,6 +1448,9 @@ if XMRC.exists():
         "Spearman: shrink of post-training gain vs base model's question-language answer rate")
     add("XmrcShrinkP", f"{ps_['p_shrink_base_qlang']:.3f}", S_, "p of that Spearman correlation")
     pmv = xs["per_model_variant"]
+    _eq = xs["contrasts"]["scale_minus_post_70b_pm"]["f1"]
+    add("XmrcMpScaleMinusPostFEqMargin", f"{_eq['eq_margin']:.1f}", S_,
+        "prompt-matched Llama scale minus post, span F1: smallest TOST equivalence margin (90% bootstrap interval, alpha 0.05)")
     add("XmrcPmShrinkN", f"{pmv['n_shrink']}", S_, "one template per model: pairs whose post-training gain shrinks")
     add("XmrcPmShrinkRho", f"{pmv['rho']:.2f}", S_, "one template per model: Spearman shrink vs base question-language rate")
     add("XmrcPmPostSeventyShrinkPct", f"{pmv['post_70b_shrink_pct']:.0f}", S_, "one template per model: Llama 70B shrink %")
@@ -1488,7 +1491,16 @@ if SEM.exists():
     S_SRC = "metrics/sem2025_summary.json (analysis/sem2025_gaps.py)"
     SNAME = {"bloomz": "Bloomz", "aya23_8b": "AyaTwentyThree", "aya101": "AyaHundredOne",
              "gemma2_9b_base": "Gemma", "mistral_nemo": "Nemo", "gemma2_9b_it": "GemmaIt"}
-    SMET = {"f1": "F", "sa": "Sa", "sa_seg": "SaSeg"}
+    SMET = {"f1": "F", "f1_seg": "FSeg", "sa": "Sa", "sa_seg": "SaSeg"}
+    # the text quotes ranges over Aya-23, Aya-101 and Gemma-2-it by naming their ends; keep that true
+    _r = {**ss["models"], **ss["robustness"]}
+    _trio = ["aya23_8b", "aya101", "gemma2_9b_it"]
+    _lo = lambda k: min(_r[m][k]["pct_gap_closed"] for m in _trio)
+    _hi = lambda k: max(_r[m][k]["pct_gap_closed"] for m in _trio)
+    assert round(_r["aya101"]["sa"]["pct_gap_closed"]) == round(_lo("sa")) and round(_r["aya23_8b"]["sa"]["pct_gap_closed"]) == round(_hi("sa"))
+    assert round(_r["aya23_8b"]["f1_seg"]["pct_gap_closed"]) == round(_lo("f1_seg")) and round(_r["gemma2_9b_it"]["f1_seg"]["pct_gap_closed"]) == round(_hi("f1_seg"))
+    assert min(_r[m]["sa_seg"]["gap"] for m in _trio) == _r["aya23_8b"]["sa_seg"]["gap"]
+    assert max(_r[m]["sa_seg"]["gap"] for m in _trio) == _r["aya101"]["sa_seg"]["gap"]
     for grp in ["models", "robustness"]:
         for m, r in ss[grp].items():
             b = f"Sem{SNAME[m]}"
@@ -1500,6 +1512,11 @@ if SEM.exists():
                 add(f"{b}Gap{nm}Hi", f"{r[k]['gap_ci'][1]:+.1f}", S_SRC, f"{r['label']}: EC minus EQ, {k}, 95% CI high")
             add(f"{b}ClosedPct", f"{r['sa_seg']['pct_gap_closed']:.0f}", S_SRC,
                 f"{r['label']}: % of the EC-EQ gap removed by SA F1 with segmentation")
+            if abs(r["f1"]["gap"]) >= 5:   # shares of a near-zero gap are meaningless (Mistral-Nemo)
+                add(f"{b}ClosedPctSegOnly", f"{r['f1_seg']['pct_gap_closed']:.0f}", S_SRC,
+                    f"{r['label']}: % of the gap removed by character segmentation alone (no other-language credit)")
+                add(f"{b}ClosedPctLangOnly", f"{r['sa']['pct_gap_closed']:.0f}", S_SRC,
+                    f"{r['label']}: % of the gap removed by other-language credit alone (no segmentation)")
             if "sa_wseg" in r:   # robustness: word segmentation (jieba, newmm) instead of characters
                 add(f"{b}GapSaWseg", f"{r['sa_wseg']['gap']:+.1f}", S_SRC, f"{r['label']}: EC minus EQ, SA F1 with word segmentation")
                 add(f"{b}GapSaWsegLo", f"{r['sa_wseg']['gap_ci'][0]:+.1f}", S_SRC, f"{r['label']}: same, 95% CI low")
@@ -1556,6 +1573,141 @@ if HPS.exists():
     _tcfg = ROOT / "harness_tasks" / "mlqa_sa" / "mlqa_sa_robust_t07_ar_en.yaml"
     _temp = re.search(r"^\s*temperature:\s*([0-9.]+)\s*$", _tcfg.read_text(), re.M).group(1)
     add("HpsTemp", _temp, str(_tcfg.relative_to(ROOT)), "sampling temperature of the decoding variant")
+
+HES = ROOT / "metrics" / "human_sheets_summary.json"
+if HES.exists():
+    he = json.load(open(HES))
+    hw, hy = he["harness_without_author"], he["harness_without_author"]["hypotheses"]
+    E_SRC = "metrics/human_sheets_summary.json (human_eval/analyze_sheets.py, frozen)"
+    _pre = (ROOT / "human_eval" / "PREREGISTRATION.md").read_text(encoding="utf-8")
+    _b = {h: re.search(rf"^- {h}\. .*?at least (\d+)", _pre, re.M | re.S).group(1) for h in ("H1", "H2", "H3")}
+    add("HeBoundOne", _b["H1"], "human_eval/PREREGISTRATION.md", "H1 pre-registered bound (points)")
+    add("HeBoundTwo", _b["H2"], "human_eval/PREREGISTRATION.md", "H2 pre-registered bound (% judged correct)")
+    add("HeBoundThree", _b["H3"], "human_eval/PREREGISTRATION.md", "H3 pre-registered bound (points)")
+    add("HeAnnotatorsN", str(len(he["annotators_harness"])), E_SRC, "English annotator files analysed")
+    add("HeAnswersN", str(hw["n_answers"]), E_SRC, "labelled answers analysed (after reference-problem exclusions)")
+    add("HeRefProbN", str(hw["n_reference_problem"]), E_SRC, "answers excluded for a flagged reference problem")
+    for name, k in [("HeOneCont", "H1_containment"), ("HeOneSpan", "H1_span"), ("HeOneDiff", "H1_diff"),
+                    ("HeTwoSa", "H2_sa"), ("HeTwoSpan", "H2_span"), ("HeTwoDiff", "H2_diff")]:
+        add(name, f"{hy[k]['estimate']:.1f}", E_SRC, f"{k} estimate (population-weighted %, or points)")
+        add(name + "Lo", f"{hy[k]['ci'][0]:.1f}", E_SRC, f"{k} 95% interval, low")
+        add(name + "Hi", f"{hy[k]['ci'][1]:.1f}", E_SRC, f"{k} 95% interval, high")
+    _h3 = hy["H3_form_gap"]
+    add("HeThreeShort", f"{_h3['just_the_answer']:.1f}", E_SRC, "% of human-correct short answers span F1 accepts")
+    add("HeThreeLong", f"{_h3['longer']:.1f}", E_SRC, "% of human-correct longer answers span F1 accepts")
+    add("HeThreeGap", f"{_h3['gap']:.1f}", E_SRC, "H3 gap (points)")
+    add("HeThreeGapLo", f"{_h3['gap_ci'][0]:.1f}", E_SRC, "H3 gap 95% interval, low")
+    add("HeThreeGapHi", f"{_h3['gap_ci'][1]:.1f}", E_SRC, "H3 gap 95% interval, high")
+    add("HeAlpha", f"{hw['krippendorff_alpha_ordinal']:.2f}", E_SRC, "Krippendorff's ordinal alpha, doubly labelled answers")
+    add("HeFleiss", f"{he['fleiss_kappa_shared']:.2f}", E_SRC, "Fleiss' kappa (correct / not) on the shared answers")
+    for rule, nm in [("span F1", "Span"), ("SA F1", "Sa"), ("containment", "Cont"), ("LLM judge", "Judge")]:
+        add(f"HeAgree{nm}", f"{hw['by_rule'][rule]['agreement_reweighted']:.1f}", E_SRC,
+            f"{rule}: population-weighted agreement with humans, all labelled answers (%)")
+    _grp = {"span-_sa+_cont+": "SaCx", "span-_sa+_cont-": "SaOnly", "span-_sa-_cont+": "CxOnly",
+            "span+_sa+_cont-": "NoCx", "agree_correct": "AllYes", "agree_wrong": "AllNo"}
+    assert set(_grp) == set(hw["labelled_by_group"])
+    for g, nm in _grp.items():
+        add(f"HeGrp{nm}N", str(hw["labelled_by_group"][g]), E_SRC, f"labelled answers in group {g}")
+        for rule, rn in [("span F1", "Span"), ("SA F1", "Sa"), ("containment", "Cont"), ("LLM judge", "Judge")]:
+            add(f"HeGrp{nm}{rn}", f"{hw['by_rule'][rule]['agreement_by_group'][g]:.0f}", E_SRC,
+                f"{rule}: agreement with humans in group {g} (%, per model-answer)")
+    LOO = ROOT / "metrics" / "human_eval_loo.json"
+    lo = json.load(open(LOO))
+    L_SRC = "metrics/human_eval_loo.json (analysis/human_eval_loo.py)"
+    for k, nm in [("H1_diff", "One"), ("H2_diff", "Two"), ("H3_gap", "Three")]:
+        add(f"HeLoo{nm}Min", f"{lo['range'][k]['min_estimate']:.1f}", L_SRC, f"{k}: smallest estimate leaving one annotator out")
+        add(f"HeLoo{nm}Max", f"{lo['range'][k]['max_estimate']:.1f}", L_SRC, f"{k}: largest estimate leaving one annotator out")
+        add(f"HeLoo{nm}CiLow", f"{lo['range'][k]['min_ci_low']:.1f}", L_SRC, f"{k}: lowest 95% bound leaving one annotator out")
+    assert abs(lo["full"]["H1_diff"]["estimate"] - hy["H1_diff"]["estimate"]) < 1e-9
+    # sensitivity checks (not preregistered; analysis/human_eval_sensitivity.py) and the corrected content-credit rule
+    se = json.load(open(ROOT / "metrics" / "human_eval_sensitivity.json"))
+    S_SRC = "metrics/human_eval_sensitivity.json (analysis/human_eval_sensitivity.py; not preregistered)"
+    assert abs(se["primary_for_reference"]["H1_diff"]["estimate"] - hy["H1_diff"]["estimate"]) < 1e-9
+    for blk, bn in [("question_cluster", "Qc"), ("min_two_labels", "TwoLab"), ("strict_4_only", "Strict"),
+                    ("fixed_rule", "Fix")]:
+        b = se[blk]["primary"] if blk == "fixed_rule" else se[blk]
+        for k, nm in [("H1_diff", "One"), ("H2_diff", "Two"), ("H2_sa", "TwoSa")]:
+            add(f"HeSe{bn}{nm}", f"{b[k]['estimate']:.1f}", S_SRC, f"{blk}: {k}")
+            add(f"HeSe{bn}{nm}Lo", f"{b[k]['ci'][0]:.1f}", S_SRC, f"{blk}: {k} 95% low")
+            add(f"HeSe{bn}{nm}Hi", f"{b[k]['ci'][1]:.1f}", S_SRC, f"{blk}: {k} 95% high")
+    add("HeSeQuestionsN", str(se["question_cluster"]["n_questions"]), S_SRC, "distinct questions among labelled answers")
+    add("HeSeTwoLabN", str(se["min_two_labels"]["n_answers"]), S_SRC, "answers with two or more labels")
+    add("HeSeOneLabPct", f"{se['label_counts']['pct_one_label']:.0f}", S_SRC, "% of analysed answers with one label")
+    h3 = se["h3_weighted"]
+    for k, nm in [("just_the_answer", "Just"), ("longer", "Long"), ("gap", "Gap")]:
+        add(f"HeSeThreeW{nm}", f"{h3[k]:.1f}", S_SRC, f"H3 population-weighted: {k}")
+    add("HeSeThreeWGapLo", f"{h3['gap_ci'][0]:.1f}", S_SRC, "H3 weighted gap 95% low")
+    add("HeSeThreeWGapHi", f"{h3['gap_ci'][1]:.1f}", S_SRC, "H3 weighted gap 95% high")
+    for k, nm in [("just_the_answer", "Just"), ("longer", "Long")]:
+        add(f"HeSeCcPrec{nm}", f"{se['cc_precision_form'][k]['precision']:.0f}", S_SRC,
+            f"content credit precision (% human-correct among accepted, weighted), {k}")
+    rc = se["rejected_correct"]
+    add("HeSeRejN", str(rc["n_labelled"]), S_SRC, "labelled answers every score rejects")
+    add("HeSeRejCorrN", str(rc["n_human_correct"]), S_SRC, "of those, judged correct")
+    add("HeSeRejCorrPct", f"{rc['pct_human_correct']:.0f}", S_SRC, "% of answers every score rejects judged correct")
+    add("HeSeRejCorrLongN", str(rc["correct_by_form"]["longer"]), S_SRC, "of those judged correct, longer answers")
+    add("HeSeRejCorrEnN", str(rc["correct_by_script"]["english"]), S_SRC, "of those judged correct, English answers")
+    for blk, pre in [(se["precision_recall"], "HePr"), (se["fixed_rule"]["precision_recall"], "HePrFix")]:
+        for rule, rn in [("span F1", "Span"), ("SA F1", "Sa"), ("containment", "Cont"), ("LLM judge", "Judge")]:
+            v = blk[rule]
+            add(f"{pre}{rn}Prec", f"{v['precision']:.0f}", S_SRC, f"{rule}: precision vs humans (%, population-weighted)")
+            add(f"{pre}{rn}Rec", f"{v['recall']:.0f}", S_SRC, f"{rule}: recall vs humans (%, population-weighted)")
+            if pre == "HePr":
+                for k, kn in [("precision_ci", "Prec"), ("recall_ci", "Rec")]:
+                    add(f"{pre}{rn}{kn}Lo", f"{v[k][0]:.0f}", S_SRC, f"{rule}: {k} low")
+                    add(f"{pre}{rn}{kn}Hi", f"{v[k][1]:.0f}", S_SRC, f"{rule}: {k} high")
+    add("HePrMinPrec", f"{min(v['precision'] for v in se['precision_recall'].values()):.0f}", S_SRC,
+        "lowest precision of any score vs humans (%)")
+    cf = json.load(open(ROOT / "metrics" / "human_eval_cc_fix.json"))
+    add("HeFixChangedN", str(cf["n_key_answers_whose_verdict_changes"]), "metrics/human_eval_cc_fix.json",
+        "sampled answers whose content-credit verdict changes under the corrected rule")
+    add("HeFixKeyN", str(cf["n_key_answers"]), "metrics/human_eval_cc_fix.json", "sampled answers")
+    # 2x2: language credit x length credit (analysis/two_by_two.py)
+    tb = json.load(open(ROOT / "metrics" / "two_by_two.json"))
+    T_SRC = "metrics/two_by_two.json (analysis/two_by_two.py)"
+    add("TbModelsN", str(tb["n_models"]), T_SRC, "models in the 2x2")
+    for k, nm in [("f1", "F"), ("sa", "Sa"), ("cn", "Cn"), ("cx", "Cx")]:
+        c = tb["cells"][k]
+        add(f"Tb{nm}Mean", f"{c['mean']:.1f}", T_SRC, f"{k}: mean score")
+        if k != "f1":
+            add(f"Tb{nm}Gain", f"+{c['gain_vs_f1']:.1f}", T_SRC, f"{k}: mean gain over span F1")
+            add(f"Tb{nm}GainLo", f"+{c['gain_ci'][0]:.1f}", T_SRC, f"{k}: gain 95% low")
+            add(f"Tb{nm}GainHi", f"+{c['gain_ci'][1]:.1f}", T_SRC, f"{k}: gain 95% high")
+            add(f"Tb{nm}Tau", f"{c['tau_vs_f1']:.2f}", T_SRC, f"{k}: Kendall tau with span F1")
+            add(f"Tb{nm}Moved", str(c["moved_vs_f1"]), T_SRC, f"{k}: models moving MOVE_THRESH+ places")
+    for k, nm in [("language_given_long", "LangLong"), ("length_given_either_language", "LenEither")]:
+        add(f"Tb{nm}Gain", f"+{tb['effects'][k]['gain']:.1f}", T_SRC, f"{k}: mean gain")
+    add("TbInteraction", f"+{tb['interaction']:.1f}", T_SRC, "interaction: language effect with minus without length credit")
+    eo = tb["english_only"]
+    add("TbEnGain", f"+{eo['length_gain']:.1f}", T_SRC, "English-only MLQA: containment minus span F1")
+    add("TbEnTau", f"{eo['tau']:.2f}", T_SRC, "English-only MLQA: tau(span F1, containment)")
+    add("TbEnMoved", str(eo["moved"]), T_SRC, "English-only MLQA: models moving")
+    assert all(tb["cells"][k]["gain_vs_f1"] > 0 for k in ("sa", "cn", "cx")) and tb["interaction"] > 0
+    for k, kn in [("cx_first", "First"), ("cx_min2", "MinTwo")]:
+        add(f"TbCx{kn}Gain", f"+{tb[k]['gain_vs_f1']:.1f}", T_SRC, f"{k}: mean gain over span F1")
+        add(f"TbCx{kn}Tau", f"{tb[k]['tau_vs_f1']:.2f}", T_SRC, f"{k}: tau with span F1")
+        add(f"TbCx{kn}TauCx", f"{tb[k]['tau_vs_cx']:.2f}", T_SRC, f"{k}: tau with the uncapped content credit")
+    add("TbMaxHalfWidth", f"{max((c['gain_ci'][1] - c['gain_ci'][0]) / 2 for c in tb['cells'].values() if 'gain_ci' in c):.1f}",
+        T_SRC, "largest 95% half-width of any 2x2 gain")
+    add("TbLangLenRatio", f"{tb['cells']['sa']['gain_vs_f1'] / tb['cells']['cn']['gain_vs_f1']:.1f}", T_SRC,
+        "language-credit gain / length-credit gain (single-credit cells)")
+    ZHS =ROOT / "metrics" / "human_zh_native_summary.json"
+    zh = json.load(open(ZHS))
+    Z_SRC = "metrics/human_zh_native_summary.json (human_eval/analyze_zh_native.py, frozen)"
+    tc = zh["translation_check"]
+    add("HeZhReadersN", str(len(zh["native_readers"])), Z_SRC, "native Chinese readers")
+    add("HeZhAnswersN", str(zh["n_answers"]), Z_SRC, "Chinese-passage answers with native labels")
+    for nm, part in [("All", "all"), ("Script", "chinese_script_answers")]:
+        add(f"HeZh{nm}N", str(tc[part]["n"]), Z_SRC, f"answers labelled by both groups ({part})")
+        add(f"HeZh{nm}Agree", f"{tc[part]['pct_agree']:.1f}", Z_SRC, f"% native vs English-annotator agreement ({part})")
+        add(f"HeZh{nm}Kappa", f"{tc[part]['cohen_kappa']:.2f}", Z_SRC, f"Cohen's kappa native vs English ({part})")
+        add(f"HeZh{nm}NativeCorrect", f"{tc[part]['pct_correct_native']:.1f}", Z_SRC, f"% judged correct by natives ({part})")
+        add(f"HeZh{nm}EnglishCorrect", f"{tc[part]['pct_correct_english']:.1f}", Z_SRC, f"% judged correct by English annotators ({part})")
+    for nm, k in [("ZhOneDiff", "H1_diff"), ("ZhTwoDiff", "H2_diff"), ("ZhTwoSa", "H2_sa")]:
+        v = zh["replication"][k]
+        add("He" + nm, f"{v['estimate']:.1f}", Z_SRC, f"Chinese, native labels: {k}")
+        add("He" + nm + "Lo", f"{v['ci'][0]:.1f}", Z_SRC, f"Chinese, native labels: {k} 95% low")
+        add("He" + nm + "Hi", f"{v['ci'][1]:.1f}", Z_SRC, f"Chinese, native labels: {k} 95% high")
 
 AFQ = ROOT / "metrics" / "afriqa_summary.json"
 if AFQ.exists():
@@ -2125,6 +2277,20 @@ if LG.exists():
     add("LgLlamaEightBaseGain", f"{sm_['llama31_8b']['gain']:.1f}", "metrics/scale_summary.json", "Llama-3.1-8B base: SA gain (main study)")
     add("LgQwenFourteenBaseGain", f"{sm_['qwen25_14b']['gain']:.1f}", "metrics/scale_summary.json", "Qwen2.5-14B base: SA gain (main study)")
     add("LgMaxSizeB", f"{max(r['size_b'] for r in R.values()):.0f}", "scripts/scale_configs_large.tsv", "largest added model (B params)")
+    # current models (analysis/current_models.py): ranks are for each run inserted alone into the pool
+    cm = json.load(open(ROOT / "metrics" / "current_models_summary.json"))
+    C_ = "metrics/current_models_summary.json (analysis/current_models.py)"
+    assert cm["pool_n"] == rk["n_models"]
+    add("CmPoolPlusOneN", str(cm["pool_n"] + 1), C_, "pool size with one current model inserted")
+    add("CmPoolMeanGain", f"{cm['pool_mean_gain']:.1f}", C_, "pool mean SA gain (same scoring)")
+    for n, nm in [("qwen3_235b_inst_chat", "QwenThreeChat"), ("qwen3_235b_inst", "QwenThreePlain"),
+                  ("llama33_70b_inst_chat", "LlamaThreeThreeChat"), ("llama33_70b_inst", "LlamaThreeThreePlain")]:
+        r = cm["runs"][n]
+        add(f"Cm{nm}F", f"{r['f1']:.1f}", C_, f"{n}: span F1"); add(f"Cm{nm}Sa", f"{r['f1_sa']:.1f}", C_, f"{n}: SA F1")
+        add(f"Cm{nm}Gain", f"+{r['gain']:.1f}", C_, f"{n}: SA gain"); add(f"Cm{nm}Cx", f"{r['cx']:.1f}", C_, f"{n}: content credit")
+        add(f"Cm{nm}Eng", f"{r['english_output']:.0f}", C_, f"{n}: % English answers")
+        for k, kn in [("std", "Std"), ("sa", "Sa"), ("cx", "Cx")]:
+            add(f"Cm{nm}Rank{kn}", ordn(r[f"rank_{k}_in_pool"]), C_, f"{n}: rank under {k} if inserted into the pool")
 
 # --------------------------------------------------------------------------- design constants (read from the code that uses them)
 def _const(path, name):
