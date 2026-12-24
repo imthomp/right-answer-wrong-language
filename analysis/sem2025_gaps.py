@@ -9,8 +9,11 @@ answerable items (their "HasAns" F1). Gap = EC - EQ (their claim: EC > EQ).
 
 Scores per answerable item:
   f1      their F1 (SQuAD whitespace-token F1 after their normalisation) against the passage-language gold
-  sa      best of f1 and their F1 against the parallel English gold (same XQuAD id in en_en)
-  sa_seg  sa after splitting CJK and Thai characters into tokens on the native side (whitespace F1 gives
+  sa      best of f1 and their F1 against the parallel gold in the question's language (same XQuAD id: en_en for
+          English questions, en_X for questions in X). Symmetric since 2026-12-24: before, the alternative gold was
+          always English, so on the English-context side (X_en) answers in the question's language got no credit
+          (fixed 2026-12-24; regression tests in tests/test_sem2025_gaps.py)
+  sa_seg  sa after splitting CJK and Thai characters into tokens on both sides (whitespace F1 gives
           unsegmented scripts all-or-nothing credit)
   sa_wseg robustness: as sa_seg but with word segmentation instead of characters (Chinese: jieba 0.42.1 default
           dictionary; Thai: PyThaiNLP newmm), applied to answer and gold alike
@@ -93,21 +96,28 @@ def pairs():
     return eq, ec
 
 
-def item_scores(raw, rows, en_gold, clean_output, f1_score):
-    """Per answerable item, in `rows` order: dict of metric -> score (0-100) and the english/nonempty flags."""
+def qlang_gold(gold, pair):
+    """id -> parallel gold in the question's language of `pair` (file X_Y: question in X). en_X holds X's gold."""
+    q = pair.split("_")[0]
+    return {r["id"]: r["gold"] for r in gold[f"en_{q}"]}
+
+
+def item_scores(raw, rows, q_gold, clean_output, f1_score):
+    """Per answerable item, in `rows` order: dict of metric -> score (0-100) and the english/nonempty flags.
+    `q_gold`: id -> parallel gold in the question's language (see qlang_gold)."""
     preds = clean_output([{"outputs": [raw[r["id"]]]} for r in rows])
     out = []
     for p, r in zip(preds, rows, strict=True):
-        g, e = r["gold"], en_gold[r["id"]]
+        g, e = r["gold"], q_gold[r["id"]]
         nat = f1_score(p, g)
-        alt = f1_score(p, e)
-        out.append({"f1": 100 * nat, "sa": 100 * max(nat, alt), "sa_seg": 100 * max(f1_score(seg(p), seg(g)), alt),
-                    "sa_wseg": 100 * max(f1_score(wseg(p), wseg(g)), alt),
+        out.append({"f1": 100 * nat, "sa": 100 * max(nat, f1_score(p, e)),
+                    "sa_seg": 100 * max(f1_score(seg(p), seg(g)), f1_score(seg(p), seg(e))),
+                    "sa_wseg": 100 * max(f1_score(wseg(p), wseg(g)), f1_score(wseg(p), wseg(e))),
                     "nonempty": bool(p.strip()), "english": bool(p.strip()) and is_english(p)})
     return out
 
 
-def summarize(model, gold, en_gold, ids, clean_output, f1_score, preds_dir):
+def summarize(model, gold, ids, clean_output, f1_score, preds_dir):
     eq, ec = pairs()
     allp = list(dict.fromkeys(eq + ec))
     S = {m: np.zeros((len(allp), len(ids))) for m in METRICS}
@@ -115,7 +125,7 @@ def summarize(model, gold, en_gold, ids, clean_output, f1_score, preds_dir):
     for k, pair in enumerate(allp):
         raw = json.load(open(preds_dir / model / f"{pair}.{PTYPE}.json"))
         rows = {r["id"]: r for r in gold[pair] if r["answerable"]}
-        sc = item_scores(raw, [rows[i] for i in ids], en_gold, clean_output, f1_score)
+        sc = item_scores(raw, [rows[i] for i in ids], qlang_gold(gold, pair), clean_output, f1_score)
         for m in METRICS:
             S[m][k] = [s[m] for s in sc]
         ne = [s for s in sc if s["nonempty"]]
@@ -155,12 +165,11 @@ def main():
     ids = sorted(r["id"] for r in gold["en_en"] if r["answerable"])
     for p in gold:
         assert sorted(r["id"] for r in gold[p] if r["answerable"]) == ids, f"answerable ids differ in {p}"
-    en_gold = {r["id"]: r["gold"] for r in gold["en_en"]}
     out = {"n_answerable_per_direction": len(ids), "n_langs": len(LANGS), "prompt": PTYPE,
            "n_boot": N_BOOT, "models": {}, "robustness": {}}
     for group, models in [("models", MODELS), ("robustness", ROBUSTNESS)]:
         for m, label in models.items():
-            out[group][m] = {"label": label, **summarize(m, gold, en_gold, ids, clean_output, f1_score, ARCH / "preds")}
+            out[group][m] = {"label": label, **summarize(m, gold, ids, clean_output, f1_score, ARCH / "preds")}
             r = out[group][m]
             print(f"{label:22s} EQ/EC {r['f1']['eq']:5.1f}/{r['f1']['ec']:5.1f}  gap F1 {r['f1']['gap']:+5.1f} "
                   f"SA {r['sa']['gap']:+5.1f} SA+seg {r['sa_seg']['gap']:+5.1f} {r['sa_seg']['gap_ci']}  "

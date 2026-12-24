@@ -1,0 +1,6 @@
+# Current-model check (2026-12-24: newer strong models): same harness,
+# tasks and settings as scale_configs_large.tsv. Kept separate so the 39-model study is unchanged. name	model	chat(0/1)	tensor_parallel
+llama33_70b_inst	meta-llama/Llama-3.3-70B-Instruct	0	4
+llama33_70b_inst_chat	meta-llama/Llama-3.3-70B-Instruct	1	4
+qwen3_235b_inst	Qwen/Qwen3-235B-A22B-Instruct-2507-FP8	0	4
+qwen3_235b_inst_chat	Qwen/Qwen3-235B-A22B-Instruct-2507-FP8	1	4

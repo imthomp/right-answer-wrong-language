@@ -15,9 +15,7 @@ Writes metrics/harness_robustness.json.
 """
 import json
 import re
-import string
 import sys
-import unicodedata
 from pathlib import Path
 
 import numpy as np
@@ -37,14 +35,7 @@ def pred_of(x):
     return r if isinstance(r, str) else r[0]
 
 
-def _cnorm(t):
-    t = "".join(c for c in t.lower() if c not in string.punctuation and not unicodedata.category(c).startswith("P"))
-    return " " + " ".join(re.sub(r"\b(a|an|the)\b", " ", t).split()) + " "
-
-
-def contains(pred, refs):
-    p = _cnorm(pred)
-    return float(any(_cnorm(r).strip() and _cnorm(r) in p for r in refs))
+from content_credit import _cnorm, contains  # noqa: E402,F401  (shared rule; see that module)
 
 
 def _first(pred):

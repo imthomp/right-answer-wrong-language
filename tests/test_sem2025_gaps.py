@@ -57,3 +57,19 @@ def test_helpers_match_the_rescoring_script():
         a, b = _fn("analysis/sem2025_gaps.py", name), _fn("scripts/sem2025/rescore.py", name)
         for t in ["Berlin", "柏林", "ภาษาไทย", "Berlin 柏林", "", "1990"]:
             assert a(t) == b(t), (name, t)
+
+
+def test_question_language_answer_credited_on_english_context_side():
+    """Regression (2026-12-24): on X_en the alternative gold must be X's, not English (was always en_en)."""
+    gold = {"en_en": [{"id": "q1", "gold": "Berlin"}], "en_ar": [{"id": "q1", "gold": "برلين"}],
+            "ar_en": [{"id": "q1", "gold": "Berlin"}]}
+    qg = g.qlang_gold(gold, "ar_en")
+    assert qg == {"q1": "برلين"}
+    s = g.item_scores({"q1": "برلين"}, gold["ar_en"], qg, _clean, _tok_f1)[0]
+    assert s["f1"] == 0 and s["sa"] == 100
+    assert g.qlang_gold(gold, "en_ar") == {"q1": "Berlin"}
+
+
+def test_segmentation_applies_to_question_language_gold_too():
+    s = g.item_scores({"q1": "柏林"}, [{"id": "q1", "gold": "Berlin"}], {"q1": "柏林市"}, _clean, _tok_f1)[0]
+    assert s["sa"] == 0 and 0 < s["sa_seg"] < 100
