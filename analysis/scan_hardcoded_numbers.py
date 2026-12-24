@@ -44,6 +44,11 @@ ALLOWED = {
 "CC BY-SA 4.0": "license version", "95\\% CI": "CI level", "95\\% item-bootstrap": "CI level", "BLOOMZ-7B1": "model name", "Aya-23-8B": "model name", "Aya-23": "model name", "Aya-101": "model name", "95\\% confidence": "CI level", "95\\% paragraph-bootstrap": "CI level", "95\\% bootstrap": "CI level", "at 0.05": "significance level", "MPEG-2": "example name (format standard)", "seed 42": "random seed", "dropout 0": "hyperparameter", "PEFT 0.18": "library version", "lm-evaluation-harness 0.4.13": "software version", "NLLB-600M": "model name", "4.0, because": "library version (datasets)", "all\n49 MLQA": "dataset structure (language pairs)", "49 MLQA": "dataset structure (language pairs)", "above 100": "definition (share over 100% = SA gap reverses)",
     "to seven languages with MLQA": "MLNeedle language count (cited)",
     "1--4 scale": "human-label scale (design)", "4~$\\to$~1, 3~$\\to$~0.5, 1--2~$\\to$~0, is at least 0.5": "pre-registered label rule (design)",
+    "with 3 as half, is at least 0.5": "pre-registered label rule (design)", "at 0.5 or more": "accept threshold (design)",
+    "only a 4\ncounts": "human-label scale point (design)", "only a 4 counts": "human-label scale point (design)",
+    "reach F1 0.5": "accept threshold (design)", "150 characters": "length cap tested (design; human_model_level.length_caps)",
+    "/\\MlCapOneFiftyRec{}, 100": "length cap tested (design)", "/\\MlCapHundredRec{}, 60": "length cap tested (design)", "when only a 4": "human-label scale point (design)", "raised to 1 when": "score definition (binary credit)",
+    "/\\MlCapSixtyRec{}, 40": "length cap tested (design)",
     "H1 from": "hypothesis label", "aspredicted.org/zt6z5t": "preregistration URL", "only a 4 as correct": "human-label scale point (design)", "H2 from": "hypothesis label", "H3 from": "hypothesis label",
 }
 

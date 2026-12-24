@@ -39,8 +39,10 @@ from content_credit import _cnorm, contains  # noqa: E402,F401  (shared rule; se
 
 
 def _first(pred):
-    """First sentence or line, as in analysis/xmrc_analysis.py's capped containment."""
-    return re.split(r"(?<=[.!?\u3002])\s|\n", pred.strip())[0]
+    """First sentence or line. Sentence ends: . ! ? and the Chinese (\u3002 \uff01 \uff1f), Devanagari (\u0964, danda)
+    and Arabic (\u061f) marks; before 2026-12-24 only . ! ? and \u3002 (followed by a space), so Hindi answers were
+    never cut (regression test in tests/test_content_credit.py)."""
+    return re.split(r"(?<=[.!?])\s+|(?<=[\u3002\uff01\uff1f\u0964\u061f])\s*|\n", pred.strip())[0]
 
 
 def _best_f1(pred, golds, lang):
@@ -76,6 +78,8 @@ def load_model(name, prefix="mlqa_sa"):
                                         for x in s]),
                   "cx_min2": np.array([contains(pred_of(x), x["doc"]["answers"] + x["doc"]["alt_answers"], 2)
                                        for x in s])}
+        # recommended default: EL F1, raised to 1 when the first sentence contains either reference
+        out[l]["default"] = np.maximum(out[l]["sa"], out[l]["cx_first"])
     return out
 
 

@@ -1691,6 +1691,67 @@ if HES.exists():
         T_SRC, "largest 95% half-width of any 2x2 gain")
     add("TbLangLenRatio", f"{tb['cells']['sa']['gain_vs_f1'] / tb['cells']['cn']['gain_vs_f1']:.1f}", T_SRC,
         "language-credit gain / length-credit gain (single-credit cells)")
+    # nested content credit and the recommended default (analysis/two_by_two.py)
+    for k, kn in [("cn", "Cn"), ("cx", "Cx")]:
+        add(f"TbNest{kn}Gain", f"+{tb['nested'][k]['gain_vs_f1']:.1f}", T_SRC, f"nested max(F1-cell, {k}): gain over span F1")
+        add(f"TbNest{kn}Tau", f"{tb['nested'][k]['tau_vs_f1']:.2f}", T_SRC, f"nested {k}: tau with span F1")
+    add("TbNestInteraction", f"+{tb['nested']['interaction']:.1f}", T_SRC, "nested cells: interaction")
+    add("TbDefaultGain", f"+{tb['default']['gain_vs_f1']:.1f}", T_SRC, "default max(EL F1, capped content credit): gain over span F1")
+    add("TbDefaultTau", f"{tb['default']['tau_vs_f1']:.2f}", T_SRC, "default: tau with span F1")
+    add("TbDefaultMoved", str(tb["default"]["moved_vs_f1"]), T_SRC, "default: models moving")
+    assert tb["nested"]["interaction"] > tb["interaction"]
+    # model-level validation and per-output precision/recall (analysis/human_model_level.py)
+    ml = json.load(open(ROOT / "metrics" / "human_model_level.json"))
+    M_SRC = "metrics/human_model_level.json (analysis/human_model_level.py; not preregistered)"
+    add("MlModelsN", str(ml["n_models"]), M_SRC, "models in the model-level validation")
+    add("MlItemsN", str(ml["n_items"]), M_SRC, "human-evaluation items")
+    add("MlAnswersN", f"{ml['n_answers']:,}", M_SRC, "model answers (model x item)")
+    add("MlLabelledPct", f"{ml['pct_labelled']:.0f}", M_SRC, "% of model answers with their own human label")
+    add("MlAgreeWrongPct", f"{ml['agree_wrong_rate']:.0f}", M_SRC, "% of labelled outputs every score rejects judged correct")
+    names = {"f1": "F", "span": "Span", "sa": "Sa", "cont": "Cont", "cont_fixed": "ContFix", "default": "Default", "judge": "Judge"}
+    for blk, bn in [("main", ""), ("strict_4_only", "Strict"), ("agree_wrong_zero", "AwZero"), ("disputed_labelled_only", "Disp")]:
+        t = ml[blk]["tau_vs_human"]
+        for k, kn in list(names.items()) + [("cont_minus_f1", "ContMinusF"), ("default_minus_f1", "DefaultMinusF"),
+                                            ("sa_minus_f1", "SaMinusF"), ("cont_fixed_minus_f1", "ContFixMinusF")]:
+            sign = "+" if k.endswith("minus_f1") and t[k]["estimate"] >= 0 else ""
+            add(f"Ml{bn}Tau{kn}", f"{sign}{t[k]['estimate']:.2f}", M_SRC, f"{blk}: tau(human per-model accuracy, {k})")
+            if blk == "main" or k.endswith("minus_f1"):
+                add(f"Ml{bn}Tau{kn}Lo", f"{t[k]['ci'][0]:.2f}", M_SRC, f"{blk}: {k} 95% low")
+                add(f"Ml{bn}Tau{kn}Hi", f"{t[k]['ci'][1]:.2f}", M_SRC, f"{blk}: {k} 95% high")
+    sens = [ml[b]["tau_vs_human"]["default_minus_f1"]["estimate"] for b in ("main", "strict_4_only", "agree_wrong_zero")]
+    add("MlDefaultMinusFMin", f"+{min(sens):.2f}", M_SRC, "smallest default-minus-span tau gain over main and two sensitivity checks")
+    add("MlDefaultMinusFMax", f"+{max(sens):.2f}", M_SRC, "largest default-minus-span tau gain over main and two sensitivity checks")
+    assert all(ml[b]["tau_vs_human"][k]["ci"][0] > 0 for b in ("main", "strict_4_only", "agree_wrong_zero")
+               for k in ("cont_minus_f1", "default_minus_f1"))
+    for k, kn in [("span", "Span"), ("sa", "Sa"), ("cont", "Cont"), ("cont_fixed", "ContFix"), ("default", "Default"), ("judge", "Judge")]:
+        v = ml["main"]["precision_recall"][k]
+        for m, mn in [("precision", "Prec"), ("recall", "Rec")]:
+            add(f"HeOut{kn}{mn}", f"{v[m]['estimate']:.0f}", M_SRC, f"per model output: {k} {m} vs humans (%)")
+            add(f"HeOut{kn}{mn}Lo", f"{v[m]['ci'][0]:.0f}", M_SRC, f"per model output: {k} {m} 95% low")
+            add(f"HeOut{kn}{mn}Hi", f"{v[m]['ci'][1]:.0f}", M_SRC, f"per model output: {k} {m} 95% high")
+    add("MlBaseRate", f"{ml['base_rate']:.0f}", M_SRC, "% of model outputs annotators judge correct (population-weighted)")
+    for cap, cn in [("none", "None"), ("150", "OneFifty"), ("100", "Hundred"), ("60", "Sixty"), ("40", "Forty")]:
+        v = ml["length_caps"][cap]
+        add(f"MlCap{cn}Prec", f"{v['precision']:.0f}", M_SRC, f"EL+CC with length cap {cap}: precision (%)")
+        add(f"MlCap{cn}Rec", f"{v['recall']:.0f}", M_SRC, f"EL+CC with length cap {cap}: recall (%)")
+    # gaming baselines (analysis/content_credit_gaming.py)
+    gm = json.load(open(ROOT / "metrics" / "content_credit_gaming.json"))
+    G_SRC = "metrics/content_credit_gaming.json (analysis/content_credit_gaming.py; not preregistered)"
+    for b, bn in [("passage", "Passage"), ("first_sentence", "FirstSent"), ("random_sentence", "RandSent")]:
+        for k, kn in [("f1", "F"), ("el", "El"), ("cx", "Cx"), ("cx_capped", "Cap"), ("default", "Default")]:
+            add(f"Gm{bn}{kn}", f"{gm['baselines'][b][k]:.1f}", G_SRC, f"pseudo-answer {b}: {k} (%)")
+    for k, kn in [("f1", "F"), ("el", "El"), ("cx", "Cx"), ("cx_capped", "Cap"), ("default", "Default")]:
+        add(f"GmModels{kn}", f"{gm['models']['mean'][k]:.1f}", G_SRC, f"model answers, pool mean: {k} (%)")
+    # closed-book floor for the Gorodissky rerun (analysis/sem2025_closedbook.py)
+    cb = json.load(open(ROOT / "metrics" / "sem2025_closedbook.json"))
+    C_SRC = "metrics/sem2025_closedbook.json (analysis/sem2025_closedbook.py; not preregistered)"
+    for m, mn in [("bloomz", "Bloomz"), ("aya23_8b", "AyaTwentyThree"), ("gemma2_9b_base", "Gemma"), ("mistral_nemo", "Nemo")]:
+        for k, kn in [("f1", "F"), ("sa", "Sa")]:
+            v = cb["models"][m][k]
+            add(f"SemCb{mn}Adj{kn}", f"{v['adjusted_gap']:+.1f}", C_SRC, f"{m}: floor-adjusted gap under {k}")
+            add(f"SemCb{mn}Gap{kn}", f"{v['cb_gap']:+.1f}", C_SRC, f"{m}: closed-book gap under {k}")
+    add("SemCbMaxLevelSa", f"{cb['max_cb_level_sa']:.1f}", C_SRC, "highest closed-book EL F1 on either side, any model")
+    assert all(cb["models"][m]["sa"]["cb_gap"] < 1 for m in cb["models"]), "closed-book EL credit should not favour EC"
     ZHS =ROOT / "metrics" / "human_zh_native_summary.json"
     zh = json.load(open(ZHS))
     Z_SRC = "metrics/human_zh_native_summary.json (human_eval/analyze_zh_native.py, frozen)"

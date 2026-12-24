@@ -6,6 +6,8 @@ generation settings and native metric, and add:
   f1_sa / exact_match_sa : best of the native score and the score against MLQA's parallel English answer
   contains               : 1 if a normalized reference in either language occurs in the answer, whatever
                            its length or format (content credit; lenient to answers naming several candidates)
+  el_cc                  : recommended single score: f1_sa, raised to 1 when the answer's first sentence contains
+                           a reference in either language (capped content credit; never below f1_sa)
   english_output         : 1 if the answer is written in English (letters > 80% ASCII)
 Parallel answers come from the same-language split of the other language (mlqa.en.en for X->en tasks,
 mlqa.X.X for the reverse en<-X tasks, i.e. non-English questions over English contexts), matched by
@@ -67,6 +69,14 @@ def _contains(pred, refs):
     return float(any(hit(_cnorm(r)) for r in refs))
 
 
+# First sentence or line; same rule as analysis/harness_robustness.py's _first (kept identical by tests).
+_SENT_END = re.compile(r"(?<=[.!?])\s+|(?<=[\u3002\uff01\uff1f\u0964\u061f])\s*|\n")
+
+
+def _first(pred):
+    return _SENT_END.split(pred.strip())[0]
+
+
 def _is_english(text):
     letters = [c for c in text if c.isalpha()]
     return bool(letters) and sum(c.isascii() for c in letters) / len(letters) > 0.8
@@ -85,7 +95,8 @@ def _results(doc, results, lang, alt_lang="en"):
     em_alt = _best(exact_match_score, pred, doc["alt_answers"], alt_lang)
     return {"f1": f1, "exact_match": em, "f1_sa": max(f1, f1_alt),
             "exact_match_sa": max(float(em), float(em_alt)), "english_output": float(_is_english(pred)),
-            "contains": _contains(pred, list(doc["answers"]) + list(doc["alt_answers"]))}
+            "contains": _contains(pred, list(doc["answers"]) + list(doc["alt_answers"])),
+            "el_cc": max(max(f1, f1_alt), _contains(_first(pred), list(doc["answers"]) + list(doc["alt_answers"])))}
 
 
 def process_results_ar(doc, results): return _results(doc, results, "ar")

@@ -22,6 +22,9 @@ metric_list:
   - metric: contains
     aggregation: mean
     higher_is_better: true
+  - metric: el_cc
+    aggregation: mean
+    higher_is_better: true
   - metric: english_output
     aggregation: mean
     higher_is_better: false
