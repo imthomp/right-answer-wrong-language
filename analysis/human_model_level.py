@@ -110,6 +110,16 @@ def fill(rs, override=None):
             for r in rs]
 
 
+def _stratum_only(rs):
+    """Human value = labelled mean of the stratum for EVERY record, labelled or not."""
+    m = defaultdict(list)
+    for r in rs:
+        if r["label"] is not None:
+            m[r["stratum"]].append(r["label"])
+    m = {k: float(np.mean(v)) for k, v in m.items()}
+    return [m[r["stratum"]] for r in rs]
+
+
 def per_model(rs, h):
     acc = defaultdict(lambda: defaultdict(list))
     for r, hv in zip(rs, h, strict=True):
@@ -138,6 +148,13 @@ def pr(rs, h):
         ok = ~np.isnan(a)
         acc = a[ok] >= 0.5
         o[k] = {"precision": 100 * float(h[ok][acc].mean()), "recall": 100 * float((h[ok] * acc).sum() / h[ok].sum())}
+    # credit a score adds beyond span F1: share of those outputs judged correct (the informative comparison, since
+    # every output span F1 accepts is also accepted by EL F1 and by EL+CC)
+    span = np.array([r["span"] for r in rs]) >= 0.5
+    for k in ["sa", "default"]:
+        add = (np.array([r[k] for r in rs]) >= 0.5) & ~span
+        o[k]["added_share"] = 100 * float(add.mean())
+        o[k]["added_precision"] = 100 * float(h[add].mean())
     return o
 
 
@@ -203,6 +220,10 @@ def main():
            "disputed_labelled_only": analyse(recs, keep=lambda r: r["disputed"] and r["label"] is not None)[0],
            "base_rate": 100 * float(np.mean(fill(recs))),
            "length_caps": length_caps(recs),
+           # circularity checks: every label replaced by its stratum's labelled mean (only stratum means are human input);
+           # no human input at all (correct iff EL F1 or content credit accepts)
+           "stratum_means_only": taus(per_model(recs, _stratum_only(recs))),
+           "no_labels": taus(per_model(recs, [float(r["sa"] >= 0.5 or r["cont_fixed"] >= 0.5) for r in recs])),
            "per_model": {m: {**pm[m], **{f"rank_{k}": rk[k][m] for k in rk}} for m in pm},
            "mean_human_minus_f1": float(np.mean([pm[m]["human"] - pm[m]["f1"] for m in pm])) * 100}
     json.dump(out, open(ROOT / "metrics" / "human_model_level.json", "w"), indent=1)
@@ -211,6 +232,8 @@ def main():
     for blk in ["main", "strict_4_only", "agree_wrong_zero", "disputed_labelled_only"]:
         t = out[blk]["tau_vs_human"]
         print(blk, {k: (round(v["estimate"], 2), [round(x, 2) for x in v["ci"]]) for k, v in t.items()})
+    print("stratum_means_only", {k: round(v, 2) for k, v in out["stratum_means_only"].items()})
+    print("no_labels", {k: round(v, 2) for k, v in out["no_labels"].items()})
     for k, v in out["main"]["precision_recall"].items():
         print(f"P/R per output {k}: P {v['precision']['estimate']:.1f} {[round(x, 1) for x in v['precision']['ci']]} "
               f"R {v['recall']['estimate']:.1f} {[round(x, 1) for x in v['recall']['ci']]}")

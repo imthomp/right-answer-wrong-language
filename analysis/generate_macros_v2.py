@@ -1729,11 +1729,40 @@ if HES.exists():
             add(f"HeOut{kn}{mn}", f"{v[m]['estimate']:.0f}", M_SRC, f"per model output: {k} {m} vs humans (%)")
             add(f"HeOut{kn}{mn}Lo", f"{v[m]['ci'][0]:.0f}", M_SRC, f"per model output: {k} {m} 95% low")
             add(f"HeOut{kn}{mn}Hi", f"{v[m]['ci'][1]:.0f}", M_SRC, f"per model output: {k} {m} 95% high")
+    for k, kn in [("sa", "Sa"), ("default", "Default")]:
+        v = ml["main"]["precision_recall"][k]
+        add(f"HeOut{kn}AddedPrec", f"{v['added_precision']['estimate']:.0f}", M_SRC, f"{k}: % of outputs it adds beyond span F1 judged correct")
+        add(f"HeOut{kn}AddedPrecLo", f"{v['added_precision']['ci'][0]:.0f}", M_SRC, f"{k}: added-credit precision 95% low")
+        add(f"HeOut{kn}AddedPrecHi", f"{v['added_precision']['ci'][1]:.0f}", M_SRC, f"{k}: added-credit precision 95% high")
+        add(f"HeOut{kn}AddedShare", f"{v['added_share']['estimate']:.0f}", M_SRC, f"{k}: % of outputs it adds beyond span F1")
+    for blk, bn in [("stratum_means_only", "StratOnly"), ("no_labels", "NoLab")]:
+        for k, kn in [("f1", "F"), ("default", "Default")]:
+            add(f"Ml{bn}Tau{kn}", f"{ml[blk][k]:.2f}", M_SRC, f"{blk}: tau(per-model value, {k})")
+    add("HeOutSpanRecQuarter", "a quarter" if 22.5 <= ml["main"]["precision_recall"]["span"]["recall"]["estimate"] < 27.5 else "UNEXPECTED",
+        M_SRC, "span F1 recall in words (asserted 22.5-27.5%)")
+    assert 22.5 <= ml["main"]["precision_recall"]["span"]["recall"]["estimate"] < 27.5
     add("MlBaseRate", f"{ml['base_rate']:.0f}", M_SRC, "% of model outputs annotators judge correct (population-weighted)")
     for cap, cn in [("none", "None"), ("150", "OneFifty"), ("100", "Hundred"), ("60", "Sixty"), ("40", "Forty")]:
         v = ml["length_caps"][cap]
         add(f"MlCap{cn}Prec", f"{v['precision']:.0f}", M_SRC, f"EL+CC with length cap {cap}: precision (%)")
         add(f"MlCap{cn}Rec", f"{v['recall']:.0f}", M_SRC, f"EL+CC with length cap {cap}: recall (%)")
+    # few-shot control (analysis/fewshot_harness.py)
+    fsj = json.load(open(ROOT / "metrics" / "fewshot_harness.json"))
+    F_SRC = "metrics/fewshot_harness.json (analysis/fewshot_harness.py; not preregistered)"
+    assert fsj["n_models"] == ml["n_models"] and not fsj["missing"]
+    for st, sn in [("zero_shot", "Zs"), ("three_shot", "Fs")]:
+        for k, kn in [("f1", "F"), ("el", "El"), ("default", "Default"), ("english", "Eng")]:
+            add(f"Fs{sn}Mean{kn}", f"{fsj['mean'][st][k]:.1f}" if k != "english" else f"{fsj['mean'][st][k]:.0f}", F_SRC,
+                f"{st}: pool mean {k}")
+        add(f"Fs{sn}Len", f"{fsj['mean'][st]['length']:.0f}", F_SRC, f"{st}: mean answer length (characters)")
+        add(f"Fs{sn}Gain", f"+{fsj['gain_default_minus_f1'][st]:.1f}", F_SRC, f"{st}: EL+CC minus span F1")
+    add("FsTauFsZsF", f"{fsj['tau']['fs_f1_vs_zs_f1']:.2f}", F_SRC, "tau(3-shot span F1, zero-shot span F1)")
+    th = fsj["tau_vs_human"]
+    for k, kn in [("zs_f1", "ZsF"), ("zs_default", "ZsDefault"), ("fs_f1", "FsF"), ("fs_el", "FsEl"), ("fs_default", "FsDefault")]:
+        add(f"FsHumTau{kn}", f"{th[k]:.2f}", F_SRC, f"tau with human per-model accuracy: {k} (full test set)")
+    add("FsHumDiffLo", f"{th['fs_default_minus_fs_f1_ci'][0]:.2f}", F_SRC, "3-shot EL+CC minus 3-shot span F1 tau: 95% low (model bootstrap)")
+    add("FsHumDiffHi", f"{th['fs_default_minus_fs_f1_ci'][1]:.2f}", F_SRC, "3-shot EL+CC minus 3-shot span F1 tau: 95% high")
+    assert th["fs_default_minus_fs_f1_ci"][0] > 0
     # gaming baselines (analysis/content_credit_gaming.py)
     gm = json.load(open(ROOT / "metrics" / "content_credit_gaming.json"))
     G_SRC = "metrics/content_credit_gaming.json (analysis/content_credit_gaming.py; not preregistered)"
@@ -1750,6 +1779,9 @@ if HES.exists():
             v = cb["models"][m][k]
             add(f"SemCb{mn}Adj{kn}", f"{v['adjusted_gap']:+.1f}", C_SRC, f"{m}: floor-adjusted gap under {k}")
             add(f"SemCb{mn}Gap{kn}", f"{v['cb_gap']:+.1f}", C_SRC, f"{m}: closed-book gap under {k}")
+    g = cb["models"]["gemma2_9b_base"]
+    add("SemCbGemmaAdjClosedPct", f"{100 * (1 - g['sa']['adjusted_gap'] / g['f1']['adjusted_gap']):.0f}", C_SRC,
+        "Gemma-2 base: % of the floor-adjusted F1 gap removed by EL credit")
     add("SemCbMaxLevelSa", f"{cb['max_cb_level_sa']:.1f}", C_SRC, "highest closed-book EL F1 on either side, any model")
     assert all(cb["models"][m]["sa"]["cb_gap"] < 1 for m in cb["models"]), "closed-book EL credit should not favour EC"
     ZHS =ROOT / "metrics" / "human_zh_native_summary.json"

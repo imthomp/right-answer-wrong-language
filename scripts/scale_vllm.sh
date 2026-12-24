@@ -12,6 +12,7 @@
 # under vLLM (300/300, job 14044459). Generation capped at 256 new tokens, which is lm-eval's default for
 # the vLLM backend (set explicitly; the HF backend's default is larger). TASKS: mlqa_sa | mlqa_sa_rev | xor_rc | afriqa_sa.
 # Index = line of scripts/scale_configs.tsv (comments excluded). OUTTAG (optional) names the output directory.
+# FEWSHOT (optional): number of in-context demonstrations (see below).
 # NOTE: .venv-vllm's opencv bundles OpenSSL 1.1.1k, which fails the FIPS self-test on this cluster;
 # its libcrypto/libssl are symlinked to /usr/lib64 (originals kept as *.bundled-bak).
 set -e
@@ -24,6 +25,9 @@ INC=harness_tasks/mlqa_sa; [[ "$TASKS" == xor_rc ]] && INC=harness_tasks/xor_rc
 LINE=$(grep -v '^#' scripts/scale_configs.tsv | sed -n "$((SLURM_ARRAY_TASK_ID + 1))p")
 IFS=$'\t' read -r NAME MODEL CHAT EXTRA <<< "$LINE"
 FLAGS=(); [[ "$CHAT" == 1 ]] && FLAGS+=(--apply_chat_template)
+# FEWSHOT=k (optional): k demonstrations from the task's validation split (same language pair, gold spans in the
+# passage's language), lm-eval's default sampler seed; chat models get them as earlier turns.
+if [[ -n "$FEWSHOT" ]]; then FLAGS+=(--num_fewshot "$FEWSHOT"); [[ "$CHAT" == 1 ]] && FLAGS+=(--fewshot_as_multiturn); fi
 MAXLEN=8192; [[ "$MODEL" == *OLMo-2* ]] && MAXLEN=4096        # OLMo-2 context window is 4096
 # Gemma-2 uses tanh logit soft-capping, which the FlashAttention build picked on some nodes lacks
 [[ "$MODEL" == google/gemma-2* ]] && export VLLM_ATTENTION_BACKEND=TRITON_ATTN
